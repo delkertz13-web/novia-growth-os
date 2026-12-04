@@ -1,19 +1,25 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { attendanceState, statusLabels } from '../core/appointmentStatus'
+import * as time from '../core/time'
 import type { Appointment } from '../core/types'
-import { getState, resetDemo, subscribe } from '../providers/mock/store'
+import { novia } from '../domain'
 import { Icon } from './Icon'
 
 /* ---------------- Hooks ---------------- */
 
-export const useDemoState = () => useSyncExternalStore(subscribe, getState)
+/** Instantané métier courant, relu à chaque changement (via le domaine NOVIA). */
+export const useDemoState = () => useSyncExternalStore(novia.subscribe, novia.snapshot)
 
-/** Horloge partagée : les états « à confirmer » évoluent avec l'heure réelle. */
+/**
+ * « Maintenant » selon l'horloge NOVIA. En démo, l'heure de référence ne bouge pas :
+ * aucun minuteur. Avec une horloge système, relue toutes les 30 s.
+ */
 export function useNow(intervalMs = 30_000) {
-  const [now, setNow] = useState(() => new Date())
+  const [now, setNow] = useState(() => novia.now())
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), intervalMs)
+    if (novia.clockMode === 'demo') return
+    const t = setInterval(() => setNow(novia.now()), intervalMs)
     return () => clearInterval(t)
   }, [intervalMs])
   return now
@@ -21,49 +27,37 @@ export function useNow(intervalMs = 30_000) {
 
 /* ---------------- Formats ---------------- */
 
+/** Toutes les dates s'affichent et se comparent dans le fuseau du SALON, jamais celui de l'appareil. */
+const tz = novia.timeZone
+
 export const fmt = {
-  time: (d: Date | string) =>
-    new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', 'h'),
-  dayLong: (d: Date | string) =>
-    new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }),
-  dayShort: (d: Date | string) => new Date(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }),
+  time: (d: Date | string) => time.formatIn(d, tz, { hour: '2-digit', minute: '2-digit' }).replace(':', 'h'),
+  dayLong: (d: Date | string) => time.formatIn(d, tz, { weekday: 'long', day: 'numeric', month: 'long' }),
+  dayShort: (d: Date | string) => time.formatIn(d, tz, { weekday: 'short', day: 'numeric', month: 'short' }),
+  /** formatage libre, toujours dans le fuseau du salon */
+  date: (d: Date | string, options: Intl.DateTimeFormatOptions) => time.formatIn(d, tz, options),
   duration: (min: number) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60}` : ''}` : `${min} min`),
   eur: (n: number) => `${n.toLocaleString('fr-FR')} €`,
 }
 
-export const sameDay = (a: Date, b: Date) =>
-  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+/** Calendrier du salon pour l'interface (jour, heure murale, jours suivants). */
+export const salon = {
+  sameDay: (a: Date, b: Date) => time.sameDay(a, b, tz),
+  startOfDay: (d: Date) => time.startOfDay(d, tz),
+  addDays: (d: Date, n: number) => time.addDays(d, n, tz),
+  wall: (d: Date) => time.wall(d, tz),
+  dayKey: (d: Date) => time.dayKey(d, tz),
+  daysBetween: (a: Date, b: Date) => time.daysBetween(a, b, tz),
+  monthOf: (d: Date) => time.monthOf(d, tz),
+  parseDayKey: (key: string) => time.parseWall(key, tz),
+}
+
+export const sameDay = salon.sameDay
 
 export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/* ---------------- Bandeau démo ---------------- */
+/* ---------------- Bandeau démo : voir ./demo.tsx ---------------- */
 
-export function DemoBanner() {
-  const { pathname } = useLocation()
-  const isPro = pathname.startsWith('/pro')
-  const onReset = () => {
-    if (window.confirm('Réinitialiser la démonstration ? Toutes les actions effectuées seront effacées.')) resetDemo()
-  }
-  return (
-    <div className="demo-banner" role="note" aria-label="Démonstration NOVIA — données fictives">
-      <div className="wrap demo-banner__row">
-        <span className="demo-banner__tag">DÉMO</span>
-        <span className="demo-banner__text">Démonstration NOVIA — données fictives</span>
-        <nav className="demo-banner__switch" aria-label="Changer d’espace">
-          <Link to="/" viewTransition className={!isPro ? 'is-active' : ''}>
-            Cliente
-          </Link>
-          <Link to="/pro" viewTransition className={isPro ? 'is-active' : ''}>
-            Pro
-          </Link>
-        </nav>
-        <button className="demo-banner__reset" onClick={onReset} aria-label="Réinitialiser la démo" title="Réinitialiser la démo">
-          <Icon name="refresh" size={16} />
-        </button>
-      </div>
-    </div>
-  )
-}
 
 /* ---------------- Badges ---------------- */
 
