@@ -10,6 +10,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { BusinessProfile } from '../../config/profile'
 import type { Field, OpeningHours, ServiceConfig } from '../../config/schema'
 import { pilotApi, type Onboarding } from '../client'
+import { pilotSession } from '../session'
 import { factOf, SECTIONS, statusText, type FactItem, type PilotStatus, type ProfileSection } from '../onboarding'
 import { completeness } from '../readiness'
 import { ActionMsg, isOwner, Loading, OwnerOnly, PilotPage, StatusPicker, StatusTag, useAction, useLoad } from './kit'
@@ -177,7 +178,11 @@ function Block({ title, status, children }: { title: string; status: string; chi
 
 function useSection(section: ProfileSection, onSaved: () => void) {
   const a = useAction()
-  const save = (value: unknown) => a.run(() => pilotApi.saveSection(section, value).then(onSaved))
+  const save = (value: unknown) => a.run(async () => {
+    await pilotApi.saveSection(section, value)
+    await pilotSession()?.sync()
+    await onSaved()
+  })
   return { ...a, save }
 }
 

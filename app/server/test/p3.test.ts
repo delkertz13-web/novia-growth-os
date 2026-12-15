@@ -264,4 +264,25 @@ describe.skipIf(!hasPg())('P3 : préparation du pilote', () => {
     expect(ok.status).toBe(200)
     expect(ticks).toBe(before + 1)
   })
+
+  it('modifier les règles actualise la plage effective et les échéances, sans attendre une autre commande', async () => {
+    const rules = {
+      status: 'verified', sendWindow: { start: '14:00', end: '17:00' },
+      w02: { remindersHoursBefore: [3] },
+      w03: { waitBeforeRecoveryHours: 2, lastFollowUpDelayHours: 48 },
+      w04: { waitBeforeRecoveryHours: 2, lastFollowUpDelayHours: 48 },
+    }
+    expect((await owner.call('PUT', `${P}/profile/rules`, { value: rules })).status).toBe(200)
+    const state = (await proDevice.call('GET', `${P}/state`)).body
+    expect(state.state.settings.sendWindow).toEqual(rules.sendWindow)
+    expect(state.profile.rules.sendWindow).toEqual(rules.sendWindow)
+    const jobs = await t.db.businessTx('pilot-001', (c) => c.query("select key from scheduled_jobs where status = 'pending' and kind = 'ReminderDue'"))
+    expect(jobs.rows.length).toBeGreaterThan(0)
+    expect(jobs.rows.every((j) => j.key.includes(':3h:'))).toBe(true)
+    expect((await owner.call('PUT', `${P}/profile/rules`, { value: { ...rules, sendWindow: { start: '18:00', end: '12:00' } } })).status).toBe(400)
+    const after = (await owner.call('GET', `${P}/state`)).body
+    expect(after.state).toEqual(state.state)
+    expect(after.profile).toEqual(state.profile)
+    expect(after.revision).toBe(state.revision)
+  })
 })

@@ -32,6 +32,14 @@ const freePort = () =>
   })
 
 function pgBin(): string | undefined {
+  const configured = process.env.NOVIA_TEST_PG_BIN
+  if (configured) {
+    if (!existsSync(join(configured, 'initdb'))) throw new Error('NOVIA_TEST_PG_BIN doit contenir initdb.')
+    return configured
+  }
+  for (const dir of ['/opt/homebrew/opt/postgresql@16/bin', '/usr/local/opt/postgresql@16/bin']) {
+    if (existsSync(join(dir, 'initdb'))) return dir
+  }
   const root = '/usr/lib/postgresql'
   if (!existsSync(root)) return undefined
   const v = readdirSync(root).sort().at(-1)
@@ -44,6 +52,7 @@ export default async function setup(project: TestProject) {
   if (!adminUrl) {
     const bin = pgBin()
     if (!bin) {
+      if (process.env.NOVIA_REQUIRE_PG === '1') throw new Error('PostgreSQL requis : définir NOVIA_TEST_PG_BIN ou NOVIA_TEST_PG_URL.')
       project.provide('pgAdminUrl', '')
       project.provide('pgTemplate', '')
       project.provide('pgBin', '')
@@ -81,7 +90,8 @@ export default async function setup(project: TestProject) {
   return async () => {
     const a = new pg.Client({ connectionString: adminUrl })
     await a.connect().catch(() => undefined)
-    await a.query(`select pg_terminate_backend(pid) from pg_stat_activity where datname like 'novia_%' and pid <> pg_backend_pid()`).catch(() => undefined)
+    // Ne jamais interrompre les autres bases d'un serveur fourni par l'exploitant.
+    await a.query(`drop database if exists ${template}`).catch(() => undefined)
     await a.end().catch(() => undefined)
     stop()
   }

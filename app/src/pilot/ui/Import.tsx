@@ -4,7 +4,7 @@
  * L'aperçu est recalculé par le serveur avant tout import ; aucun consentement marketing
  * n'est créé ; la provenance (fichier quelconque ou export Planity) est déclarée.
  */
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { pilotApi } from '../client'
 import { pilotSession } from '../session'
 import { IMPORT_FIELDS, importFieldLabels, mapRows, MAX_IMPORT_ROWS, parseCsv, planImport, summarize, type ImportMapping, type ImportSource, type PlannedRow } from '../import'
@@ -35,6 +35,7 @@ export function Import() {
   const [source, setSource] = useState<ImportSource | ''>('')
   const [server, setServer] = useState<{ plan: PlannedRow[]; summary: Record<string, number>; imported: number } | null>(null)
   const a = useAction()
+  const fileRead = useRef(0)
   const header = rows[0] ?? []
   const mapped = useMemo(() => (rows.length > 1 ? mapRows(rows, mapping) : []), [rows, mapping])
   const tooLong = mapped.length > MAX_IMPORT_ROWS
@@ -60,16 +61,27 @@ export function Import() {
           type="file"
           accept=".csv,text/csv"
           aria-label="Fichier CSV"
+          disabled={a.busy}
           onChange={async (e) => {
             const f = e.target.files?.[0]
+            const read = ++fileRead.current
             setServer(null)
+            setRows([])
+            setFileName('')
+            setMapping({})
             a.setMsg(null)
             if (!f) return
             if (f.size > 900_000) return a.setMsg({ ok: false, text: 'Fichier trop lourd (900 Ko au plus).' })
-            const parsed = parseCsv(await f.text())
-            setFileName(f.name)
-            setRows(parsed)
-            setMapping(guess(parsed[0] ?? []))
+            try {
+              const content = await f.text()
+              if (read !== fileRead.current) return
+              const parsed = parseCsv(content)
+              setFileName(f.name)
+              setRows(parsed)
+              setMapping(guess(parsed[0] ?? []))
+            } catch (error) {
+              if (read === fileRead.current) a.setMsg({ ok: false, text: error instanceof Error ? error.message : 'Lecture du fichier impossible.' })
+            }
           }}
         />
         {fileName && (
@@ -88,6 +100,7 @@ export function Import() {
                 {importFieldLabels[f]}
                 <select
                   value={mapping[f] ?? ''}
+                  disabled={a.busy}
                   onChange={(e) => {
                     setServer(null)
                     setMapping({ ...mapping, [f]: e.target.value === '' ? undefined : Number(e.target.value) })
@@ -105,7 +118,7 @@ export function Import() {
           </div>
           <label className="pl-label">
             Provenance du fichier (obligatoire)
-            <select value={source} onChange={(e) => setSource(e.target.value as ImportSource | '')}>
+            <select value={source} disabled={a.busy} onChange={(e) => { setServer(null); setSource(e.target.value as ImportSource | '') }}>
               <option value="">Choisir…</option>
               <option value="PLANITY_EXPORT">Export Planity (fait par la pro)</option>
               <option value="IMPORT">Autre fichier (tableur, carnet…)</option>

@@ -20,11 +20,12 @@ import { anonymizeCustomer, exportCustomer } from '../../src/engine/privacy'
 import { expectedJobs } from '../../src/engine/schedule'
 import type { Provenance } from '../../src/core/types'
 import { planImport, summarize, type ImportRow, type ImportSource } from '../../src/pilot/import'
+import { applyProfileSection, type ProfileSection } from '../../src/pilot/onboarding'
 import type { NoviaStore } from '../../src/engine/store'
 import type { Db, Sql } from '../infra/db'
 import { createShadowProviders, type ServerClock } from '../infra/shadow-providers'
 import { audit } from '../repositories/audit'
-import { loadProfile } from '../repositories/business'
+import { loadProfile, loadStoredProfile, saveProfile } from '../repositories/business'
 import { syncJobs } from '../repositories/jobs'
 import { loadState, saveState, type Actor } from '../repositories/state'
 
@@ -336,6 +337,24 @@ export function createNoviaApp(deps: { db: Db; clock: ServerClock }) {
     })
   }
 
+  /** Profil, réglage effectif et échéances changent ensemble, sous le même verrou. */
+  async function updateProfileSection(businessId: string, actor: Actor, section: ProfileSection, value: unknown) {
+    return pilotChange(businessId, async (sql) => {
+      const profile = applyProfileSection(await loadStoredProfile(sql, businessId), section, value)
+      await saveProfile(sql, businessId, profile, actor)
+      const loaded = await loadState(sql, businessId)
+      const unit = unitStore(loaded, (prev, next) => saveState(sql, prev, next, actor))
+      if (section === 'rules') {
+        const engine = createEngine({ store: unit.store, profile, providers, execution: 'shadow', dispatch: 'deferred' })
+        const result = await engine.execute({ type: 'SettingsChanged', settings: { sendWindow: profile.rules.sendWindow } })
+        if (unit.failure()) throw unit.failure()
+        if (!result.ok) throw new Error(result.error)
+      }
+      const state = unit.read()
+      await syncJobs(sql, businessId, expectedJobs(state, { ...profile.rules, sendWindow: state.settings.sendWindow }, timeZoneOf(profile), clock.now()))
+    })
+  }
+
   async function auditLog(businessId: string, limit = 100) {
     return db.businessTx(businessId, async (c) =>
       (await c.query(`select at, actor_type, actor_id, action, entity_type, entity_id, detail from audit_log where business_id = $1 order by id desc limit $2`, [businessId, limit])).rows.map(
@@ -391,6 +410,7 @@ export function createNoviaApp(deps: { db: Db; clock: ServerClock }) {
     pilotMetrics,
     importCustomers,
     pilotChange,
+    updateProfileSection,
     auditLog,
     exportCustomerData,
     anonymizeCustomerData,

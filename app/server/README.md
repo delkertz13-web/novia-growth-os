@@ -68,7 +68,15 @@ Procédure complète, hypothèses fragiles et retour arrière : [`../DEPLOY-SCAL
 3. **Restauration logique** : `server/ops/restore.sh fichier.sql` sur une base **vide** : migrations, puis données, en une transaction.
    Les sessions ne sont pas restaurées (reconnexion par passkey).
 
-La procédure 2→3 est **prouvée par un test** (`server/test/backup.test.ts`) : base vide → migrations → données → l'application relit exactement le même état, les mêmes échéances, le même journal, et continue de fonctionner.
+La procédure 2→3 est **prouvée localement avec un superutilisateur** (`server/test/backup.test.ts`) : base vide → migrations → données → l'application relit exactement le même état, les mêmes échéances, le même journal, et continue de fonctionner. Les commandes de restauration désactivent des déclencheurs et le dump contourne FORCE RLS : leur compatibilité avec les privilèges de PostgreSQL managé reste à valider. Avant toute donnée réelle, effectuer une restauration managée et vérifier les accès applicatifs (voir `DEPLOY-SCALEWAY.md`).
+
+## Vérification locale du pilote
+
+`npm run test:pilot` exige PostgreSQL et échoue s'il est absent, au lieu de laisser passer une suite dont les tests serveur sont ignorés.
+PostgreSQL 16 est détecté sur Linux et Homebrew (Mac Intel / Apple Silicon).
+Pour une installation ailleurs, définir `NOVIA_TEST_PG_BIN` vers le dossier contenant `initdb`, `pg_ctl`, `pg_dump` et `psql`.
+Le cluster et les bases de test sont temporaires. `NOVIA_TEST_PG_URL` peut désigner un serveur de test dédié ; ne jamais désigner une base de production.
+Sur ce Mac, utiliser Node 24 : `export PATH=/opt/homebrew/opt/node@24/bin:$PATH`.
 
 ## Menaces principales et parades
 

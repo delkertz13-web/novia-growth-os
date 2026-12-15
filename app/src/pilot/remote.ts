@@ -48,6 +48,16 @@ export function createRemoteEngine(initial: PilotSnapshot, transport: PilotTrans
     syncing ??= transport
       .state()
       .then((s) => {
+        if (s.profile.businessId !== profile.businessId || s.state.businessId !== profile.businessId)
+          throw new Error('Isolation : le serveur a renvoyé une autre entreprise.')
+        // Conserver la référence lue par les écrans, mais remplacer toutes ses sections
+        // AVANT de notifier les abonnés à l'état.
+        const { identity, services, content } = profile
+        Object.assign(identity, s.profile.identity)
+        services.items.splice(0, services.items.length, ...s.profile.services.items)
+        Object.assign(services, { ...s.profile.services, items: services.items })
+        Object.assign(content, s.profile.content)
+        Object.assign(profile, s.profile, { identity, services, content })
         revision = s.revision
         store.replace(s.state)
       })
@@ -83,7 +93,7 @@ export function createRemoteEngine(initial: PilotSnapshot, transport: PilotTrans
     store,
     profile,
     execution: 'shadow',
-    timeZone: timeZoneOf(profile),
+    get timeZone() { return timeZoneOf(profile) },
     clockMode: 'system',
     now: () => clock.now(),
   }

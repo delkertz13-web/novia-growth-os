@@ -6,10 +6,10 @@
  * Aucune de ces routes ne déclenche un envoi : NOVIA reste en shadow.
  */
 import type { TemplateId } from '../../src/config/profile'
-import { applyProfileSection, FACT_KEYS, PROFILE_SECTIONS, type ProfileSection } from '../../src/pilot/onboarding'
+import { FACT_KEYS, PROFILE_SECTIONS, type ProfileSection } from '../../src/pilot/onboarding'
 import { MAX_IMPORT_ROWS, type ImportRow } from '../../src/pilot/import'
 import type { DecisionFilter, NoviaApp } from '../application/novia'
-import { loadProfile, loadStoredProfile, saveProfile } from '../repositories/business'
+import { loadProfile, loadStoredProfile } from '../repositories/business'
 import {
   approveTemplate,
   archiveTemplate,
@@ -67,10 +67,7 @@ export async function pilotRoutes(x: PilotRouteContext): Promise<boolean> {
     owner()
     if (!PROFILE_SECTIONS.includes(section[1] as ProfileSection)) throw new InputError('Section inconnue.')
     const body = await x.body()
-    await app.pilotChange(b, async (c) => {
-      const p = await loadStoredProfile(c, b)
-      await saveProfile(c, b, applyProfileSection(p, section[1] as ProfileSection, body.value), actor)
-    })
+    await app.updateProfileSection(b, actor, section[1] as ProfileSection, body.value)
     return x.send(200, { ok: true }), true
   }
 

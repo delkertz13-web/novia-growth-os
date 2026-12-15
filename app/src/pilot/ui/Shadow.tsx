@@ -42,6 +42,12 @@ export function Shadow() {
     return d ? (end ? salon.addDays(d, 1) : d).toISOString() : undefined
   }
   const m = metrics.data
+  const refreshFeedback = async () => {
+    await Promise.all([
+      metrics.reload(),
+      pilotApi.decisions(q).then((result) => setRows(result.decisions)),
+    ])
+  }
 
   return (
     <PilotPage title="Shadow Control Center">
@@ -167,7 +173,7 @@ export function Shadow() {
         {!list.data && <Loading error={list.error} />}
         {list.data && !shown.length && <p className="pl-msg">Aucune décision pour l’instant. Saisissez des RDV et leurs statuts : NOVIA dira ce qu’elle aurait fait.</p>}
         {shown.map((d) => (
-          <Decision key={d.id} d={d} customer={nameOf(d.customer_id)} />
+          <Decision key={d.id} d={d} customer={nameOf(d.customer_id)} onSaved={refreshFeedback} />
         ))}
       </div>
       {novia.execution !== 'shadow' && <p className="pl-msg pl-msg--error">Attention : ce compte n’est pas en mode shadow.</p>}
@@ -175,7 +181,7 @@ export function Shadow() {
   )
 }
 
-function Decision({ d, customer }: { d: ShadowDecisionRow; customer?: string }) {
+function Decision({ d, customer, onSaved }: { d: ShadowDecisionRow; customer?: string; onSaved: () => Promise<void> }) {
   const n = narrate(d, { time: `${fmt.dayShort(d.at)} ${fmt.time(d.at)}`, customer })
   const me = pilotSession()?.user.id
   const mine = d.feedback.find((f) => f.userId === me)
@@ -222,7 +228,10 @@ function Decision({ d, customer }: { d: ShadowDecisionRow; customer?: string }) 
       {verdict && (
         <div className="pl-grid pl-noprint">
           <input type="text" aria-label="Commentaire" placeholder="Commentaire (facultatif)" maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
-          <button type="button" className="btn btn--primary btn--sm" disabled={a.busy} onClick={() => a.run(() => pilotApi.feedback(d.id, verdict, comment), 'Avis enregistré. Il ne change aucune règle.')}>
+          <button type="button" className="btn btn--primary btn--sm" disabled={a.busy} onClick={() => a.run(async () => {
+            await pilotApi.feedback(d.id, verdict, comment)
+            await onSaved()
+          }, 'Avis enregistré. Il ne change aucune règle.')}>
             Enregistrer mon avis
           </button>
         </div>

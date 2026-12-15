@@ -1,62 +1,56 @@
 # P3 · PILOT 001 OPERATIONAL READINESS : rapport
 
-16/11/2026 · branche `pilot/p3-readiness` → PR vers `claude/project-thread-lcup8r` · **à valider, rien n'est déployé**
+Revue du **15/12/2026** · branche `pilot/p3-readiness` → [PR #6](https://github.com/delkertz13-web/novia-growth-os/pull/6), base `claude/project-thread-lcup8r` · **à valider, aucun déploiement effectué**
 
 **En une phrase :** NOVIA Pro sait désormais préparer PILOT-001 avec la professionnelle, dire ce qui bloque chaque
 capacité et pourquoi, observer en shadow, recueillir son avis et importer ses clientes. Elle reste incapable d'envoyer
 un SMS, d'appeler, d'encaisser, de publier ou de déclencher GHL. Aucune information sur la Nail Artist n'a été
 inventée : PILOT-001 démarre vide, tout « Inconnu ».
 
-## 1. État de la PR
+## 1. État de la PR et reprise
 
-- P2 (PR #5) fusionnée après la vérification finale (commit `74fa29f`).
-- P3 : nouvelle branche `pilot/p3-readiness`, nouvelle PR, non fusionnée.
-- Vérifié sur cette branche :
-  - 276 tests verts, dont les 250 existants, intacts ;
-  - les mêmes 276 tests verts dans 3 fuseaux horaires ;
-  - les deux vérifications de types passent ;
-  - les trois builds passent (démo, pilote, serveur) ;
-  - parcours démo 33/33, KPI 295 / 35 / 80 / 245 ;
-  - parcours pilote P3 21/21 (Chromium, iPhone émulé, passkey virtuelle).
+- La [PR #5 (P2)](https://github.com/delkertz13-web/novia-growth-os/pull/5) était **déjà fusionnée** lors de cette reprise : GitHub confirme le 16/11/2026 à 00:11:51 UTC, commit `74fa29fa5fc18189efdb5ca5ab6407998fbd025d`. Aucune nouvelle fusion n'a été effectuée.
+- La PR #6 et sa branche P3 existaient également. Elles sont reprises et corrigées, sans créer une PR concurrente. **PR #6 ouverte, non fusionnée.**
+- L'état P3 reçu (`1563188`) a d'abord été vérifié : **276 tests passent avec PostgreSQL 16 réel, aucun ignoré**, incluant les tests hérités de P2. Le chiffre historique de 250 tests P2 n'est pas présenté comme une nouvelle exécution isolée de cette ancienne branche.
+- Après corrections : **280 tests passent dans chacun des quatre fuseaux** Europe/Paris, America/New_York, Asia/Tokyo et Pacific/Kiritimati ; aucun test ignoré. Types front/serveur et builds démo/pilote/serveur passent.
+- La démonstration a été rejouée dans Chromium à 390 × 844 : **32 contrôles réussis**, KPI **295 / 35 / 80 / 245**. Le précédent « 33/33 » était un résultat historique ; ce nouveau parcours n'en reprend pas artificiellement le compteur.
+- Le parcours pilote a été vérifié avec serveur compilé, PostgreSQL 16 local et authentificateur virtuel. Voir §17–18 pour les opérations réellement vérifiées.
+
+### Corrections de la reprise
+
+1. Une modification du profil est relue immédiatement par le cockpit : identité, prestations, fuseau et autorité de l'agenda. Les références utilisées par les écrans sont conservées ; un instantané d'une autre entreprise est refusé.
+2. Enregistrer les règles actualise aussi la plage d'envoi effective et les échéances persistantes, dans la même transaction. Une modification invalide ne laisse aucun changement partiel.
+3. Un CSV mal formé est refusé. Remplacer le fichier efface l'ancien aperçu, même si le nouveau fichier est invalide ; modifier la provenance oblige à refaire l'aperçu. Un téléphone composé uniquement de ponctuation est invalide.
+4. Après un avis shadow, la décision et ses métriques sont relues sans recharger la page. Aucun avis ne change les règles.
+5. Les écrans financiers du pilote parlent de montants observés ou déclarés, sans présenter le shadow comme du revenu gagné par NOVIA.
+6. Le lanceur de tests détecte PostgreSQL 16 sur macOS ; `test:pilot` échoue si PostgreSQL manque. Le nettoyage ne coupe plus les connexions aux autres bases `novia_*` d'un serveur fourni.
+7. Sharp est mis à jour en 0.35.6 après une alerte de dépendance ; audit npm sans vulnérabilité connue au contrôle, et conversion AVIF vérifiée.
+8. Les dossiers Scaleway et coûts sont corrigés d'après la documentation officielle actuelle, avec les limites de validation explicites.
 
 ## 2. Préparation du déploiement
 
-- **Aucun déploiement effectué** : il n'existe ni compte ni identifiant Scaleway. Rien n'a été simulé.
-- Tout est décrit dans `DEPLOY-SCALEWAY.md` :
-  - ressources à créer dans la console ;
-  - variables et secrets ;
-  - commandes (image versionnée, migrations, PILOT-001, invitation) ;
-  - vérifications après déploiement ;
-  - retour arrière (tags immuables) ;
-  - sauvegarde et restauration.
-- Hypothèses fragiles, signalées **avant** le déploiement :
-  - **Ordonnanceur.** Avec `min-scale = 1`, la documentation ne garantit pas que le CPU reste actif entre deux requêtes.
-    - Parade codée : un **déclencheur CRON** chaque minute → `POST /` + jeton (`NOVIA_CRON_TOKEN`, ≥ 32 caractères, comparaison à temps constant).
-    - Le minuteur de 30 s reste en complément. Les échéances vivent en base : jamais de double traitement.
-  - **Secrets.** La doc Scaleway indique que les secrets des Serverless Containers ne sont pas encore reliés à Secret Manager.
-    - On utilise donc les variables secrètes du conteneur ; Secret Manager sert de coffre de référence.
-  - **Autres points à vérifier dans la console** :
-    - le CRON n'envoie pas d'en-tête : le jeton est dans le corps ;
-    - le point d'accès public reste ouvert ;
-    - le health check ne redémarre pas le conteneur ;
-    - TLS vers PostgreSQL ;
-    - limites du conteneur ;
-    - adresse IP vue derrière le proxy.
-- Robustesse ajoutée : une coupure de la base (maintenance, bascule) n'arrête plus le processus. Vérifié en redémarrant PostgreSQL pendant le parcours.
+**Aucun déploiement effectué et aucun accès Scaleway fourni ici.** L'existence éventuelle d'un compte n'a pas été vérifiée.
+
+[DEPLOY-SCALEWAY.md](DEPLOY-SCALEWAY.md) décrit les ressources Paris, secrets, migrations, création d'un PILOT-001 vide, invitation, contrôle de santé, ordonnanceur, retour arrière, sauvegarde et restauration.
+
+Points à qualifier dans la console avant tout usage réel :
+
+- **Ordonnanceur :** le minuteur de 30 secondes est complété par un CRON chaque minute, `POST /`, jeton secret. Le CRON n'est pas une garantie d'exécution toutes les 30 secondes ; mesurer le retard après inactivité et redémarrage.
+- **CRON et sondes :** la documentation actuelle propose méthode, chemin, fuseau et en-têtes personnalisés. L'API v1 propose des sondes de vie/démarrage ; les anciennes restrictions du dossier ont été corrigées.
+- **Secrets, TLS, réseau et limites :** configuration documentée, à vérifier sur l'infrastructure cible. La santé du processus ne prouve pas à elle seule celle de PostgreSQL.
+- **Sauvegarde/restauration :** les tests locaux passent avec un superutilisateur PostgreSQL. Cela **ne prouve pas** que l'export/restauration logique actuel fonctionne avec les privilèges limités de la base managée Scaleway. Activer les sauvegardes managées et prouver une restauration isolée avant toute donnée réelle, en conservant RLS. La compatibilité de l'export logique reste à valider.
+- **Image Docker :** dossier et Dockerfile présents ; image non construite ni exécutée dans cette reprise. Les builds applicatifs et le serveur compilé ont été vérifiés localement.
+
+Les liens officiels et les commandes de recette sont dans le dossier. Aucun état « déployé et prêt » n'est revendiqué.
 
 ## 3. Coûts connus et inconnus
 
-Détail dans `PILOT-INFRA-COSTS.md`.
+Détail et source officielle relue le 15/12/2026 dans [PILOT-INFRA-COSTS.md](PILOT-INFRA-COSTS.md).
 
-- **Conteneur** : ≈ 6 € / mois. Hypothèse : 0,25 vCPU et 0,5 Go permanents. Tarifs lus dans la FAQ Scaleway, **à reconfirmer**.
-- **À CONFIRMER DANS LA CONSOLE SCALEWAY** :
-  - PostgreSQL managé ;
-  - sauvegardes ;
-  - Secret Manager ;
-  - registre d'images ;
-  - CRON ;
-  - domaine.
-- **Total mensuel : inconnu** tant que ces prix ne sont pas lus dans la console. Aucun prix n'a été inventé.
+- Conteneur seul : **6,27 € HT / 30 jours sous hypothèses** (0,25 vCPU, 0,5 Go, fonctionnement permanent et franchises entièrement disponibles), ou **9,07 € sans franchise**. La taille nécessaire et la facturation effective restent à confirmer.
+- PostgreSQL managé : **TO CONFIRM IN SCALEWAY CONSOLE**.
+- Sauvegardes, registre, secrets, CRON et domaine : montants non vérifiés dans la console, donc inconnus.
+- **Total mensuel inconnu**. Aucun budget global ni coût de base n'a été inventé.
 
 ## 4. Préparation (mode rendez-vous)
 
@@ -149,7 +143,7 @@ Accès : NOVIA → **Pilote** → **Saisies**.
 ## 12. Shadow Control Center
 
 - Chaque décision est racontée, par exemple : « lun. 16 nov. 14h00 · Ana A. · Nouveau RDV saisi → NOVIA aurait : Message W02 · confirmation → ✗ Texte de confirmation de RDV, ✗ Nom commercial → Résultat : bloqué… ».
-- Les noms des vérifications sont en français ; le détail technique est repliable.
+- Les noms des vérifications sont en français ; le détail technique est repliable. L’exemple ci-dessus illustre le format et ne décrit pas une cliente réelle.
 - Filtres : cliente, workflow, résultat, dates (validés par le serveur), et texte de la raison.
 
 ## 13. Avis
@@ -178,7 +172,7 @@ Accès : NOVIA → **Pilote** → **Saisies**.
 - Aperçu : nouvelles, déjà dans NOVIA, en double dans le fichier, invalides.
 - Avant d'importer, le serveur **recalcule** l'aperçu : il ne fait jamais confiance à celui du navigateur.
 - Ce que l'import ne fait jamais : créer un consentement marketing (testé). Ni scraping, ni automatisation Planity.
-- Limites : 2 000 lignes, 1 Mo. Rejouer un import n'ajoute rien.
+- Limites : 2 000 lignes, fichier de 900 Ko maximum dans l’écran et requête API de 1 Mio maximum. Rejouer un import n’ajoute rien. Les CSV mal formés sont refusés avant import.
 
 ## 16. Connexion (UX)
 
@@ -188,49 +182,64 @@ Accès : NOVIA → **Pilote** → **Saisies**.
   - première connexion : « Activer Face ID / empreinte / code » ;
   - annulation : « Connexion annulée. Vous pouvez réessayer. »
 
-## 17. Tests
+## 17. Tests et preuves de la revue
 
-- **276 au total = 250 existants + 26 nouveaux.** Le compte n'a pas été gonflé : chaque test vérifie un comportement.
-- Côté serveur, 13 tests de bout en bout (vrai HTTP, vraie base, vraies passkeys) :
-  - entreprise vide ;
-  - lecture sans effet ;
-  - fait estimé repris sur un autre appareil ;
-  - droits OWNER / PRO ;
-  - isolation ;
-  - cycle de vie des messages ;
-  - FAQ approuvée ou inconnue ;
-  - Planity fait foi ;
-  - provenance ;
-  - correction et liste d'attente ;
-  - Shadow Control Center, avis et métriques ;
-  - import ;
-  - CRON.
-- Partie pure, 11 tests : inconnu, estimé, vérifié, readiness, validation, CSV, récit des décisions.
-- 1 test moteur : aucune disponibilité inventée.
-- 1 test d'architecture : les écrans pilote sont branchés seulement par la composition pilote.
+**280 tests, 22 fichiers, aucun ignoré**, avec PostgreSQL **16.16** réel ; Node **24** sur ce poste.
+
+Commandes de recette depuis `app/` (PostgreSQL 16 installé ou chemin explicite `NOVIA_TEST_PG_BIN`) :
+
+```sh
+npm ci
+npm run test:pilot
+NOVIA_REQUIRE_PG=1 npm run test:tz
+npm run typecheck
+npm run build
+npm run build:pilot
+npm run build:server
+npm audit
+```
+
+Les 276 tests reçus restent verts. Quatre nouveaux tests couvrent la synchronisation du profil/agenda/fuseau, le refus d'un instantané inter-entreprises, les CSV mal formés/téléphones invalides et la mise à jour atomique des règles/échéances. Les suites existantes vérifient notamment : droits OWNER/PRO, isolation en base, consentements et STOP, idempotence, concurrence, redémarrage, sauvegarde/restauration locale, Planity, messages/FAQ approuvés, import, feedback, métriques et CRON.
+
+Contrôles supplémentaires : audit npm **0 vulnérabilité connue** au moment du contrôle ; conversion AVIF avec Sharp réussie ; diff sans erreur d'espacement. Les tests de sauvegarde sont locaux et ne lèvent pas la réserve Scaleway du §2.
+
+### Parcours navigateur pilote rejoué
+
+Sur une entreprise de test **`qa-p3`**, dans une base locale isolée, avec des fixtures explicitement réservées à la recette — aucune donnée de la vraie professionnelle ni d'une vraie cliente :
+
+- première connexion avec authentificateur virtuel ; entreprise vide, informations inconnues et Voice non configurée ;
+- neuf pages pilote et dix sections de préparation accessibles à 390 px, sans débordement horizontal de la page ;
+- identité estimée enregistrée, visible dans l'accueil sans rechargement, conservée après rechargement ;
+- aperçu CSV sans écriture, dédoublonnage, provenance invalidant l'aperçu, fichier mal formé effaçant l'ancien aperçu ; import d'une seule cliente de test avec provenance IMPORT et sans consentement marketing ;
+- rédaction puis approbation d'un message et d'une FAQ de test ;
+- saisie d'un RDV observé avec provenance OWNER_MANUAL, bandeau Planity, décision shadow bloquée avec raison lisible ;
+- avis enregistré, métrique exacte, profil inchangé ; affichage de l'avis et des compteurs actualisé sans rechargement ;
+- montants identifiés comme observés/déclarés, métriques initialement à zéro, résumé imprimable ;
+- aucune erreur JavaScript ni requête vers un service externe dans les parcours surveillés.
+
+Les résultats historiques « Pilot 14/14 » et « P3 21/21 » ne sont pas assimilés à cette nouvelle recette. Aucun contenu de test n'a été prérempli dans un PILOT-001 réel.
 
 ## 18. Mobile
 
-- Parcours P3 en iPhone émulé (390 px) : aucun défilement horizontal sur la readiness, la préparation et le Shadow Control Center. Captures faites.
-- Les écrans P3 suivent le thème sombre de NOVIA Pro. Le résumé s'imprime en clair (Imprimer → PDF).
-- **QA réel iPhone / Safari : PENDING QA.** Ne bloque pas P3, mais reste requis avant la première utilisation autonome de la pro.
+- Recette dans **Chromium**, largeur 390 px et comportement mobile émulé. Captures inspectées pour la préparation et le Shadow Control Center ; résumé contrôlé en mode impression.
+- L'émulation ne valide ni Safari ni un iPhone physique.
+- **QA réel iPhone / Safari : PENDING QA.** Ne bloque pas la livraison P3 ; reste requis avant la première utilisation autonome de la pro.
 
 ## 19. Démo
 
-- Intacte : parcours 33/33, KPI 295 / 35 / 80 / 245.
-- Le build démo ne contient ni les écrans pilote ni aucun appel `/api/` (vérifié dans le bundle).
-- Le build pilote ne contient aucune donnée de démo.
+- **32 contrôles navigateur réussis dans cette reprise** : accueil, galerie, réservation fictive, W02, absence/Recovery, SmartFill et RDV dans l'agenda, fiche/conversation/reprise humaine, Voice simulée et RDV, revenus, réglages, réinitialisation.
+- KPI de référence **295 / 35 / 80 / 245** vérifiés ; la réinitialisation rétablit les valeurs attendues.
+- Aucun appel API backend, aucune requête externe et aucune erreur JavaScript observés pendant ce parcours.
+- Build démo vérifié sans `/api/` ni Shadow Control Center ; séparation démo/pilote couverte par les tests d'architecture. Les fixtures de démonstration restent réservées à la démo.
 
-## 20. Limites restantes
+## 20. Limites et validation attendue
 
-- **Pas de déploiement réel** tant que le compte Scaleway n'existe pas. Coûts de la base inconnus.
-- **Profil dans le cockpit** : une modification faite dans la Préparation s'applique au serveur tout de suite. Dans l'appareil, l'affichage du cockpit (horaires, bandeau d'agenda) ne la montre qu'après rechargement de la page.
-- **Import des RDV** (en plus des clientes) : non fait. Les RDV se saisissent un par un.
-- **Question ouverte (rappel)** : un rappel de RDV à une cliente qui a répondu STOP est-il un message de service ? Toujours en attente de ta décision.
-- **Rien n'est envoyé :**
-  - ni SMS, ni appel, ni Voice ;
-  - ni paiement, ni publication ;
-  - ni GHL, ni Planity connecté ;
-  - aucune vraie cliente contactée.
+- **PR #6 à relire et valider ; non fusionnée.** P4 n'a pas commencé.
+- **Scaleway non déployé** : coût total, ressources, image conteneur, réseau/TLS, ordonnanceur et restauration managée restent à qualifier sur la cible. La sauvegarde locale ne vaut pas une preuve cloud.
+- **QA iPhone / Safari : PENDING QA**, non bloquant pour P3.
+- Les vraies informations, prestations, textes, FAQ, tarifs, règles et consentements doivent être fournis puis approuvés par la professionnelle/propriétaire. Les fonctions existent ; ces données ne sont pas inventées.
+- Import de clientes seulement ; les RDV observés se saisissent individuellement.
+- Question métier héritée : traitement d'un rappel de RDV après STOP. En attendant une décision explicite, aucun envoi réel n'est permis et les protections existantes restent en place.
+- **Aucun SMS, Voice, appel, paiement réel, publication, GHL ou Planity connecté ; aucune vraie cliente contactée.**
 
-**P3 s'arrête ici.** P4 n'est pas commencé : ni GHL, ni Planity, aucune cliente contactée. En attente de ta validation.
+**Arrêt avant P4. Ce rapport et la PR #6 sont présentés pour validation.**

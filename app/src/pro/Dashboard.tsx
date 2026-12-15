@@ -73,7 +73,7 @@ export function Dashboard() {
 
       <section className="ck-panel" aria-label="Le salon aujourd’hui">
         <div className="ck-panel__main">
-          <span className="ck-label">CA du jour</span>
+          <span className="ck-label">{novia.execution === 'shadow' ? 'CA observé du jour' : 'CA du jour'}</span>
           <span className="ck-big">
             <Counter value={rev.todayBooked + rev.todayConfirmed} format={formatEUR} />
           </span>
@@ -100,7 +100,7 @@ export function Dashboard() {
             <span className="ck-kpi__v">
               <Counter value={rev.noviaWonThisMonth} format={formatEUR} />
             </span>
-            <span className="ck-kpi__l">gagné par NOVIA ce mois</span>
+            <span className="ck-kpi__l">{novia.execution === 'shadow' ? 'attribution observée ce mois' : 'gagné par NOVIA ce mois'}</span>
             <span className="ck-kpi__lv">dont {formatEUR(rev.noviaConfirmedThisMonth)} confirmé</span>
           </Link>
           <Link to="/pro/novia" className="ck-kpi">
@@ -115,6 +115,7 @@ export function Dashboard() {
           <Icon name="info" size={15} /> Comment sont calculés ces chiffres ?
         </button>
       </section>
+      {novia.execution === 'shadow' && <p className="muted">Montants observés ou déclarés par la pro. Le shadow ne prouve aucun revenu gagné grâce à NOVIA.</p>}
       <Sheet open={how} onClose={() => setHow(false)} label="Calcul des indicateurs">
         <KpiHelp onClose={() => setHow(false)} />
       </Sheet>

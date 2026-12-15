@@ -53,7 +53,7 @@ export function Novia() {
         <Link to="/pro/revenue" className="hub__tile">
           <Icon name="chart" size={20} />
           <strong>Revenus</strong>
-          <span>{formatEUR(won)} gagnés ce mois</span>
+          <span>{formatEUR(won)} {novia.execution === 'shadow' ? 'observés ce mois' : 'gagnés ce mois'}</span>
         </Link>
         <Link to="/pro/reglages" className="hub__tile">
           <Icon name="settings" size={20} />

@@ -102,6 +102,15 @@ describe('import CSV', () => {
     ])
   })
 
+  it('CSV mal formé refusé ; séparateurs dans les en-têtes et retours dans les champs préservés', () => {
+    expect(parseCsv('"Prénom;nom;libellé",mail\n"A\nB",test@example.invalid')).toEqual([
+      ['Prénom;nom;libellé', 'mail'], ['A\nB', 'test@example.invalid'],
+    ])
+    for (const csv of ['nom,mail\n"A,test@example.invalid', 'nom,mail\nA"B,test@example.invalid', 'nom,mail\n"A"B,test@example.invalid'])
+      expect(() => parseCsv(csv)).toThrow(/CSV invalide/)
+    expect(planImport([{ line: 2, row: { firstName: 'Test', lastName: '', phone: '()....', email: '' } }], [])[0].outcome).toBe('invalid')
+  })
+
   it('aperçu : nouvelles, doublons (base et fichier), invalides ; correspondance explicite', () => {
     const rows = parseCsv('tel;prenom;nom;mail\n0611111111;Ana;A;\n06 11 11 11 11;Ana;Bis;\n0622222222;X;Y;\n;;Z;\n;Bea;B;bea@exemple.invalid\n;Cy;C;pas-un-mail')
     const mapped = mapRows(rows, { phone: 0, firstName: 1, lastName: 2, email: 3 })

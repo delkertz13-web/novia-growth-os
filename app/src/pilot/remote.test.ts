@@ -84,4 +84,45 @@ describe('front pilote : client de l’API NOVIA', () => {
     expect(device.engine.store.read().appointments).toHaveLength(0)
     expect(await device.engine.tick()).toBe(0)
   })
+
+  it('onboarding sur un autre appareil : profil, fuseau et autorité agenda sont relus sans rechargement', async () => {
+    const server = fakeServer()
+    const initial = await server.transport.state()
+    const next = structuredClone(initial)
+    next.revision++
+    next.profile.identity.timezone = { value: 'America/Montreal', status: 'verified' }
+    next.profile.identity.name = { value: 'Établissement de test', status: 'verified' }
+    next.profile.identity.openingHours.value = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [i, { open: '09:00', close: '18:00' }]))
+    next.profile.schedule.authority = { value: 'novia', status: 'verified' }
+    const remote = createRemoteEngine(initial, { ...server.transport, state: async () => next, revision: async () => next.revision }, createFixedClock(NOW))
+    const novia = createNovia(remote.engine)
+    const identity = novia.profile.identity
+    const services = novia.profile.services.items
+    const day = parseWall('2026-12-02T10:00:00', 'America/Montreal')
+    expect(novia.client.availableSlots(day, 'pose')).toEqual([])
+    const observed: string[] = []
+    novia.subscribe(() => observed.push(novia.profile.identity.name.value))
+    await remote.sync()
+    expect(observed).toEqual(['Établissement de test'])
+    expect(novia.profile.identity).toBe(identity)
+    expect(novia.profile.services.items).toBe(services)
+    expect(novia.timeZone).toBe('America/Montreal')
+    expect(remote.engine.timeZone).toBe('America/Montreal')
+    expect(novia.client.availableSlots(day, 'pose').length).toBeGreaterThan(0)
+    next.profile.schedule.authority.value = 'planity'
+    next.revision++
+    await remote.sync()
+    expect(novia.client.availableSlots(day, 'pose')).toEqual([])
+  })
+
+  it('un instantané d’une autre entreprise ne remplace ni le profil ni l’état', async () => {
+    const server = fakeServer()
+    const initial = await server.transport.state()
+    const foreign = structuredClone(initial)
+    foreign.profile.businessId = 'autre'
+    const remote = createRemoteEngine(initial, { ...server.transport, state: async () => foreign })
+    await expect(remote.refresh()).rejects.toThrow(/Isolation/)
+    expect(remote.engine.profile.businessId).toBe('pilot-x')
+    expect(remote.engine.store.read()).toEqual(initial.state)
+  })
 })

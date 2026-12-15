@@ -1,7 +1,6 @@
 # Déployer NOVIA Pilot sur Scaleway (Paris) : dossier prêt, déploiement NON effectué
 
-> **État au 16/11/2026 : rien n'est déployé.** Aucun compte ni identifiant Scaleway n'est disponible dans
-> l'environnement de travail. Ce dossier décrit ce qu'il faut créer et dans quel ordre ; aucune étape
+> **Revue au 15/12/2026 : aucun déploiement effectué dans cette reprise.** Aucun accès Scaleway n’a été fourni ici. Ce dossier décrit ce qu'il faut créer et dans quel ordre ; aucune étape
 > n'a été exécutée ni simulée. Les points marqués **À VÉRIFIER** viennent de la documentation publique
 > de Scaleway et doivent être confirmés dans la console au moment du déploiement.
 
@@ -14,12 +13,36 @@ secrets en variables secrètes du conteneur. Aucun SDK Scaleway dans le code : l
 |---|---|---|---|
 | 1 | Le minuteur interne (toutes les 30 s) tourne en continu | `min-scale = 1` garde une instance allouée, mais **aucune garantie documentée que le CPU reste actif entre deux requêtes** | Déclencheur **CRON Scaleway** chaque minute → `POST /` avec un jeton (`NOVIA_CRON_TOKEN`). Les échéances vivent en base : CRON + minuteur ne font jamais double emploi. |
 | 2 | Secret Manager injecte les secrets dans le conteneur | « Secrets on Serverless Containers are not linked with Secret Manager product yet » (doc Scaleway) | Utiliser les **variables d'environnement secrètes du conteneur** ; garder Secret Manager comme coffre de référence (copie manuelle, rotation tracée). **À VÉRIFIER** si l'intégration existe désormais. |
-| 3 | Le déclencheur CRON peut envoyer un en-tête d'authentification | Format documenté : expression cron en UTC (`* * * * *`), `POST /` avec les arguments **dans le corps** ; en-têtes non documentés | Le jeton est lu **dans le corps JSON** (`{"token": "…"}`), comparaison à temps constant, 10 appels/min max par IP. |
+| 3 | Configuration du déclencheur CRON | La documentation actuelle permet méthode, chemin, fuseau et en-têtes personnalisés. Les arguments JSON sont transmis dans le corps. | Choisir explicitement `POST`, chemin `/`, fuseau UTC, fréquence `* * * * *`, en-tête `Content-Type: application/json`, corps `{"token": "…"}`. Le jeton reste comparé à temps constant. |
 | 4 | Le point d'accès public peut être fermé | La FAQ indique qu'il ne peut pas être désactivé (le changelog dit autre chose) | Toute l'API exige session + appartenance ; la route CRON exige son jeton ; rien n'est exposé sans authentification. |
-| 5 | La vérification de santé redémarre un conteneur malade | Les health checks (TCP ou HTTP + chemin ; défauts : seuil 30, intervalle 10 s, délai 1 s) **ne redémarrent pas** le conteneur ; la directive Docker `HEALTHCHECK` est ignorée | Health check HTTP sur `/api/health` (réponse sans base). Surveillance : journaux JSON (`level: error`, `msg: scheduler`). |
+| 5 | Sondes de santé | L’API v1 remplace l’ancien `health_check` par `liveness_probe` et ajoute une sonde de démarrage. L’ancienne affirmation « aucun redémarrage » ne vaut donc pas pour v1. | Configurer les sondes dans la console sur `/api/health`. Cette route vérifie le processus, pas PostgreSQL ; tester aussi une lecture authentifiée et surveiller les erreurs du scheduler. |
 | 6 | TLS vers PostgreSQL | La base managée propose une connexion TLS avec certificat | `DATABASE_URL` avec `sslmode=require` (**À VÉRIFIER** au premier déploiement : certificat de l'autorité Scaleway si `verify-full` est exigé). |
-| 7 | Délais et mémoire du conteneur | Page « limitations » non consultable lors de la préparation | **À VÉRIFIER** : délai maximal de requête, mémoire minimale. L'import CSV est borné à 2 000 lignes / 1 Mo. |
+| 7 | Délais et mémoire du conteneur | Limites publiques consultées : 128–12 228 Mo, 70–6 000 mvCPU, requêtes de 10 s à 60 min. | Fixer un délai adapté puis mesurer l’import et le scheduler. Import borné à 2 000 lignes / 1 Mo ; quotas réels à confirmer dans le compte. |
 | 8 | L'adresse IP vue par le serveur est celle de l'appareil | Derrière le proxy de la plateforme, l'adresse peut être celle du proxy (**À VÉRIFIER** dans les journaux) | La limitation de débit par IP deviendrait alors globale (20 connexions/min) : suffisant pour 2 appareils, à revoir avant d'élargir. |
+
+### Sauvegardes : restriction importante de la base managée
+
+Le test local `backup.test.ts` utilise un **superutilisateur PostgreSQL**. La restauration logique
+actuelle produit des `DISABLE TRIGGER` et le dump doit contourner les politiques FORCE RLS.
+Scaleway limite les privilèges superutilisateur : **cette procédure locale ne constitue pas une
+preuve de compatibilité avec la base managée**. Ne pas supprimer RLS pour contourner ce point.
+
+Avant toute donnée réelle : activer les sauvegardes managées, restaurer une sauvegarde dans une
+base/instance isolée via la procédure Scaleway, puis vérifier profil, consentements, décisions et
+accès avec le rôle applicatif. La portabilité de l’export logique avec les privilèges réellement
+accordés reste **À VALIDER SUR SCALEWAY**. Sans cette preuve, ne pas annoncer un pilote déployé prêt.
+
+Sources officielles relues le 15/12/2026 :
+- [Déclencheurs CRON](https://www.scaleway.com/en/docs/serverless-containers/scaling-and-triggers/add-trigger-to-a-container/)
+- [Migration API v1 et sondes](https://www.scaleway.com/en/docs/serverless-containers/deployment/v1-migration-guide/)
+- [Limites des conteneurs](https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/)
+- [Concepts : min-scale et secrets](https://www.scaleway.com/en/docs/serverless-containers/concepts/)
+- [Privilèges PostgreSQL managé](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/reference-content/shared-responsibility-model/)
+- [Sauvegardes managées](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups/)
+- [Contraintes de pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html)
+
+Le CRON est un réveil de secours chaque minute, **pas une garantie d’exécution toutes les 30 secondes**.
+Mesurer un retard d’échéance après une période inactive et après redémarrage lors de la recette cloud.
 
 ## 2. Ressources à créer (console Scaleway)
 
@@ -34,7 +57,7 @@ secrets en variables secrètes du conteneur. Aucun SDK Scaleway dans le code : l
    - ressources : la plus petite taille qui démarre l'image (à mesurer ; **À VÉRIFIER**) ;
    - health check HTTP : chemin `/api/health` ;
    - variables (§3).
-5. **Déclencheur CRON** sur le conteneur : `* * * * *` (UTC), corps `{"token": "<NOVIA_CRON_TOKEN>"}`.
+5. **Déclencheur CRON** sur le conteneur : `* * * * *` (UTC), méthode POST, chemin `/`, `Content-Type: application/json`, corps `{"token": "<NOVIA_CRON_TOKEN>"}`.
 6. **Domaine** : CNAME vers le conteneur (ex. `pilote.<domaine>`), certificat géré. Les passkeys sont liées à ce domaine :
    **le choisir définitivement avant d'inviter la pro**.
 7. **Secret Manager** : y ranger `DATABASE_URL`, `MIGRATION_DATABASE_URL`, `NOVIA_CRON_TOKEN` (référence), puis les recopier en
@@ -94,10 +117,10 @@ la base au démarrage. Alternative possible : un job Serverless avec la même im
 ## 7. Sauvegarde et restauration
 
 1. **Managée** : sauvegardes automatiques quotidiennes de l'instance (console → base → sauvegardes), restauration vers une
-   nouvelle instance. Rétention et prix : **À VÉRIFIER** (voir `PILOT-INFRA-COSTS.md`).
+   nouvelle instance et essai réel obligatoire. Rétention et prix : **À VÉRIFIER** (voir `PILOT-INFRA-COSTS.md`).
 2. **Logique, portable** : `server/ops/backup.sh fichier.sql` (données seules ; chiffrer, stocker en UE) puis
-   `server/ops/restore.sh fichier.sql` sur une base vide migrée. Procédure prouvée par `server/test/backup.test.ts`.
-3. Avant chaque déploiement de schéma : une sauvegarde logique manuelle.
+   `server/ops/restore.sh fichier.sql` sur une base vide migrée. Procédure prouvée **localement avec superutilisateur** par `server/test/backup.test.ts`, pas sur Scaleway (voir restriction §1).
+3. Avant chaque déploiement de schéma : une sauvegarde managée à la demande ; export logique uniquement après validation de ses privilèges et de sa restauration.
 
 ## 8. Ce que ce déploiement ne fait PAS
 
