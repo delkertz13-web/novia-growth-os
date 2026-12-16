@@ -11,6 +11,7 @@
  *   les contrôles de démo sont injectés par la composition (src/app/demo.ts).
  */
 import { serviceOf, timeZoneOf, type BusinessProfile } from '../config/profile'
+import { requirementMet, requirementsFor } from '../config/requirements'
 import type { ConsentChange } from '../core/consent'
 import { availableSlots as slotsOf } from '../core/availability'
 import { computeRevenue } from '../core/revenue'
@@ -88,15 +89,17 @@ const toIntent = <T>(r: EngineResult<T>): IntentResult<T> => (r.ok ? { ok: true,
 
 export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) => DemoControls } = {}) {
   const { profile } = engine
-  const tz = timeZoneOf(profile)
+  const tz = () => timeZoneOf(profile)
   const snapshot = () => engine.store.read()
   const run = async <T>(draft: Draft): Promise<IntentResult<T>> => toIntent(await engine.execute<T>(draft))
   const services = () => profile.services.items.filter((s) => s.active)
   const rulesNow = () => ({ ...profile.rules, sendWindow: snapshot().settings.sendWindow })
   const revenue = (period?: { from: Date; to: Date }) => computeRevenue(snapshot().appointments, snapshot().opportunities, period)
+  // aucune fausse disponibilité : sans agenda NOVIA vérifié (ex. Planity fait foi), aucun créneau n'est proposé
+  const onlineBooking = () => requirementsFor(profile, 'booking_online').every((r) => requirementMet(r, engine.execution === 'simulated'))
   const slots = (day: Date, serviceId: string) => {
     const s = serviceOf(profile, serviceId)
-    return s ? slotsOf(day, s.durationMin, profile.identity.openingHours.value, snapshot().appointments, engine.now(), tz, profile.booking.value.slotStepMin) : []
+    return s && onlineBooking() ? slotsOf(day, s.durationMin, profile.identity.openingHours.value, snapshot().appointments, engine.now(), tz(), profile.booking.value.slotStepMin) : []
   }
 
   /** Statut réel d'un rendez-vous, toujours déclaré par la professionnelle depuis le cockpit. */
@@ -111,7 +114,7 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
           : { type: 'BookingRescheduled', appointmentId, newStart: newStart?.toISOString() ?? '', statusSource: 'cockpit' }
     if (outcome === 'rescheduled' && !newStart) return { ok: false, error: 'Un report nécessite un nouveau créneau.' }
     const r = await run<Appointment>(draft)
-    return r.ok ? { ok: true, value: reactionFor(outcome, before, r.value, snapshot(), profile.rules, tz) } : r
+    return r.ok ? { ok: true, value: reactionFor(outcome, before, r.value, snapshot(), profile.rules, tz()) } : r
   }
 
   const setTakeover = (customerId: string, value: boolean) => run<void>({ type: 'HumanTakeoverChanged', customerId, value })
@@ -120,7 +123,7 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
     /** « Maintenant » pour NOVIA : heure de référence en démo, heure système en production. */
     now: () => engine.now(),
     /** fuseau du salon : toute date affichée ou comparée s'y lit */
-    timeZone: tz,
+    get timeZone() { return tz() },
     profile,
     execution: engine.execution,
     snapshot,
@@ -156,7 +159,7 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
 
     /* ---------- Clientes ---------- */
     customers: (now: Date) => buildCustomerRows(snapshot(), now, profile.services.items),
-    timeline: (customerId: string, now: Date) => buildTimeline(snapshot(), customerId, now, rulesNow(), profile.services.items, tz),
+    timeline: (customerId: string, now: Date) => buildTimeline(snapshot(), customerId, now, rulesNow(), profile.services.items, tz()),
     /** Consentement : seule une réinscription explicite et prouvée lève une opposition (STOP). */
     recordConsent: (customerId: string, change: ConsentChange) => run<import('../core/types').Customer>({ type: 'ConsentChanged', customerId, change }),
 
@@ -181,12 +184,12 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
     voiceStats: () => voiceStats(snapshot().calls),
 
     /* ---------- Consultation ---------- */
-    cockpit: (now: Date) => buildCockpit(snapshot(), now, { all: revenue(), month: revenue(monthOf(now, tz)) }, tz),
+    cockpit: (now: Date) => buildCockpit(snapshot(), now, { all: revenue(), month: revenue(monthOf(now, tz())) }, tz()),
     customerFile: (customerId: string, now: Date) => buildCustomerFile(snapshot(), customerId, now, profile.services.items),
     appointment: (appointmentId: string): Appointment | undefined => snapshot().appointments.find((a) => a.id === appointmentId),
     /** Revenu : toujours CALCULÉ par NOVIA (une attribution par RDV), jamais lu chez un fournisseur. */
     revenueAttribution: (period?: { from: Date; to: Date }) => revenue(period),
-    revenueThisMonth: (now: Date) => revenue(monthOf(now, tz)),
+    revenueThisMonth: (now: Date) => revenue(monthOf(now, tz())),
     availableSlots: slots,
   }
 
@@ -210,6 +213,7 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
   const demo = opts.demo?.(core)
   return {
     ...core,
+    get timeZone() { return tz() },
     clockMode: engine.clockMode,
     pro,
     client,

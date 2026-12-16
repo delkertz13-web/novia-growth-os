@@ -30,7 +30,7 @@ export function Revenue() {
           <Icon name="arrowLeft" size={18} />
         </Link>
         <div>
-          <div className="p-head__date">Ce que NOVIA rapporte</div>
+          <div className="p-head__date">{novia.execution === 'shadow' ? 'Revenu observé · shadow' : 'Ce que NOVIA rapporte'}</div>
           <h1 className="display">D’où vient le revenu</h1>
         </div>
       </header>
@@ -41,10 +41,10 @@ export function Revenue() {
             {fmt.date(now, { month: 'long' })}
           </button>
           <button className={period === 'all' ? 'is-active' : ''} onClick={() => setPeriod('all')}>
-            Tout l’historique démo
+            {novia.execution === 'shadow' ? 'Tout l’historique observé' : 'Tout l’historique démo'}
           </button>
         </div>
-        <span className="badge badge--sim">Démonstration — aucune donnée financière réelle</span>
+        <span className="badge badge--sim">{novia.execution === 'shadow' ? 'Observé / déclaré · aucun encaissement NOVIA' : 'Démonstration — aucune donnée financière réelle'}</span>
       </div>
 
       <div className="levels stagger">
@@ -97,7 +97,7 @@ export function Revenue() {
             pour le CA confirmé reste à définir avec l’établissement.
           </Notice>
         )}
-        <Notice>Une attribution n’est pas une preuve de causalité. Rétention et churn évité ne sont pas comptés en revenu.</Notice>
+        <Notice>Une attribution n’est pas une preuve de causalité. {novia.execution === 'shadow' && 'Le shadow ne prouve aucun revenu gagné grâce à NOVIA. '}Rétention et churn évité ne sont pas comptés en revenu.</Notice>
       </div>
     </main>
   )

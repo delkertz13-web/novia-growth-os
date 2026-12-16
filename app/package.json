@@ -11,6 +11,7 @@
     "build:pilot": "tsc --noEmit && VITE_NOVIA_MODE=pilot vite build --outDir dist-pilot",
     "preview": "vite preview --host",
     "test": "TZ=Europe/Paris vitest run",
+    "test:pilot": "NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run",
     "test:tz": "TZ=America/New_York vitest run && TZ=Asia/Tokyo vitest run && TZ=Pacific/Kiritimati vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
     "media": "node scripts/media.mjs",
@@ -34,7 +35,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.1",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vite": "^8.3.5",
     "vitest": "^5.1.0"

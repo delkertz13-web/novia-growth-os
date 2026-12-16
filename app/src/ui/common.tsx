@@ -28,28 +28,36 @@ export function useNow(intervalMs = 30_000) {
 /* ---------------- Formats ---------------- */
 
 /** Toutes les dates s'affichent et se comparent dans le fuseau du SALON, jamais celui de l'appareil. */
-const tz = novia.timeZone
+const tz = () => novia.timeZone
 
 export const fmt = {
-  time: (d: Date | string) => time.formatIn(d, tz, { hour: '2-digit', minute: '2-digit' }).replace(':', 'h'),
-  dayLong: (d: Date | string) => time.formatIn(d, tz, { weekday: 'long', day: 'numeric', month: 'long' }),
-  dayShort: (d: Date | string) => time.formatIn(d, tz, { weekday: 'short', day: 'numeric', month: 'short' }),
+  time: (d: Date | string) => time.formatIn(d, tz(), { hour: '2-digit', minute: '2-digit' }).replace(':', 'h'),
+  dayLong: (d: Date | string) => time.formatIn(d, tz(), { weekday: 'long', day: 'numeric', month: 'long' }),
+  dayShort: (d: Date | string) => time.formatIn(d, tz(), { weekday: 'short', day: 'numeric', month: 'short' }),
   /** formatage libre, toujours dans le fuseau du salon */
-  date: (d: Date | string, options: Intl.DateTimeFormatOptions) => time.formatIn(d, tz, options),
+  date: (d: Date | string, options: Intl.DateTimeFormatOptions) => time.formatIn(d, tz(), options),
   duration: (min: number) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60}` : ''}` : `${min} min`),
   eur: (n: number) => `${n.toLocaleString('fr-FR')} €`,
 }
 
 /** Calendrier du salon pour l'interface (jour, heure murale, jours suivants). */
 export const salon = {
-  sameDay: (a: Date, b: Date) => time.sameDay(a, b, tz),
-  startOfDay: (d: Date) => time.startOfDay(d, tz),
-  addDays: (d: Date, n: number) => time.addDays(d, n, tz),
-  wall: (d: Date) => time.wall(d, tz),
-  dayKey: (d: Date) => time.dayKey(d, tz),
-  daysBetween: (a: Date, b: Date) => time.daysBetween(a, b, tz),
-  monthOf: (d: Date) => time.monthOf(d, tz),
-  parseDayKey: (key: string) => time.parseWall(key, tz),
+  sameDay: (a: Date, b: Date) => time.sameDay(a, b, tz()),
+  startOfDay: (d: Date) => time.startOfDay(d, tz()),
+  addDays: (d: Date, n: number) => time.addDays(d, n, tz()),
+  wall: (d: Date) => time.wall(d, tz()),
+  dayKey: (d: Date) => time.dayKey(d, tz()),
+  daysBetween: (a: Date, b: Date) => time.daysBetween(a, b, tz()),
+  monthOf: (d: Date) => time.monthOf(d, tz()),
+  parseDayKey: (key: string) => time.parseWall(key, tz()),
+  /** « 2026-12-07T14:30 » (champ date-heure) lu dans le fuseau du salon */
+  parseLocal: (value: string) => {
+    try {
+      return time.parseWall(value, tz())
+    } catch {
+      return null
+    }
+  },
 }
 
 export const sameDay = salon.sameDay

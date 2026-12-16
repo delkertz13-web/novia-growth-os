@@ -7,6 +7,7 @@ import type { Appointment, Customer, Opportunity } from '../core/types'
 import { Icon } from '../ui/Icon'
 import { capitalize, fmt, salon, Sheet, SimBadge, useDemoState, useNow } from '../ui/common'
 import { customerName, RunCard, StatTile } from './parts'
+import { ExtraHubTiles } from '@novia/extra'
 
 /** jour du salon, pour ouvrir l'agenda sur ce jour */
 const dayKey = (iso: string) => salon.dayKey(new Date(iso))
@@ -52,13 +53,14 @@ export function Novia() {
         <Link to="/pro/revenue" className="hub__tile">
           <Icon name="chart" size={20} />
           <strong>Revenus</strong>
-          <span>{formatEUR(won)} gagnés ce mois</span>
+          <span>{formatEUR(won)} {novia.execution === 'shadow' ? 'observés ce mois' : 'gagnés ce mois'}</span>
         </Link>
         <Link to="/pro/reglages" className="hub__tile">
           <Icon name="settings" size={20} />
           <strong>Réglages</strong>
           <span>Automatisations, horaires</span>
         </Link>
+        <ExtraHubTiles />
       </nav>
 
       <p className="muted" style={{ margin: '18px 0 0', fontSize: 14 }}>
