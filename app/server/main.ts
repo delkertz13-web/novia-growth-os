@@ -8,6 +8,7 @@ import { readConfig } from './config'
 import { createDb } from './infra/db'
 import { systemClock } from './infra/shadow-providers'
 import { createHttpServer } from './http/server'
+import { createScheduler } from './infra/scheduler'
 
 const config = readConfig()
 const db = createDb(config.databaseUrl, { max: 10 })
@@ -19,22 +20,10 @@ const log = (line: Record<string, unknown>) => console.log(JSON.stringify({ at: 
  * de double traitement (les échéances vivent en base) :
  * - un minuteur interne toutes les 30 s (suffit si le processus reste actif) ;
  * - le déclencheur CRON de l'hébergeur (POST / + jeton), car un conteneur serverless peut
- *   être suspendu entre deux requêtes : le CRON garantit au moins un passage par minute.
+ *   être suspendu entre deux requêtes : le CRON demande un passage chaque minute (retard à mesurer sur la cible).
  */
-let busy = false
-const tick = async () => {
-  if (busy) return
-  busy = true
-  try {
-    const jobs = await app.runDueJobs()
-    const outboxes = await app.flushAllOutboxes()
-    if (jobs || outboxes) log({ level: 'info', msg: 'scheduler', jobs, outboxes })
-  } catch (e) {
-    log({ level: 'error', msg: 'scheduler', error: e instanceof Error ? e.name : 'unknown' })
-  } finally {
-    busy = false
-  }
-}
+const tick = createScheduler(app, log)
+const backgroundTick = () => void tick().catch(() => undefined)
 const server = createHttpServer({
   app,
   auth,
@@ -43,10 +32,10 @@ const server = createHttpServer({
   tick,
   config: { origin: config.origin, secureCookies: config.secureCookies, staticDir: config.staticDir, log, cronToken: config.cronToken },
 })
-server.listen(config.port, () => log({ level: 'info', msg: `NOVIA Pilot écoute sur ${config.port} (mode shadow, aucun envoi réel)` }))
+server.listen(config.port, () => log({ level: 'info', msg: `NOVIA Pilot écoute sur ${config.port} (mode shadow, aucun envoi réel)`, version: /^[a-f0-9]{7,40}$/.test(process.env.NOVIA_VERSION ?? '') ? process.env.NOVIA_VERSION : 'unversioned', execution: 'shadow' }))
 
-const timer = setInterval(tick, 30_000)
-void tick()
+const timer = setInterval(backgroundTick, 30_000)
+backgroundTick()
 
 for (const sig of ['SIGTERM', 'SIGINT'] as const)
   process.on(sig, () => {

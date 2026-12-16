@@ -9,6 +9,9 @@ RUN npm run build:pilot && npm run build:server
 
 FROM node:22-alpine
 WORKDIR /app
+ARG NOVIA_VERSION=unversioned
+ENV NOVIA_VERSION=$NOVIA_VERSION
+LABEL org.opencontainers.image.revision=$NOVIA_VERSION
 ENV NODE_ENV=production PORT=8080 NOVIA_STATIC_DIR=/app/dist-pilot
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
