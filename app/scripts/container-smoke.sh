@@ -48,6 +48,6 @@ assert.equal((await fetch("http://localhost:8080/api/me")).status,401);
 assert.match(await (await fetch("http://localhost:8080/")).text(),/<html/);
 console.log("PASS image: non-root, production dependencies, health, static UI, unauthenticated access refused");
 '
-docker logs "$qa_app" 2>&1 | rg '"msg":"scheduler","status":"ok"'
+docker logs "$qa_app" 2>&1 | grep -F '"msg":"scheduler","status":"ok"'
 docker exec "$qa_db" psql -U postgres -d novia -At -c 'select version from novia_schema_migrations order by version;'
 printf 'PASS disposable image smoke test\n'
