@@ -1,5 +1,25 @@
 # Script de démonstration NOVIA (5 à 7 minutes)
 
+## Parcours à privilégier pour le rendez-vous avec ton amie
+
+**Objectif : comprendre si NOVIA répond à ses besoins de prothésiste ongulaire.** Ce rendez-vous ne nécessite ni hébergement payant, ni création d'entreprise, ni connexion à ses outils. Utiliser la démo locale existante, avec ses exemples fictifs clairement identifiés ; ne pas saisir de vraies clientes.
+
+**Phrase d'ouverture :** « Je te montre une démonstration pour avoir ton avis. Les clientes et les chiffres sont des exemples, et aucun message n'est envoyé. Je veux surtout savoir si ça t'aiderait dans ton quotidien. »
+
+Parcours court, centré sur trois situations :
+
+1. **Voir sa journée — Accueil pro.** Montrer l'agenda et les rendez-vous à suivre. Demander comment elle s'organise aujourd'hui et ce qui lui fait perdre du temps.
+2. **Gérer une absence — scénario de récupération.** Montrer la simulation existante : absence, proposition de reprise de rendez-vous, suivi. Dire : « Ici on simule le suivi ; rien ne part à une cliente. Est-ce une situation que tu rencontres ? »
+3. **Remplir un créneau et garder la main — créneau libéré, puis conversation.** Montrer la proposition simulée et la reprise manuelle. Dire : « L'idée est de t'aider à choisir quoi faire, avec tes règles et les consentements nécessaires. Qu'aimerais-tu vérifier toi-même ? »
+
+**Terminer par trois questions :** « Qu'est-ce qui te serait le plus utile ? Qu'est-ce qui te manque ? Qu'est-ce que tu ne voudrais surtout pas automatiser ? » Noter ses réponses telles quelles, sans inventer ses tarifs, horaires ou pratiques.
+
+Garder la vitrine cliente et la réservation pour une question de sa part. Laisser Voice, les détails d'infrastructure, la facturation cloud et les tests de sauvegarde hors de cette présentation. Ne pas annoncer une connexion Planity, des envois réels, des revenus réellement générés ou un pilote déjà prêt à fonctionner seul.
+
+**Résultat attendu :** une priorité choisie avec elle et des retours concrets. Aucune mise en service ou dépense n'est décidée pendant la démo. Le parcours détaillé ci-dessous reste une référence de simulation ; ses formulations au présent ne décrivent pas des services déjà actifs.
+
+---
+
 Pour un rendez-vous avec une prothésiste ongulaire. On commence côté cliente, puis on passe côté pro.
 Le ton est celui d'une conversation : on montre, on laisse regarder, on ne récite pas.
 

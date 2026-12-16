@@ -1,5 +1,7 @@
 # Coûts NOVIA Pilot P3.5 — Scaleway Paris
 
+> **Décision du 16/12/2026 : dépenses refusées pour le moment.** Déploiement en attente ; ce devis est conservé comme référence, sans autorisation de création. Priorité à la présentation locale de NOVIA à la professionnelle. Ne pas relancer la demande de paiement sans reprise explicite du projet cloud par le propriétaire.
+
 Relevé du **16/12/2026**, avant création payante. Projet `novia-pilot` créé ; aucun service facturable commandé. **Accord de dépense attendu.** Les prix unitaires observés, hypothèses de consommation et dépenses réelles sont distingués ci-dessous. Tous les calculs sont HT, sur 730 heures/mois ; la TVA effective dépend de la facturation du compte.
 
 ## Devis et tarifs vérifiés
