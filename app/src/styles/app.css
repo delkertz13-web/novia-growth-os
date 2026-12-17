@@ -831,6 +831,52 @@ button.demo-banner__tag::before,
 .pro .demo-sheet__done {
   color: var(--sage);
 }
+.demo-sheet__vision {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.demo-sheet__vision h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+.demo-sheet__capabilities {
+  display: grid;
+  gap: 7px;
+}
+.demo-sheet__capability {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 88%, var(--line));
+}
+.demo-sheet__capability > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.demo-sheet__capability strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.demo-sheet__capability span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.demo-sheet__capability b {
+  flex: 0 0 auto;
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: var(--lacquer);
+  text-align: right;
+}
 /* interrupteur des commandes de démo (indépendant de celui des Réglages Pro) */
 .demo-switch {
   appearance: none;

@@ -131,8 +131,33 @@ export function DemoBanner() {
               </button>
             )}
           </div>
+
+          <section className="demo-sheet__vision" aria-labelledby="demo-vision-title">
+            <span className="eyebrow">Périmètre commercial</span>
+            <h3 id="demo-vision-title">Ce que vous voyez — et ce qui reste à construire</h3>
+            <p className="demo-sheet__text">La démo montre le moteur NOVIA et ses garde-fous. Les domaines de croissance ci-dessous ne sont pas présentés comme opérationnels lorsqu’ils ne le sont pas.</p>
+            <div className="demo-sheet__capabilities">
+              <Capability name="Acquire / réservation" status="DÉMO VÉRIFIÉE" detail="Parcours de réservation fictif et attribution de source." />
+              <Capability name="Recovery / SmartFill" status="DÉMO VÉRIFIÉE" detail="Absence, contrôle humain, récupération et créneau simulé." />
+              <Capability name="Retention" status="PARTIEL" detail="Indicateurs de retour et règles de consentement ; pas de réactivation autonome." />
+              <Capability name="Reputation / Referral / Campaigns" status="VISION FUTURE" detail="À qualifier, avec consentements distincts et validation humaine." />
+              <Capability name="Voice" status="DÉMO SIMULÉE" detail="Scénario local fictif ; aucun appel ni SMS réel." />
+            </div>
+          </section>
         </div>
       </Sheet>
+    </div>
+  )
+}
+
+function Capability({ name, status, detail }: { name: string; status: string; detail: string }) {
+  return (
+    <div className="demo-sheet__capability">
+      <div>
+        <strong>{name}</strong>
+        <span>{detail}</span>
+      </div>
+      <b>{status}</b>
     </div>
   )
 }
