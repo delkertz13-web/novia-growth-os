@@ -145,7 +145,11 @@ export function createHttpServer(deps: { app: NoviaApp; auth: Auth; db: Db; conf
       cronLimit(ip)
       const body = (await readJson(req, 4096)) as Record<string, unknown>
       if (typeof body.token !== 'string' || !sameSecret(body.token, config.cronToken)) throw new HttpError(403, 'Refusé.')
-      await deps.tick()
+      try {
+        await deps.tick()
+      } catch {
+        throw new HttpError(503, 'Ordonnanceur indisponible. Réessayez.')
+      }
       return send(res, 200, { ok: true })
     }
 

@@ -5,3 +5,12 @@ dist-server
 screenshots-tmp
 *.log
 .env*
+.git
+*.pem
+*.key
+*.p12
+*.pfx
+.novia-secrets
+qa-private
+*.dump
+*.backup

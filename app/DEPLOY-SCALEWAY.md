@@ -1,8 +1,6 @@
 # Déployer NOVIA Pilot sur Scaleway (Paris) : dossier prêt, déploiement NON effectué
 
-> **Revue au 15/12/2026 : aucun déploiement effectué dans cette reprise.** Aucun accès Scaleway n’a été fourni ici. Ce dossier décrit ce qu'il faut créer et dans quel ordre ; aucune étape
-> n'a été exécutée ni simulée. Les points marqués **À VÉRIFIER** viennent de la documentation publique
-> de Scaleway et doivent être confirmés dans la console au moment du déploiement.
+> **Revue P3.5 au 16/12/2026 : aucun déploiement effectué.** Connexion propriétaire et création du projet `novia-pilot` effectuées ; devis PostgreSQL relevé, aucun service facturable commandé. Voir `PILOT-INFRA-COSTS.md` et `P3.5-SCALEWAY-QUALIFICATION-REPORT.md`. Les procédures ci-dessous restent à exécuter ; les points marqués **À VÉRIFIER** exigent une preuve sur la cible.
 
 Cible : région **Paris (fr-par)**, **Serverless Containers** + **Managed Database for PostgreSQL 16**,
 secrets en variables secrètes du conteneur. Aucun SDK Scaleway dans le code : l'hébergeur reste remplaçable.
@@ -14,7 +12,7 @@ secrets en variables secrètes du conteneur. Aucun SDK Scaleway dans le code : l
 | 1 | Le minuteur interne (toutes les 30 s) tourne en continu | `min-scale = 1` garde une instance allouée, mais **aucune garantie documentée que le CPU reste actif entre deux requêtes** | Déclencheur **CRON Scaleway** chaque minute → `POST /` avec un jeton (`NOVIA_CRON_TOKEN`). Les échéances vivent en base : CRON + minuteur ne font jamais double emploi. |
 | 2 | Secret Manager injecte les secrets dans le conteneur | « Secrets on Serverless Containers are not linked with Secret Manager product yet » (doc Scaleway) | Utiliser les **variables d'environnement secrètes du conteneur** ; garder Secret Manager comme coffre de référence (copie manuelle, rotation tracée). **À VÉRIFIER** si l'intégration existe désormais. |
 | 3 | Configuration du déclencheur CRON | La documentation actuelle permet méthode, chemin, fuseau et en-têtes personnalisés. Les arguments JSON sont transmis dans le corps. | Choisir explicitement `POST`, chemin `/`, fuseau UTC, fréquence `* * * * *`, en-tête `Content-Type: application/json`, corps `{"token": "…"}`. Le jeton reste comparé à temps constant. |
-| 4 | Le point d'accès public peut être fermé | La FAQ indique qu'il ne peut pas être désactivé (le changelog dit autre chose) | Toute l'API exige session + appartenance ; la route CRON exige son jeton ; rien n'est exposé sans authentification. |
+| 4 | Le point d'accès public peut être fermé | Le produit et la console annoncent désormais des endpoints privés et la désactivation du public ; l'ancienne réserve P3 est à requalifier | NOVIA doit rester accessible en HTTPS aux appareils QA. Garder l'accès web nécessaire, avec session + appartenance pour les données et jeton CRON ; utiliser le réseau privé pour PostgreSQL. Vérifier les options effectives avant déploiement. |
 | 5 | Sondes de santé | L’API v1 remplace l’ancien `health_check` par `liveness_probe` et ajoute une sonde de démarrage. L’ancienne affirmation « aucun redémarrage » ne vaut donc pas pour v1. | Configurer les sondes dans la console sur `/api/health`. Cette route vérifie le processus, pas PostgreSQL ; tester aussi une lecture authentifiée et surveiller les erreurs du scheduler. |
 | 6 | TLS vers PostgreSQL | La base managée propose une connexion TLS avec certificat | `DATABASE_URL` avec `sslmode=require` (**À VÉRIFIER** au premier déploiement : certificat de l'autorité Scaleway si `verify-full` est exigé). |
 | 7 | Délais et mémoire du conteneur | Limites publiques consultées : 128–12 228 Mo, 70–6 000 mvCPU, requêtes de 10 s à 60 min. | Fixer un délai adapté puis mesurer l’import et le scheduler. Import borné à 2 000 lignes / 1 Mo ; quotas réels à confirmer dans le compte. |
@@ -41,6 +39,8 @@ Sources officielles relues le 15/12/2026 :
 - [Sauvegardes managées](https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups/)
 - [Contraintes de pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html)
 
+Complément relu le 16/12/2026 : [endpoints privés Serverless](https://www.scaleway.com/en/serverless-containers/) et [FAQ Serverless](https://www.scaleway.com/en/docs/serverless-containers/faq/). La FAQ précise qu'un redéploiement peut faire coexister deux instances même avec `maxScale=1`. Les verrous transactionnels PostgreSQL par entreprise et par échéance doivent donc être qualifiés pendant le rollback ; le verrou du scheduler en mémoire ne suffit pas entre processus.
+
 Le CRON est un réveil de secours chaque minute, **pas une garantie d’exécution toutes les 30 secondes**.
 Mesurer un retard d’échéance après une période inactive et après redémarrage lors de la recette cloud.
 
@@ -53,7 +53,7 @@ Mesurer un retard d’échéance après une période inactive et après redémar
    - base `novia` ; utilisateur propriétaire (migrations) ; puis rôle applicatif `novia_app_login` (voir §4).
 4. **Serverless Containers** : namespace fr-par, puis conteneur :
    - image : `rg.fr-par.scw.cloud/<namespace>/novia-pilot:<version>` (**tag immuable**, jamais `latest`) ;
-   - port 8080 ; `min-scale = 1`, `max-scale = 1` (une instance : limitation de débit en mémoire, ordonnanceur unique) ;
+   - port 8080 ; `min-scale = 1`, `max-scale = 1` (une instance en régime stable, chevauchement possible au déploiement ; limitation de débit en mémoire par processus) ;
    - ressources : la plus petite taille qui démarre l'image (à mesurer ; **À VÉRIFIER**) ;
    - health check HTTP : chemin `/api/health` ;
    - variables (§3).
@@ -79,8 +79,8 @@ Mesurer un retard d’échéance après une période inactive et après redémar
 
 ```sh
 # image versionnée
-VERSION=p3-$(git rev-parse --short HEAD)
-docker build -t rg.fr-par.scw.cloud/<namespace>/novia-pilot:$VERSION app/
+VERSION=p3.5-$(git rev-parse --short HEAD)
+docker build --build-arg NOVIA_VERSION="$(git rev-parse HEAD)" -t rg.fr-par.scw.cloud/<namespace>/novia-pilot:$VERSION app/
 docker push rg.fr-par.scw.cloud/<namespace>/novia-pilot:$VERSION
 
 # base : migrations (propriétaire), puis rôle applicatif (une fois)
@@ -88,7 +88,10 @@ cd app && npm ci && npm run build:server
 MIGRATION_DATABASE_URL=… DATABASE_URL=… NOVIA_ORIGIN=https://pilote.<domaine> node dist-server/cli.js migrate
 psql "$MIGRATION_DATABASE_URL" -c "create role novia_app_login login password '…'; grant novia_app to novia_app_login"
 
-# PILOT-001 : profil entièrement inconnu, mode shadow, rien d'inventé
+# P3.5 : utiliser qa-cloud-a et qa-cloud-b pour la qualification.
+# Les commandes PILOT-001 ci-dessous restent interdites tant que domaine, auth,
+# DB, restauration managée, isolation et scheduler ne sont pas validés.
+# Après validation seulement : profil entièrement inconnu, mode shadow.
 DATABASE_URL=… NOVIA_ORIGIN=… node dist-server/cli.js create-business --id pilot-001 --timezone Europe/Paris
 # invitation à usage unique (72 h) : lien remis en main propre à la propriétaire
 DATABASE_URL=… NOVIA_ORIGIN=… node dist-server/cli.js invite --business pilot-001 --role OWNER --label "iPhone"

@@ -1,0 +1,12 @@
+# Local secrets and qualification evidence (never commit credentials or raw sessions).
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.novia-secrets/
+qa-private/
+*.dump
+*.backup
+.DS_Store

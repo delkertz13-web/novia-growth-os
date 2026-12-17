@@ -265,6 +265,21 @@ describe.skipIf(!hasPg())('P3 : préparation du pilote', () => {
     expect(ticks).toBe(before + 1)
   })
 
+  it('CRON en panne : 503 sans fausse confirmation ni détail privé, puis reprise', async () => {
+    let unavailable = true
+    const cloud = await startServer(t, { cronToken: CRON, tick: async () => {
+      if (unavailable) throw new Error('secret QA ne doit pas sortir')
+    } })
+    try {
+      const client = device(cloud.base)
+      const failed = await client.call('POST', '/', { token: CRON })
+      expect(failed.status).toBe(503)
+      expect(JSON.stringify(failed.body)).not.toContain('secret QA')
+      unavailable = false
+      expect((await client.call('POST', '/', { token: CRON })).status).toBe(200)
+    } finally { await cloud.close() }
+  })
+
   it('modifier les règles actualise la plage effective et les échéances, sans attendre une autre commande', async () => {
     const rules = {
       status: 'verified', sendWindow: { start: '14:00', end: '17:00' },
