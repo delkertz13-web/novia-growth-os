@@ -1,6 +1,6 @@
 # NOVIA — Lot A report
 
-Date : 17/12/2026. Branche : `pilot/p3.5-scaleway-qualification`. PR #7 brouillon, tête de travail après l'audit commercial. Aucun déploiement payant ni intégration réelle engagés.
+Date : 17/12/2026. Branche : `sales/lot-a-commercial-readiness`. PR **#8**, brouillon. Base : `c5d4b1b` (P3 fusionné). Le Lot A est séparé de la PR #7 P3.5 ; aucun déploiement payant ni intégration réelle n'est engagé.
 
 ## 1. Incohérences historiques détectées
 
@@ -13,7 +13,7 @@ Date : 17/12/2026. Branche : `pilot/p3.5-scaleway-qualification`. PR #7 brouillo
 
 ## 2. Fonctionnalités réellement disponibles
 
-La démo locale permet de montrer réservation fictive, agenda, absence, annulation, récupération, SmartFill simulé, fiche cliente, messages, reprise humaine, STOP/consentement, paiement déclaré fictif, attribution et Voice simulée. Le moteur et les tests couvrent solidement W02–W04, les gardes, l'idempotence, le temps, l'attribution et les blocages.
+La démo locale permet de montrer réservation fictive, agenda, absence, annulation, récupération, SmartFill simulé, fiche cliente, messages, reprise humaine, STOP/consentement, paiement déclaré fictif, attribution et Voice simulée. Le moteur et les tests couvrent solidement W02–W04, les gardes, l'idempotence, le temps, l'attribution et les blocages. La démo ne rend pas avis, parrainage, réactivation complète, SmartFill autonome ou Voice réelle opérationnels.
 
 P3 permet de préparer un profil, conserver une provenance, distinguer inconnu/estimé/vérifié, afficher une readiness, gérer templates/FAQ, saisir manuellement et prévisualiser/dédoublonner un import CSV. Ce socle n'est pas encore une mise en service cloud.
 
@@ -33,11 +33,11 @@ Une offre principale par établissement : configuration accompagnée, cadrage de
 
 ## 6. Hypothèses économiques
 
-Le modèle de travail utilise 149 € HT/mois, 290 € HT de mise en place, 3 h d'onboarding à 40 €/h, 0,5 h de support par client et une infrastructure partagée hypothétique de 30 €. Les tableaux 1/5/10/20/50/100 clients sont dans `NOVIA-BUSINESS-MODEL.md`. Ils ne constituent ni un tarif adopté ni une marge nette.
+Le modèle de travail conserve 149 € HT/mois et 290 € HT de mise en place comme hypothèses non validées. Deux scénarios de sensibilité, 99 € et 199 €, sont ajoutés. Le seuil de deux établissements ne couvre qu'indicativement les charges partielles retenues ; aucune rentabilité nette réelle n'est calculée. GHL, messages, téléphonie, infrastructure réelle, acquisition commerciale, support exceptionnel, administration et rémunération restent exclus ou inconnus.
 
 ## 7. Planity
 
-L'offre reste pertinente sans synchronisation automatique si elle est présentée comme une aide autour de l'organisation existante : saisie ou import avec provenance, agenda de référence clairement choisi, absence de disponibilité inventée. Il faut avertir du risque de double réservation et de double communication. Toute lecture temps réel, réservation ou rappel Planity exige une intégration future qualifiée.
+L'offre reste pertinente sans synchronisation automatique si elle est présentée comme une aide autour de l'organisation existante : saisie ou import avec provenance, agenda de référence clairement choisi, absence de disponibilité inventée. Une saisie ponctuelle peut initialiser un contexte ou un petit test ; une mise à jour régulière est nécessaire lorsque les rendez-vous, annulations ou reports évoluent. Il faut avertir de la charge de saisie et du risque de double réservation ou de double communication. Toute autonomie exige une source fiable et toute lecture temps réel, réservation ou rappel Planity exige une intégration future qualifiée.
 
 ## 8. Décisions soumises à validation
 
@@ -54,3 +54,7 @@ Le Lot B doit uniquement ajouter un mode de présentation local : lanceur, scén
 ## 10. Arrêt
 
 Le Lot A est arrêté ici. Aucun Lot B, E ou F n'est commencé automatiquement. P3.5 reste PENDING volontairement et aucune dépense n'est engagée.
+
+## 11. Vérification finale
+
+La PR #8 contient uniquement les six fichiers documentaires du Lot A : `NOVIA-COMMERCIAL-OFFER.md`, `NOVIA-BUSINESS-MODEL.md`, `NOVIA-SALES-PLAYBOOK.md`, `NOVIA-WORKFLOW-COVERAGE.md`, `NOVIA-SALES-READY-ROADMAP.md` et `NOVIA-LOT-A-REPORT.md`. Aucun fichier de code n'est modifié. Les limites ouvertes restent la validation du positionnement et des hypothèses tarifaires, la charge Planity manuelle, la spécification des workflows incomplets et la décision séparée d'engager le Lot B.

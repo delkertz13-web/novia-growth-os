@@ -19,7 +19,8 @@ Pour rendre les ordres de grandeur comparables, le tableau utilise uniquement un
 - support courant estimé : 0,5 h/client/mois, soit 20 €/client/mois ;
 - infrastructure partagée : 30 € HT/mois à petite échelle, montant non vérifié et sans dépense autorisée ;
 - communications et prestataires réels : inconnus et exclus des calculs ;
-- TVA, impôts, acquisition et rémunération du fondateur : exclus.
+- GHL, messages, téléphonie, infrastructure réelle, acquisition commerciale, support exceptionnel, administration et rémunération du fondateur : exclus ou inconnus ;
+- TVA et impôts : exclus.
 
 Ces hypothèses ne doivent pas être codées ni présentées à une prospecte comme prix final.
 
@@ -36,13 +37,25 @@ Ces hypothèses ne doivent pas être codées ni présentées à une prospecte co
 
 La contribution est seulement `abonnements - support estimé - infrastructure hypothétique`. Elle n'est pas une marge nette : elle ne comprend ni communication, prestataires, onboarding, vente, administration, taxes ou incidents.
 
+## Sensibilité de l'abonnement
+
+Les mêmes charges partielles retenues donnent une lecture différente selon le prix. Ces scénarios sont illustratifs, non vérifiés et non validés : le support reste à 20 €/client/mois et l'infrastructure partagée à 30 €/mois pour comparer les scénarios à petite échelle.
+
+| Hypothèse d'abonnement | 1 établissement | 5 établissements | 10 établissements | Lecture |
+|---:|---:|---:|---:|---|
+| 99 € HT/mois | 49 € | 445 € | 760 € | Position d'entrée ; sensible au temps d'accompagnement |
+| 149 € HT/mois | 99 € | 615 € | 1 255 € | Hypothèse de référence actuelle |
+| 199 € HT/mois | 149 € | 865 € | 1 755 € | Position accompagnée plus forte |
+
+Les montants des colonnes sont une contribution partielle (`abonnements - support estimé - infrastructure hypothétique`), jamais une rentabilité nette. Les frais de mise en place de 290 € sont également une hypothèse ; ils ne sont pas inclus dans les contributions mensuelles.
+
 ## Mise en place
 
 Avec l'hypothèse de 290 € facturés et 120 € de temps interne estimé, la contribution initiale illustrative serait de 170 € par établissement avant autres coûts. Le temps réel doit être mesuré sur plusieurs configurations avant de fixer un forfait.
 
 ## Seuil de rentabilité indicatif
 
-Avec 180 € de frais fixes mensuels hypothétiques et 20 € de support par client, l'abonnement de 149 € couvre les frais courants dès le deuxième établissement (`2 × (149 - 20) = 258 €`). Ce calcul est un repère de discussion, pas une décision financière : il doit être remplacé par les coûts réels et le temps réellement consommé.
+Avec 180 € de frais fixes mensuels hypothétiques et 20 € de support par client, l'abonnement de 149 € couvre **indicativement les charges partielles retenues** dès le deuxième établissement (`2 × (149 - 20) = 258 €`). Ce n'est pas un seuil de rentabilité réel : GHL, messages, téléphonie, infrastructure réelle, acquisition commerciale, support exceptionnel, administration, rémunération et fiscalité ne sont pas inclus. Il doit être remplacé par les coûts réels et le temps réellement consommé.
 
 ## Coûts vérifiés, estimés et inconnus
 
@@ -54,6 +67,8 @@ Avec 180 € de frais fixes mensuels hypothétiques et 20 € de support par cli
 | SMS, e-mail, téléphonie, Planity, GHL, paiement | Inconnus tant qu'aucun prestataire n'est choisi et activé |
 | Temps d'onboarding et support | Estimations internes à mesurer |
 | Coût de vente et acquisition | Inconnu ; aucune acquisition engagée |
+| GHL, messages, téléphonie et autres prestataires | Non inclus ; aucun abonnement ni usage réel engagé |
+| Support exceptionnel, administration et rémunération | Non inclus ; à mesurer dans le fonctionnement réel |
 
 ## Décisions à valider avant un tarif
 

@@ -22,6 +22,28 @@ Une configuration accompagnée de NOVIA pour son établissement, comprenant :
 
 La formule proposée est un abonnement mensuel par établissement, accompagné de frais de mise en place pouvant couvrir le cadrage, la configuration et la formation. Les montants ne sont pas codés dans le produit et restent à valider.
 
+## Périmètre vendu, séparé du périmètre cible
+
+### Vision NOVIA à terme
+
+Les six piliers visés sont l'acquisition/conversion, la récupération/remplissage, la fidélisation, la réactivation, la réputation/parrainage et la mesure attribuable. Cette vision guide la feuille de route ; elle ne signifie pas que chaque pilier est déjà disponible.
+
+### Présent dans la démo locale
+
+La démo fictive et resettable montre la réservation, l'agenda, une annulation, une absence, une récupération, un créneau libéré avec SmartFill simulé, les messages, la reprise humaine, STOP/consentement, une déclaration de paiement fictive, l'attribution et un appel Voice simulé. Aucun message, appel ou paiement n'est réel.
+
+### Techniquement préparé mais non déployé
+
+Le profil établissement, les statuts de preuve, les templates/FAQ, la readiness, l'import CSV prévisualisé, la saisie manuelle, l'API NOVIA, PostgreSQL, le mode shadow et la CI sont préparés ou testés localement. Ils ne constituent pas un service cloud déployé pour un établissement.
+
+### Utilisable après intégration validée
+
+Les communications réelles, la téléphonie, une synchronisation d'agenda, une preuve de paiement externe et les éventuels avis/parrainages dépendront de prestataires, consentements, domaine, sécurité et procédures validés séparément. Planity n'est pas connecté aujourd'hui.
+
+### Encore à développer
+
+La réactivation complète, la satisfaction, les demandes d'avis Google, le parrainage, la conversion prospect complète et un SmartFill autonome de production restent à spécifier ou à développer. Ils ne doivent pas être vendus comme opérationnels.
+
 ## Inclus dans l'offre principale
 
 Le socle commercial initial couvre les six piliers NOVIA :
@@ -61,6 +83,8 @@ Les statuts internes UNKNOWN, ESTIMATED et VERIFIED sont présentés commerciale
 NOVIA fournit le produit, les règles, les décisions explicables, le suivi et l'accompagnement convenus. La professionnelle fournit les informations exactes de son établissement, approuve les textes et règles, conserve la responsabilité de ses rendez-vous, de ses clientes, de ses consentements et de ses décisions commerciales.
 
 NOVIA ne garantit aucun montant récupéré. Les chiffres de la démo sont fictifs. En production, une attribution indique qu'un rendez-vous correspond à une action NOVIA ; elle ne constitue pas à elle seule une preuve de causalité.
+
+Sans source fiable de rendez-vous, NOVIA ne peut pas fonctionner de façon autonome sur les disponibilités. Une saisie ponctuelle peut suffire pour initialiser un contexte ou un petit test ; une mise à jour régulière devient nécessaire dès que les rendez-vous, annulations ou reports changent. Cette charge de saisie doit être évaluée avant de vendre un fonctionnement autour de Planity.
 
 ## Critères d'une proposition honnête
 
