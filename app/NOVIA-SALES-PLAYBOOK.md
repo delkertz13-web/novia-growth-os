@@ -4,11 +4,11 @@ Support de rendez-vous pour une professionnelle beauté/ongles/esthétique incon
 
 ## Phrase de présentation
 
-« NOVIA aide les professionnelles sur rendez-vous à repérer les rendez-vous et clientes qui risquent de se perdre, à proposer les bonnes suites selon leurs règles, puis à mesurer ce qui est potentiel, réservé ou confirmé, tout en gardant la main. »
+« NOVIA vise à piloter la croissance des établissements sur rendez-vous : attirer, convertir, fidéliser et développer leur réputation, avec contrôle humain. La démo actuelle montre le socle réservation, Recovery et SmartFill simulé ; les autres parcours sont présentés avec leur état réel. »
 
 ## Pitch de 30 secondes
 
-« Quand une cliente annule, ne revient plus ou qu'une question arrive pendant une prestation, l'occasion se perd souvent dans les messages et l'agenda. NOVIA rassemble ces situations, propose une action compréhensible et vous laisse la valider ou reprendre la conversation. Elle ne remplace pas automatiquement votre agenda et ne promet pas un chiffre d'affaires : elle vous aide à voir les occasions et à suivre ce qui a réellement été réservé ou confirmé. »
+« NOVIA est un système propriétaire de croissance pour les établissements sur rendez-vous. La vision relie acquisition, réservation, fidélisation, avis authentiques, parrainage et campagnes autour des mêmes règles et consentements. Aujourd'hui, la démo fictive prouve surtout la réservation, les récupérations et le contrôle humain. Nous distinguons ce qui est livré de la suite à développer, et les chiffres potentiels, réservés et confirmés. »
 
 ## Pitch de 2 minutes
 
@@ -18,6 +18,8 @@ Vous gardez la main : NOVIA peut être arrêtée, une conversation peut vous êt
 
 ## Rendez-vous de 10 minutes
 
+Le parcours exécutable de qualification est documenté dans `NOVIA-SALES-DEMO-SCRIPT.md` (12–15 minutes, gestes existants). Le guide historique en 18 étapes reste inchangé. Aucun retour d'une amie ou d'une professionnelle n'est une condition au développement des lots suivants ; leurs conditions de passage sont les preuves produit et les validations du propriétaire.
+
 | Temps | Histoire | Ce qu'il faut montrer |
 |---:|---|---|
 | 0:00–1:00 | Comprendre l'activité | Demander comment elle gère annulations, absences, clientes à relancer et questions pendant les poses |
@@ -25,7 +27,7 @@ Vous gardez la main : NOVIA peut être arrêtée, une conversation peut vous êt
 | 2:30–5:00 | Avec NOVIA | Dashboard : attention du jour, potentiel à récupérer, créneau libéré, action proposée |
 | 5:00–7:00 | Contrôle | Ouvrir la décision, voir consentement/STOP, garder le créneau libre ou reprendre une conversation |
 | 7:00–8:30 | Valeur | Faire passer une opportunité de potentiel à réservé dans la simulation ; montrer confirmé uniquement après présence et paiement déclaré |
-| 8:30–9:30 | Élargissement | Mentionner fidélisation, réactivation, réputation/parrainage et Voice comme options ou étapes futures, sans les présenter comme actives |
+| 8:30–9:30 | Élargissement | Montrer Acquire, Recovery, SmartFill, Retention, Reputation, Referral, Campaigns ; Voice en option transversale, avec statuts actuels explicites |
 | 9:30–10:00 | Offre | Résumer socle, configuration accompagnée, abonnement proposé, prochaine étape de qualification |
 
 ## Questions à poser

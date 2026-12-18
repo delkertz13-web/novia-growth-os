@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { callOutcomeLabels, filterCalls, novia, voiceModeLabels, type CallFilter, type VoiceCall, type VoiceMode } from '../domain'
 import { Icon } from '../ui/Icon'
@@ -127,6 +127,9 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
  * réellement créé dans NOVIA (même domaine, même store que l'agenda et les fiches).
  */
 function LiveCall({ onBooked, onError }: { onBooked: (callId: string) => void; onError: (e: string) => void }) {
+  // Les écritures dans le store peuvent redéclencher l'effet avant onBooked.
+  // Un même appel affiché ne doit jamais lancer deux réservations simulées.
+  const bookingStarted = useRef(false)
   const [plan] = useState(() => novia.demo?.previewIncomingCall())
   const [shown, setShown] = useState(() => (reduced() ? 99 : 0))
   const [phase, setPhase] = useState<'talking' | 'booking'>('talking')
@@ -139,6 +142,8 @@ function LiveCall({ onBooked, onError }: { onBooked: (callId: string) => void; o
     }
     setPhase('booking')
     const t = setTimeout(async () => {
+      if (bookingStarted.current) return
+      bookingStarted.current = true
       const r = await novia.demo?.simulateIncomingCall()
       if (r?.ok) onBooked(r.value.call.id)
       else onError(r && !r.ok ? r.error : 'Appel impossible')

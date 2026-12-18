@@ -22,3 +22,20 @@ Revue du 17/12/2026. Cette matrice distingue les preuves du code des intentions 
 Les promesses actuelles les plus solides sont W02, W03, W04, le contrôle humain, les garde-fous STOP/consentement et la mesure des niveaux financiers. W06, W08, W09 et W10 doivent rester des piliers de positionnement et des axes de feuille de route, pas des automatismes déjà vendus. W01, W07, W11 et W12 nécessitent une formulation prudente car une partie de la logique existe sans constituer un workflow complet de production.
 
 Un seed, une attribution, un bouton, un réglage ou une interface de prévisualisation ne suffit pas à classer un workflow comme implémenté.
+
+## Responsabilité des communications — matrice cible par établissement
+
+Qualification du 18 décembre 2026 : le profil actuel distingue `schedule.authority` et `schedule.externalReminders`. Le paramétrage ci-dessous est une spécification ; il n'est pas développé par le Lot B. Chaque ligne doit proposer NOVIA / agenda externe / désactivé / inconnu. « Inconnu » interdit une activation réelle. Un responsable est relu avant chaque communication ; aucun envoi simultané NOVIA + prestataire.
+
+| Communication/action | Déjà prise en charge par l'agenda ? | Règle cible et état actuel |
+|---|---|---|
+| Confirmation de réservation | UNKNOWN à vérifier | Un responsable ; désactivation individuelle NOVIA à construire |
+| Rappel J-1 / H-2 | UNKNOWN ; champ `externalReminders` existant | Blocage des rappels si externes déjà actifs ; matrice détaillée à compléter |
+| Report | UNKNOWN | Événement source fiable et un seul expéditeur ; configuration individuelle manquante |
+| Annulation | UNKNOWN | Distinguer notification et récupération ; configuration manquante |
+| Recovery / SmartFill | UNKNOWN | Pas de doublon avec une relance prestataire ; orchestration réelle SmartFill manquante |
+| Satisfaction / avis / prochain RDV | UNKNOWN | Vérifier les automatismes existants ; parcours NOVIA complets manquants |
+| Réactivation / parrainage / campagnes | UNKNOWN | Plafond partagé, consentement de chaque finalité ; parcours manquants |
+| Création/modification d'un RDV | Agenda de référence unique | En mode Planity observé, aucune disponibilité calculée ni écriture réelle Planity |
+
+Les huit domaines et les critères E1–E7 sont détaillés dans `NOVIA-SALES-READY-ROADMAP.md`. L'absence de double saisie reste une cible à qualifier : l'étude Planity locale `67a0e39` n'est pas un connecteur.
