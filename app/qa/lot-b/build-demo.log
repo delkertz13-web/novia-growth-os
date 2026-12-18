@@ -1,0 +1,34 @@
+
+> novia-nails-demo@0.1.0 build
+> tsc --noEmit && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 119 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               1.10 kB │ gzip:   0.59 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2      10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2       11.23 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2        18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2           18.99 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2    25.96 kB
+dist/assets/fraunces-vietnamese-full-normal-7BpKI3vF.woff2   34.30 kB
+dist/assets/fraunces-vietnamese-full-italic-BHALq22K.woff2   40.23 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2           48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2       85.06 kB
+dist/assets/fraunces-latin-ext-full-normal-YHFkNujK.woff2   105.24 kB
+dist/assets/fraunces-latin-full-normal-CFFu7zhK.woff2       121.01 kB
+dist/assets/fraunces-latin-ext-full-italic-B8-t4Nou.woff2   130.09 kB
+dist/assets/fraunces-latin-full-italic-D2JnYqd-.woff2       149.72 kB
+dist/assets/index-GnZRtRf0.css                               18.66 kB │ gzip:   5.03 kB
+dist/assets/router-BB68yB6B.css                              76.60 kB │ gzip:  15.61 kB
+dist/assets/rolldown-runtime-WkwZ5CU-.js                      0.59 kB │ gzip:   0.36 kB
+dist/assets/router-CkL50UNH.js                              117.90 kB │ gzip:  30.67 kB
+dist/assets/index-BVOPxPjR.js                               432.27 kB │ gzip: 140.35 kB
+
+✓ built in 322ms

@@ -1,0 +1,30 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+ ✓ src/core/time.test.ts (7 tests) 36ms
+ ✓ src/domain/domain.test.ts (11 tests) 22ms
+ ✓ src/domain/stop.test.ts (6 tests) 58ms
+ ✓ src/architecture.test.ts (13 tests) 37ms
+ ✓ src/pilot/remote.test.ts (5 tests) 27ms
+ ✓ src/pilot/p3.test.ts (12 tests) 16ms
+ ✓ src/domain/operations.test.ts (24 tests) 186ms
+ ✓ src/engine/engine.test.ts (25 tests) 176ms
+ ✓ src/domain/demo-ready.test.ts (9 tests) 197ms
+ ✓ src/domain/scenario.test.ts (11 tests) 89ms
+ ✓ src/core/core.test.ts (28 tests) 20ms
+ ✓ server/test/guards.test.ts (6 tests) 9ms
+ ✓ src/media/media.test.ts (6 tests) 4ms
+ ✓ src/client/gallery/model.test.ts (5 tests) 4ms
+ ✓ src/client/booking/model.test.ts (6 tests) 6ms
+ ✓ src/domain/consistency.test.ts (62 tests) 425ms
+
+ Test Files  16 passed (16)
+      Tests  236 passed (236)
+   Start at  07:30:31
+   Duration  1.43s (tests 40%, transform 35%, import 23%, worker 2%)
+
+JSON report written to /Users/drame/Documents/ChatGPT/novia/app/qa/lot-b/unit-final-results.json

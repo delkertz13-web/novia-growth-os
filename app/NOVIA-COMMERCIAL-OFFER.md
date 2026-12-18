@@ -1,12 +1,12 @@
 # NOVIA — Offre commerciale de référence
 
-Document de travail du Lot A, à valider avant toute tarification définitive.
+Offre de référence issue du Lot A, consolidée lors de la qualification du Lot B le 18 décembre 2026. Les tarifs restent des hypothèses non définitives.
 
 ## Promesse
 
-NOVIA aide les professionnelles de la beauté qui travaillent sur rendez-vous à transformer les demandes, les annulations et les clientes à suivre en actions claires, avec une validation humaine et une mesure honnête de ce qui est potentiel, réservé ou confirmé.
+NOVIA vise à devenir le système propriétaire de croissance des établissements sur rendez-vous : acquisition, conversion, fidélisation, réputation et développement commercial automatisé, avec contrôle humain et indicateurs traçables. La démonstration actuelle s'appuie surtout sur la réservation, Recovery et SmartFill simulé ; elle ne prouve pas encore la réalisation de toute cette vision.
 
-NOVIA n'est pas un agenda qui prétend tout remplacer. C'est un service accompagné par un produit propriétaire qui observe les situations de l'établissement, propose les suites prévues par ses règles et laisse la professionnelle décider.
+Le produit mutualise un moteur d'événements, des règles, les consentements, les données et l'attribution. Les huit domaines ci-dessous sont des vues métier de ce socle, avec des noms de travail ; ils ne sont pas huit moteurs indépendants.
 
 ## Ce que le professionnel achète
 
@@ -26,7 +26,18 @@ La formule proposée est un abonnement mensuel par établissement, accompagné d
 
 ### Vision NOVIA à terme
 
-Les six piliers visés sont l'acquisition/conversion, la récupération/remplissage, la fidélisation, la réactivation, la réputation/parrainage et la mesure attribuable. Cette vision guide la feuille de route ; elle ne signifie pas que chaque pilier est déjà disponible.
+| Domaine | Vision | État prouvé aujourd'hui |
+|---|---|---|
+| Acquire | Acquisition, demandes entrantes, conversion et réservation | PARTIALLY IMPLEMENTED : réservation locale et FAQ testées ; pipeline d'acquisition manquant |
+| Recovery | Rappels, annulations, absences et récupération | IMPLEMENTED AND TESTED dans le moteur local ; canaux réels BLOCKED BY EXTERNAL INTEGRATION |
+| SmartFill | Proposer les créneaux libres aux personnes éligibles | DEMO ONLY pour le résultat ; règles de filtrage testées, orchestration autonome MISSING |
+| Retention | Satisfaction, fidélité, prochain rendez-vous, réactivation | PARTIALLY IMPLEMENTED : retour conseillé ; séquences complètes MISSING |
+| Reputation | Avis authentiques, témoignages et visibilité locale | MISSING ; accès Google BLOCKED BY EXTERNAL INTEGRATION |
+| Referral | Parrainage et attribution après prestation validée | MISSING ; les sources fictives `referral` ne constituent pas un programme |
+| Campaigns | Jeux-concours, anniversaires et campagnes saisonnières | MISSING |
+| Voice | Agent téléphonique IA, option transversale | DEMO ONLY ; téléphonie réelle BLOCKED BY EXTERNAL INTEGRATION |
+
+Ces statuts distinguent la logique locale testée de sa disponibilité réelle. Un écran, un libellé, une donnée fictive ou un type ne constitue pas un workflow livré. La roadmap détaille les sous-lots E1 à E7.
 
 ### Présent dans la démo locale
 
@@ -44,18 +55,32 @@ Les communications réelles, la téléphonie, une synchronisation d'agenda, une 
 
 La réactivation complète, la satisfaction, les demandes d'avis Google, le parrainage, la conversion prospect complète et un SmartFill autonome de production restent à spécifier ou à développer. Ils ne doivent pas être vendus comme opérationnels.
 
-## Inclus dans l'offre principale
+## Périmètre cible de l'offre principale — à construire selon la roadmap
 
-Le socle commercial initial couvre les six piliers NOVIA :
+L'offre cible couvre les domaines de croissance, dans les limites de leur état réellement livré :
 
 1. acquisition et conversion des demandes, lorsque la source est fournie ;
 2. récupération des rendez-vous perdus et remplissage des créneaux ;
 3. fidélisation et retour recommandé ;
 4. réactivation des clientes inactives, quand les règles et le consentement le permettent ;
-5. préparation de la réputation et du parrainage, sans envoi réel tant que le canal n'est pas activé ;
-6. mesure du chiffre d'affaires attribuable, avec niveaux potentiel, réservé et confirmé.
+5. réputation et témoignages authentiques, avec ou sans fiche Google ;
+6. parrainage et attribution après prestation ;
+7. campagnes et jeux-concours avec consentement marketing facultatif ;
+8. mesure du chiffre d'affaires attribuable, avec niveaux potentiel, réservé et confirmé. Voice reste une option transversale.
 
-Le niveau réellement activé dépend des informations vérifiées avec l'établissement et des prestataires connectés. Une fonction affichée dans la démo n'est pas une promesse d'intégration déjà active.
+Ces éléments décrivent la cible ; ils ne doivent pas être facturés ou annoncés comme tous opérationnels aujourd'hui. Le niveau réellement activé dépend du code livré, des preuves de test, des informations vérifiées et des prestataires qualifiés.
+
+## Agendas et communications
+
+Deux configurations sont prévues : complément d'un agenda existant, ou agenda NOVIA qualifié. L'objectif est la suppression de la double saisie ; cet objectif n'est pas encore atteint avec Planity. La politique actuelle expose l'autorité de l'agenda et les rappels externes, sans matrice complète de responsabilité par communication. Voir la matrice cible dans `NOVIA-WORKFLOW-COVERAGE.md` : confirmations, rappels, reports, annulations et campagnes devront avoir un responsable explicite et pouvoir être désactivés séparément. Une information inconnue bloque l'activation réelle. Notifications ou exports ne donnent pas une disponibilité temps réel.
+
+## Reputation, Referral et Campaigns — engagements de conception
+
+Reputation doit proposer trois configurations : A, fiche Google Business Profile vérifiée ; B, accompagnement à la création/vérification d'une fiche si l'établissement est éligible ; C, satisfaction et témoignages internes avec autorisation de publication sur son site. Une fiche Google n'est jamais obligatoire pour utiliser NOVIA. Les demandes d'avis doivent porter sur une expérience réelle, sans filtrage selon la satisfaction, faux avis, avis généré au nom d'une cliente, récompense ou promesse de classement. Sont prévus : nouveaux avis, évolution note/volume, réponses assistées validées humainement, alertes, thèmes récurrents et seuls indicateurs de visibilité effectivement accessibles. Aucun accès API ni causalité SEO n'est présumé.
+
+Referral prévoit liens/codes, récompenses configurables, parrain/filleul, validation de prestation, attribution financière, prévention des doublons/abus, consentement et STOP. Les récompenses de parrainage restent distinctes des avis Google.
+
+Campaigns prévoit pages, règlement, inscriptions, tirage traçable, récompenses, anniversaires, saisonnalité et conversion en rendez-vous. Le consentement marketing est distinct, facultatif et révocable ; ni participation ni récompense ne sont conditionnées à un avis Google. Les règles et critères d'acceptation restent à implémenter dans E5, E6 et E7.
 
 ## Options et éléments futurs
 
@@ -90,7 +115,7 @@ Sans source fiable de rendez-vous, NOVIA ne peut pas fonctionner de façon auton
 
 Une proposition peut être présentée comme prête à discuter lorsque la professionnelle comprend :
 
-- le problème traité et les six piliers ;
+- la vision de croissance, les huit domaines et leur état réel ;
 - ce qui est inclus et ce qui est optionnel ;
 - ce qui est simulé ou nécessite une intégration ;
 - qu'elle garde la main et peut arrêter NOVIA ;
