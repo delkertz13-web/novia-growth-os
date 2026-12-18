@@ -120,7 +120,7 @@ Références vérifiées avant commit de qualification :
 
 PR #8 : ouverte, brouillon, six fichiers documentaires, base `c5d4b1b`. PR #7 : ouverte, brouillon, tête `c467e68`, P3.5 PENDING. La qualification B ne réécrit pas ces branches. L'historique Planity reste séparé, sans cherry-pick dans B.
 
-La publication des branches Planity/B et la PR B dédiée sont demandées dans le cadre de cette qualification ; leur résultat sera consigné après vérification des protections. Aucun contournement ni fusion automatique.
+Branches Planity et B publiées avec succès dans le dépôt existant après autorisation de cette qualification, sans contournement des protections. [PR #9 dédiée au Lot B](https://github.com/delkertz13-web/novia-growth-os/pull/9), ouverte en brouillon, base `sales/lot-a-commercial-readiness` au commit `17ded03` : elle ne contient pas le Lot A comme un nouvel ajout. Le commit de qualification initial est `57ec850`, suivi de la mise à jour documentaire de publication. Les branches A et P3.5 sont inchangées ; aucune fusion automatique.
 
 ## 8. Périmètre exact suivant et arrêt
 
