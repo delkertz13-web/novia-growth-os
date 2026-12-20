@@ -1,6 +1,6 @@
 # NOVIA — Roadmap Sales-Ready
 
-Consolidation documentaire du 18 décembre 2026, actualisée par le Lot B.1 le 20 décembre. Aucune fonctionnalité E n'est développée dans ce lot. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
+Consolidation documentaire du 18 décembre 2026, actualisée par les Lots B.1 et C le 20 décembre. Aucune fonctionnalité E n'est développée dans ces lots. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
 
 ## Conditions de passage
 
@@ -19,8 +19,8 @@ Statuts des fonctionnalités : **IMPLEMENTED AND TESTED** (logique locale prouv�
 
 - **A — Offre et modèle économique :** fond validé, commit `17ded03`, PR #8 documentaire ouverte ; aucune fusion automatique. Prix hypothétiques inchangés.
 - **B / B.1 — SALES DEMO MODE :** base `17ded03`, commit initial `ec4b31e`, qualification précédente `2a18fe2`, puis clôture fonctionnelle sur la même branche et PR #9. Mode `/presenter`, avant/après et STOP entrant réalisés ; historique préservé. Voir `NOVIA-LOT-B-REPORT.md` et les preuves B.1.
-- **C — Dashboard et expérience professionnelle :** hiérarchie des décisions, résultats, contrôle humain, vocabulaire et états clairs. Périmètre exact dans `NOVIA-LOT-C-SCOPE.md`. Attente de validation avant démarrage.
-- **D — Onboarding professionnel :** transformer la préparation P3 en configuration accompagnée ; identité, agenda de référence, responsabilités de communication, preuves et blocages conservés.
+- **C — Cockpit et expérience professionnelle :** réalisé et testé localement sur la base B `e854489` ; priorités, raisons/sources, contrôle humain, résultats par niveau/période, agenda et panneaux accessibles. Qualification Chrome/WebKit à 1440/393/320 px et parcours ciblé Safari natif iPhone 16 ; défilement de l’accueil confirmé manuellement par le propriétaire. Rapport `NOVIA-LOT-C-REPORT.md` ; aucune nouvelle capacité E ou intégration réelle.
+- **D — Onboarding professionnel :** non démarré. Transformer la préparation P3 en configuration accompagnée ; identité, agenda de référence, responsabilités de communication, preuves et blocages conservés. Périmètre proposé dans `NOVIA-LOT-D-SCOPE.md` ; validation explicite nécessaire.
 - **E — Workflows de croissance :** sous-lots ci-dessous ; socle propriétaire partagé, aucun moteur indépendant par domaine.
 - **F — Commercialisation et mise en service :** proposition, contrat, support, incidents, export/arrêt, coûts vérifiés et critères d'acceptation avant un établissement réel.
 - **P3.5 / P4 :** cloud PENDING, sans dépense ; intégrations réelles soumises à qualification/validation explicites.
@@ -105,4 +105,4 @@ Appels et réservations scriptés testés : DEMO ONLY. Téléphonie réelle BLOC
 
 Sources officielles consultées le 18 décembre 2026 : [Google — faux engagement](https://support.google.com/contributionpolicy/answer/7400114), [Google — éligibilité et propriété](https://support.google.com/business/answer/13763036), [CNIL — communications électroniques](https://www.cnil.fr/fr/communication-electronique-quelles-regles), [CNIL — parrainage et jeux-concours](https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf). Les critères ci-dessus sont des choix de conception prudents ; la mise en service exigera de vérifier les règles applicables au parcours réellement activé.
 
-**Arrêt avant Lot C :** cette roadmap prépare les travaux ; aucune fonction E, dépense ou intégration réelle n'est autorisée par sa seule description.
+**Arrêt avant Lot D :** cette roadmap prépare les travaux ; aucune fonction D/E, fusion, dépense ou intégration réelle n'est autorisée par sa seule description.

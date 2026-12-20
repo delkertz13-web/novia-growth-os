@@ -48,7 +48,7 @@ export function Settings() {
         </div>
       </header>
       <p className="ops-hint" style={{ marginTop: 0 }}>
-        Les changements s’appliquent tout de suite à la démonstration (stockés sur cet appareil uniquement).
+        {novia.demo ? 'Les changements s’appliquent tout de suite à la démonstration (stockés sur cet appareil uniquement).' : 'Ces réglages sont enregistrés dans NOVIA et utilisés en observation. Aucun message réel n’est envoyé.'}
       </p>
       {error && (
         <p className="ops-hint ops-hint--alert" role="alert">
@@ -92,7 +92,7 @@ export function Settings() {
             ))}
           </ul>
         </div>
-        <p className="ops-hint">Horaires et prestations de démonstration : modifiables en production depuis cet écran.</p>
+        <p className="ops-hint">{novia.demo ? 'Horaires et prestations du scénario fictif.' : 'Horaires et prestations issus du profil. Leur configuration se fait dans la préparation de l’établissement.'}</p>
       </section>
 
       <section className="p-section">
@@ -155,7 +155,7 @@ export function Settings() {
           <div className="set-row set-row--static">
             <span>
               <strong>Canaux</strong>
-              <span className="muted">Par où NOVIA peut écrire (simulé).</span>
+              <span className="muted">{novia.demo ? 'Par où NOVIA peut écrire (simulé).' : 'Canaux prévus : aucun envoi réel en observation.'}</span>
             </span>
           </div>
           <div className="ops-chips set-channels">

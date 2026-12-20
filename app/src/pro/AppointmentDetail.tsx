@@ -17,7 +17,7 @@ export function AppointmentDetail() {
   if (!a) {
     return (
       <main className="wrap page" style={{ paddingTop: 30 }}>
-        <p>Rendez-vous introuvable (la démo a peut-être été réinitialisée).</p>
+        <p>{novia.demo ? 'Rendez-vous introuvable (la démo a peut-être été réinitialisée).' : 'Rendez-vous introuvable. Vérifiez les données reçues et revenez à l’agenda.'}</p>
         <Link to="/pro" className="btn btn--primary">
           Retour
         </Link>
@@ -172,7 +172,7 @@ export function AppointmentDetail() {
         </section>
       )}
       <div className="muted" style={{ fontSize: 12, textAlign: 'center' }}>
-        {formatEUR(a.price)} · données de démonstration
+        {formatEUR(a.price)} · {novia.demo ? 'données de démonstration' : 'montant enregistré ; paiement à vérifier séparément'}
       </div>
       {ui}
     </main>

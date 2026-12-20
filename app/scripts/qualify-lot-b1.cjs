@@ -27,8 +27,9 @@ async function qualify(name, engine, viewport, mobile) {
     page.on('request', r => { if (new URL(r.url()).pathname.startsWith('/api/')) result.api.push(r.url()) })
     const text = () => page.locator('body').innerText()
     const shot = async label => {
-      const file = `${name}-${label}.png`
-      await page.screenshot({ path: path.join(output, file), fullPage: true })
+      const jpeg = process.env.NOVIA_QA_JPEG === '1'
+      const file = `${name}-${label}.${jpeg ? 'jpg' : 'png'}`
+      await page.screenshot({ path: path.join(output, file), fullPage: true, ...(jpeg ? { type: 'jpeg', quality: 75 } : {}) })
       result.screenshots.push(file)
     }
     const width = async label => {

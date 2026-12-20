@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { novia, serviceById } from '../domain'
 import { appointmentEnd, attendanceState, outcomeLabels } from '../core/appointmentStatus'
 import type { Appointment, Customer, ValidationOutcome, WorkflowRun } from '../core/types'
 import { Icon } from '../ui/Icon'
 import { capitalize, fmt, salon, Sheet, StatusPill } from '../ui/common'
+import { recoveryPresentation } from './cockpitModel'
+import { RecordEvidence } from './CockpitPanels'
 
 export const customerName = (c?: Customer) => (c ? `${c.firstName} ${c.lastName}` : '—')
 
@@ -51,10 +53,12 @@ export function OutcomeButtons({
   a,
   now,
   onPick,
+  disabled: pending = false,
 }: {
   a: Appointment
   now: Date
   onPick: (o: ValidationOutcome) => void
+  disabled?: boolean
 }) {
   const started = new Date(a.start).getTime() <= now.getTime()
   const closed = a.status === 'rescheduled'
@@ -62,7 +66,7 @@ export function OutcomeButtons({
     <div className="outcomes" role="group" aria-label="Statut réel du rendez-vous">
       {order.map((o) => {
         const current = a.status === statusOf[o]
-        const disabled = closed || current || ((o === 'present' || o === 'absent') && !started)
+        const disabled = pending || closed || current || ((o === 'present' || o === 'absent') && !started)
         return (
           <button key={o} className={`outcome outcome--${o} ${current ? 'is-current' : ''}`} disabled={disabled} onClick={() => onPick(o)}>
             <i />
@@ -147,8 +151,8 @@ function ManualReschedule({ a, onPick }: { a: Appointment; onPick: (d: Date) => 
 /* ---------------- Séquence W03 / W04 ---------------- */
 
 const wfTitles: Record<string, string> = {
-  W03: 'NOVIA récupère une annulation',
-  W04: 'NOVIA récupère une absence',
+  W03: 'Suivi après une annulation',
+  W04: 'Suivi après une absence',
 }
 
 const outcomeText: Record<string, string> = {
@@ -161,6 +165,21 @@ const outcomeText: Record<string, string> = {
 
 export function RunCard({ run, customer, compact = false }: { run: WorkflowRun; customer?: Customer; compact?: boolean }) {
   const [toast, setToast] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const lock = useRef(false)
+  const control = async (release: boolean) => {
+    if (!customer || lock.current) return
+    lock.current = true
+    setBusy(true)
+    setError('')
+    try {
+      const r = await (release ? novia.pro.letNoviaHandle(customer.id) : novia.pro.takeOverConversation(customer.id))
+      if (!r.ok) throw new Error(r.error)
+    } catch (e) { setError(e instanceof Error ? e.message : 'Choix non enregistré.') }
+    finally { lock.current = false; setBusy(false) }
+  }
+  const decision = recoveryPresentation(run, customer, novia.profile, novia.execution === 'simulated')
   const actions = compact ? run.actions.slice(-3) : run.actions
   const flash = (t: string) => {
     setToast(t)
@@ -176,6 +195,12 @@ export function RunCard({ run, customer, compact = false }: { run: WorkflowRun; 
           </div>
         </div>
       </div>
+      {(run.state === 'active' || run.state === 'paused') && <div className="c-explain">
+        <p><strong>Proposition :</strong> suivre la possibilité d’un nouveau rendez-vous. {decision.reason}</p>
+        <p><strong>{decision.status}.</strong> {decision.agreement}</p>
+        <RecordEvidence appointment={novia.snapshot().appointments.find(a => a.id === run.appointmentId)} />
+        <p>Reprendre la main suspend les relances ; la rendre entraîne une nouvelle vérification et ne lève jamais STOP.</p>
+      </div>}
       <ol className="steps">
         {actions.map((x, i) => (
           <li key={i + x.at} className={i === actions.length - 1 ? 'is-new' : ''}>
@@ -210,7 +235,7 @@ export function RunCard({ run, customer, compact = false }: { run: WorkflowRun; 
             </div>
           )}
           {customer && (
-            <button className="btn btn--ghost btn--sm run__takeover" onClick={() => novia.pro.takeOverConversation(customer.id)}>
+            <button className="btn btn--ghost btn--sm run__takeover" disabled={busy} onClick={() => control(false)}>
               <Icon name="message" size={14} /> Reprendre la conversation
             </button>
           )}
@@ -221,7 +246,7 @@ export function RunCard({ run, customer, compact = false }: { run: WorkflowRun; 
             <Icon name="pause" size={14} /> En pause : vous avez repris la conversation. Aucun message n’est envoyé.
           </span>
           {customer && (
-            <button className="btn btn--primary btn--sm" onClick={() => novia.pro.letNoviaHandle(customer.id)}>
+            <button className="btn btn--primary btn--sm" disabled={busy} onClick={() => control(true)}>
               <Icon name="sparkle" size={14} /> Rendre à NOVIA
             </button>
           )}
@@ -231,6 +256,8 @@ export function RunCard({ run, customer, compact = false }: { run: WorkflowRun; 
           {outcomeText[run.outcome ?? 'stopped']}
         </div>
       )}
+      {busy && <p role="status">Enregistrement de votre choix…</p>}
+      {error && <p role="alert" className="c-notice c-notice--error">Choix non enregistré : {error}</p>}
       {toast && <div className="toast">{toast}</div>}
     </article>
   )

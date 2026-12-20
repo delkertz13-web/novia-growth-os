@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { novia, serviceById, services, type SmartFillFunnel } from '../domain'
 import { formatEUR } from '../core/revenue'
@@ -8,6 +8,9 @@ import { Icon } from '../ui/Icon'
 import { capitalize, fmt, salon, Sheet, SimBadge, useDemoState, useNow } from '../ui/common'
 import { customerName, RunCard, StatTile } from './parts'
 import { ExtraHubTiles } from '@novia/extra'
+import { productVision } from '../config/productVision'
+import { RecordEvidence } from './CockpitPanels'
+import { agendaEvidence } from './cockpitModel'
 
 /** jour du salon, pour ouvrir l'agenda sur ce jour */
 const dayKey = (iso: string) => salon.dayKey(new Date(iso))
@@ -17,6 +20,7 @@ export function Novia() {
   const now = useNow()
   const [params, setParams] = useSearchParams()
   const sfId = params.get('smartfill')
+  const triggerRef = useRef<HTMLElement | null>(null)
   const byId = (id: string) => st.customers.find((c) => c.id === id)
 
   const slots = st.opportunities.filter((o) => o.kind === 'smartfill')
@@ -38,14 +42,14 @@ export function Novia() {
       <header className="p-head">
         <div>
           <div className="p-head__date">NOVIA</div>
-          <h1 className="display">Votre assistante</h1>
+          <h1 className="display">Suivis et propositions</h1>
         </div>
       </header>
 
       <nav className="hub" aria-label="Espaces NOVIA">
         <Link to="/pro/voice" className="hub__tile hub__tile--voice">
           <Icon name="phone" size={20} />
-          <strong>Voice</strong>
+          <strong>Téléphone</strong>
           <span>
             {voice.received} appels · {voice.booked} RDV créés
           </span>
@@ -53,7 +57,7 @@ export function Novia() {
         <Link to="/pro/revenue" className="hub__tile">
           <Icon name="chart" size={20} />
           <strong>Revenus</strong>
-          <span>{formatEUR(won)} {novia.execution === 'shadow' ? 'observés ce mois' : 'gagnés ce mois'}</span>
+          <span>{formatEUR(won)} attribués ce mois, réservés ou confirmés</span>
         </Link>
         <Link to="/pro/reglages" className="hub__tile">
           <Icon name="settings" size={20} />
@@ -64,7 +68,7 @@ export function Novia() {
       </nav>
 
       <p className="muted" style={{ margin: '18px 0 0', fontSize: 14 }}>
-        Ce que NOVIA fait pour vous en ce moment. Les messages sont simulés : aucune cliente n’est contactée.
+        {novia.demo ? 'Scénario fictif : messages et réservations simulés, aucune cliente contactée.' : 'Mode observation : les décisions sont examinées, aucun message ni réservation externe ne part.'}
       </p>
 
       <section className="p-section">
@@ -73,13 +77,13 @@ export function Novia() {
             <Icon name="bolt" size={20} /> Créneaux libérés
           </h2>
           <span className="muted" style={{ fontSize: 12 }}>
-            NOVIA cherche une cliente
+            Disponibilité à vérifier
           </span>
         </div>
         {slots.length === 0 && <div className="card" style={{ padding: 18, fontSize: 14 }}>Aucun créneau libéré pour l’instant.</div>}
         <div className="grid-2">
           {slots.map((o) => (
-            <SlotCard key={o.id} o={o} result={o.resultAppointmentId ? st.appointments.find((a) => a.id === o.resultAppointmentId) : undefined} customers={st.customers} onLaunch={() => setParams({ smartfill: o.id })} />
+            <SlotCard key={o.id} o={o} result={o.resultAppointmentId ? st.appointments.find((a) => a.id === o.resultAppointmentId) : undefined} customers={st.customers} onLaunch={el => { triggerRef.current = el; setParams({ smartfill: o.id }) }} />
           ))}
         </div>
       </section>
@@ -90,7 +94,7 @@ export function Novia() {
             <Icon name="refresh" size={20} /> Absences et annulations
           </h2>
           <span className="muted" style={{ fontSize: 12 }}>
-            NOVIA les récupère
+            Opportunités, pas de revenu acquis
           </span>
         </div>
         <div className="stats" style={{ marginTop: 0 }}>
@@ -123,27 +127,28 @@ export function Novia() {
               <div style={{ minWidth: 0 }}>
                 <div className="appt__who">{customerName(customer)}</div>
                 <div className="appt__what">
-                  {serviceById(last.serviceId)?.name} il y a {daysSince} jours · retour conseillé à {recommended} j (démo)
+                  {serviceById(last.serviceId)?.name} il y a {daysSince} jours · retour conseillé à {recommended} j ({novia.demo ? 'démo' : 'indicatif, à vérifier'})
                 </div>
               </div>
-              <span className="badge">{customer.optOut ? 'Opposition' : !customer.consent.marketing ? 'Sans consentement' : 'Contactable'}</span>
+              <span className="badge">{customer.optOut ? 'Opposition' : customer.humanTakeover ? 'Main humaine' : !customer.consent.marketing ? 'Sans accord marketing' : 'Accord à revérifier'}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <SmartFillSheet key={sfId ?? 'none'} id={sfId} onClose={() => setParams({}, { replace: true })} opportunity={slots.find((o) => o.id === sfId)} />
+      <details className="c-product-vision"><summary>La vision NOVIA et les domaines encore à développer</summary><p className="c-explain">Ces noms sont des noms de travail. Cette vision ne rend pas les modules futurs disponibles.</p><ul>{productVision.map(([name, label, detail]) => <li key={name}><strong>{label} ({name})</strong><br />{detail}</li>)}</ul></details>
+      <SmartFillSheet key={sfId ?? 'none'} id={sfId} onClose={() => setParams({}, { replace: true })} opportunity={slots.find((o) => o.id === sfId)} triggerRef={triggerRef} />
     </main>
   )
 }
 
-function SlotCard({ o, result, customers, onLaunch }: { o: Opportunity; result?: Appointment; customers: Customer[]; onLaunch: () => void }) {
+function SlotCard({ o, result, customers, onLaunch }: { o: Opportunity; result?: Appointment; customers: Customer[]; onLaunch: (el: HTMLButtonElement) => void }) {
   const winner = result ? customers.find((c) => c.id === result.customerId) : undefined
   return (
     <article className={`card novia-card ${o.status === 'open' ? 'novia-card--dark' : ''}`}>
       <div className="novia-card__row">
         <span className="eyebrow" style={o.status === 'open' ? { color: 'rgba(244,239,233,.6)' } : undefined}>
-          {o.status === 'open' ? 'Créneau libre · NOVIA cherche une cliente' : o.status === 'won' ? 'Créneau rempli par NOVIA' : 'Gardé libre'}
+            {o.status === 'open' ? 'Créneau à examiner' : o.status === 'won' ? 'Créneau rempli dans les données enregistrées' : 'Gardé libre'}
         </span>
         <span className="muted" style={{ fontSize: 13 }}>
           {o.slotDurationMin} min · {formatEUR(o.amount)}
@@ -153,23 +158,25 @@ function SlotCard({ o, result, customers, onLaunch }: { o: Opportunity; result?:
         {capitalize(fmt.dayLong(o.slotStart!))} · {fmt.time(o.slotStart!)}
       </div>
       {o.status === 'open' ? (
-        <button className="btn btn--light btn--sm" style={{ justifySelf: 'start' }} onClick={onLaunch}>
-          <Icon name="bolt" size={16} /> Remplir ce créneau
+        <button className="btn btn--light btn--sm" style={{ justifySelf: 'start' }} onClick={e => onLaunch(e.currentTarget)}>
+          <Icon name="bolt" size={16} /> {novia.demo ? 'Remplir ce créneau' : 'Examiner ce créneau'}
         </button>
       ) : (
         <div className="run__result">
-          {winner ? `${customerName(winner)} a réservé · ${formatEUR(o.amount)} en CA réservé` : 'Créneau rempli'}
+          {o.status === 'won' ? winner ? `${customerName(winner)} a réservé · ${formatEUR(o.amount)} en CA réservé` : 'Réservation enregistrée' : 'Proposition fermée : aucun nouveau rendez-vous'}
         </div>
       )}
     </article>
   )
 }
 
-function SmartFillSheet({ id, opportunity: o, onClose }: { id: string | null; opportunity?: Opportunity; onClose: () => void }) {
+function SmartFillSheet({ id, opportunity: o, onClose, triggerRef }: { id: string | null; opportunity?: Opportunity; onClose: () => void; triggerRef: { readonly current: HTMLElement | null } }) {
   const [phase, setPhase] = useState<'intro' | 'running' | 'done'>('intro')
   const [snapshot, setSnapshot] = useState<SmartFillFunnel | null>(null)
   const [winner, setWinner] = useState<Customer | null>(null)
   const [booked, setBooked] = useState<Appointment | null>(null)
+  const [error, setError] = useState('')
+  const lock = useRef(false)
   const close = () => {
     setPhase('intro')
     setSnapshot(null)
@@ -180,25 +187,32 @@ function SmartFillSheet({ id, opportunity: o, onClose }: { id: string | null; op
   if (!id || !o?.slotStart) return null
   const alreadyFilled = o.status !== 'open' && phase === 'intro'
 
-  const launch = () => {
+  const agenda = agendaEvidence(novia.profile, novia.execution === 'simulated')
+  const canLaunch = agenda.known && !agenda.observed
+  const launch = async () => {
+    if (lock.current || !canLaunch) return
+    lock.current = true
+    setError('')
     // photo de l'entonnoir AVANT la réservation simulée
     setSnapshot(novia.pro.previewSmartFill(o.id))
     setPhase('running')
-    setTimeout(async () => {
+    try {
       const r = await novia.pro.launchSmartFill(o.id)
+      if (!r.ok) throw new Error(r.error)
       if (r.ok && r.value) {
         setWinner(r.value.customer)
         setBooked(r.value.appointment)
       }
       setPhase('done')
-    }, 1600)
+    } catch (e) { setError(e instanceof Error ? e.message : 'La proposition n’a pas pu être examinée.'); setPhase('intro') }
+    finally { lock.current = false }
   }
 
   return (
-    <Sheet open onClose={close} label="SmartFill">
+    <Sheet open onClose={close} label="SmartFill" returnFocusRef={triggerRef}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="eyebrow">Créneau libéré · NOVIA SmartFill</span>
-        <SimBadge />
+        <SimBadge label={novia.demo ? 'Simulation' : 'Observation'} />
       </div>
       <h2 className="display" style={{ fontSize: 32, margin: '8px 0 4px' }}>
         {capitalize(fmt.dayShort(o.slotStart))} · {fmt.time(o.slotStart)}
@@ -206,6 +220,9 @@ function SmartFillSheet({ id, opportunity: o, onClose }: { id: string | null; op
       <p className="muted" style={{ margin: 0 }}>
         {o.slotDurationMin} min libérées · {formatEUR(o.amount)} en CA potentiel
       </p>
+      <RecordEvidence appointment={novia.snapshot().appointments.find(a => a.id === o.sourceAppointmentId)} />
+      {!canLaunch && <p className="c-notice">L’agenda de référence doit être vérifié. Une copie Planity ne prouve pas une disponibilité réelle ; NOVIA ne lance pas cette proposition.</p>}
+      {error && <p className="c-notice c-notice--error" role="alert">{error}</p>}
 
       {phase === 'intro' && !alreadyFilled && (
         <>
@@ -213,15 +230,18 @@ function SmartFillSheet({ id, opportunity: o, onClose }: { id: string | null; op
             NOVIA contacterait les clientes éligibles selon les règles configurées : liste d’attente, délai de remplissage, consentement,
             absence d’opposition et de reprise humaine. La première qui réserve récupère le créneau.
           </p>
-          <button className="btn btn--lacquer btn--block" onClick={launch}>
-            <Icon name="bolt" size={18} /> Proposer ce créneau
+          <button className="btn btn--lacquer btn--block" disabled={!canLaunch} onClick={launch}>
+            <Icon name="bolt" size={18} /> {novia.demo ? 'Proposer ce créneau' : 'Examiner la sélection en observation'}
           </button>
           <button
             className="btn btn--ghost btn--block"
             style={{ marginTop: 8 }}
-            onClick={() => {
-              novia.pro.keepSlotFree(o.id)
-              close()
+            onClick={async () => {
+              if (lock.current) return
+              lock.current = true
+              try { const r = await novia.pro.keepSlotFree(o.id); if (!r.ok) throw new Error(r.error); close() }
+              catch (e) { setError(e instanceof Error ? e.message : 'Choix non enregistré.') }
+              finally { lock.current = false }
             }}
           >
             Garder ce créneau libre
@@ -259,10 +279,10 @@ function SmartFillSheet({ id, opportunity: o, onClose }: { id: string | null; op
           </div>
         </div>
       )}
-      {phase === 'done' && !winner && <div className="run__result run__result--neutral" style={{ marginTop: 16 }}>Aucune cliente contactable : le créneau reste libre.</div>}
+      {phase === 'done' && !winner && <div className="run__result run__result--neutral" style={{ marginTop: 16 }}>{novia.demo ? 'Aucune cliente contactable : le créneau reste libre.' : 'Examen effectué en mode observation : aucun message envoyé et aucun rendez-vous créé. Les règles peuvent encore bloquer la proposition.'}</div>}
       {alreadyFilled && (
         <div className="run__result" style={{ marginTop: 16 }}>
-          Ce créneau a déjà été rempli.
+          {o.status === 'won' ? 'Ce créneau a déjà été rempli dans les données enregistrées.' : 'Ce créneau a été gardé libre ou la proposition a été fermée.'}
         </div>
       )}
     </Sheet>

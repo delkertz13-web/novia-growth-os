@@ -1,6 +1,6 @@
 # NOVIA — Périmètre proposé du Lot C
 
-**État : préparé, non démarré ; validation du propriétaire attendue.** Budget 0 €. La qualification du Lot B ne vaut pas autorisation de commencer C ou de fusionner.
+**État : Lot C autorisé par le propriétaire le 20 décembre 2026 et réalisé sur `sales/lot-c-pro-cockpit`.** Base validée B : `e8544890b7ec7a90c2f58ff235143565a4c6f84c`. Budget 0 €. Voir `NOVIA-LOT-C-REPORT.md` pour les résultats et la limite Safari natif. Aucune fusion autorisée.
 
 ## Objectif
 

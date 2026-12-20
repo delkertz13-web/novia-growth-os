@@ -129,7 +129,7 @@ export function Conversation() {
   if (!item || !item.customer) {
     return (
       <main className="wrap page" style={{ paddingTop: 30 }}>
-        <p>Conversation introuvable (la démo a peut-être été réinitialisée).</p>
+        <p>{novia.demo ? 'Conversation introuvable (la démo a peut-être été réinitialisée).' : 'Conversation introuvable. Vérifiez les données reçues et revenez à la liste.'}</p>
         <Link to="/pro/messages" className="btn btn--primary">
           Retour aux messages
         </Link>
@@ -238,12 +238,12 @@ export function Conversation() {
       )}
 
       <form className="conv__composer" onSubmit={send}>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={state === 'human' ? 'Votre réponse (simulée)' : 'Répondre vous-même'} aria-label="Votre réponse" />
-        <button className="btn btn--primary btn--sm" disabled={!draft.trim()} aria-label="Envoyer (simulé)">
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={state === 'human' ? novia.demo ? 'Votre réponse (simulée)' : 'Votre réponse (sans envoi réel)' : 'Répondre vous-même'} aria-label="Votre réponse" />
+        <button className="btn btn--primary btn--sm" disabled={!draft.trim()} aria-label={novia.demo ? 'Envoyer (simulé)' : 'Enregistrer la réponse sans envoi réel'}>
           <Icon name="send" size={16} />
         </button>
       </form>
-      <p className="conv__note">Démo : aucun SMS ni message Instagram n’est réellement envoyé.</p>
+      <p className="conv__note">{novia.demo ? 'Démo : aucun SMS ni message Instagram n’est réellement envoyé.' : 'Observation : votre réponse est enregistrée dans NOVIA, sans SMS ni message Instagram réellement envoyé.'}</p>
       {toast && <div className="toast">{toast}</div>}
     </main>
   )

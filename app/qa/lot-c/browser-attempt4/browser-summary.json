@@ -1,0 +1,200 @@
+[
+  {
+    "name": "chrome-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-desktop-accueil.jpg",
+      "chrome-desktop-preuves-indicateurs.jpg",
+      "chrome-desktop-smartfill.jpg",
+      "chrome-desktop-agenda.jpg",
+      "chrome-desktop-resultats.jpg",
+      "chrome-desktop-vide.jpg"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "PASS"
+  },
+  {
+    "name": "chrome-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-mobile-accueil.jpg",
+      "chrome-mobile-preuves-indicateurs.jpg",
+      "chrome-mobile-smartfill.jpg",
+      "chrome-mobile-agenda.jpg",
+      "chrome-mobile-resultats.jpg",
+      "chrome-mobile-vide.jpg"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "PASS"
+  },
+  {
+    "name": "chrome-narrow",
+    "viewport": {
+      "width": 320,
+      "height": 740
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-narrow-accueil.jpg",
+      "chrome-narrow-preuves-indicateurs.jpg",
+      "chrome-narrow-smartfill.jpg",
+      "chrome-narrow-agenda.jpg",
+      "chrome-narrow-resultats.jpg",
+      "chrome-narrow-vide.jpg"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-desktop-accueil.jpg",
+      "webkit-desktop-preuves-indicateurs.jpg",
+      "webkit-desktop-smartfill.jpg",
+      "webkit-desktop-agenda.jpg",
+      "webkit-desktop-resultats.jpg",
+      "webkit-desktop-vide.jpg"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-mobile-accueil.jpg",
+      "webkit-mobile-preuves-indicateurs.jpg",
+      "webkit-mobile-smartfill.jpg",
+      "webkit-mobile-agenda.jpg",
+      "webkit-mobile-resultats.jpg",
+      "webkit-mobile-vide.jpg"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-narrow",
+    "viewport": {
+      "width": 320,
+      "height": 740
+    },
+    "checks": [
+      "Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure",
+      "Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine",
+      "Décision expliquée, source visible, pause humaine et retour par les intentions réelles",
+      "Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile",
+      "Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé",
+      "Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation",
+      "Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation",
+      "Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes",
+      "Huit domaines lisibles, modules futurs distingués de l’existant",
+      "États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)",
+      "Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-narrow-accueil.jpg",
+      "webkit-narrow-preuves-indicateurs.jpg",
+      "webkit-narrow-smartfill.jpg",
+      "webkit-narrow-agenda.jpg",
+      "webkit-narrow-resultats.jpg",
+      "webkit-narrow-vide.jpg"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  }
+]

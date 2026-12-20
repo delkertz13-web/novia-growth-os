@@ -14,8 +14,16 @@ import { createNovia, type Novia, type PaymentWording } from '../domain/intents'
 import { api, ApiError, type Me } from '../pilot/api'
 import { createRemoteEngine, type PilotSnapshot, type PilotTransport } from '../pilot/remote'
 import { setPilotSession } from '../pilot/session'
+import { SystemClock } from '../providers/clock'
+import { createReadStatus } from './readStatus'
 
 export const mode = 'pilot' as const
+export const readStatus = createReadStatus({ phase: 'loading' })
+let readRemote: (() => Promise<void>) | undefined
+export function refreshData(): Promise<void> {
+  if (!readRemote) return Promise.reject(new Error('Les données NOVIA ne sont pas encore chargées.'))
+  return readStatus.refresh(readRemote, () => SystemClock.now().toISOString())
+}
 
 export let novia: Novia = undefined as unknown as Novia
 
@@ -77,10 +85,12 @@ export async function bootstrap(): Promise<Boot> {
     const transport = httpTransport(business.id)
     const remote = createRemoteEngine(await transport.state(), transport)
     novia = createNovia(remote.engine)
-    setPilotSession({ user: me.user, business, businesses: me.businesses, sync: () => remote.sync().then(() => undefined) })
+    readRemote = () => remote.sync().then(() => undefined)
+    readStatus.ready(SystemClock.now().toISOString())
+    setPilotSession({ user: me.user, business, businesses: me.businesses, sync: refreshData })
 
     // multi-appareils : relecture régulière et au retour sur l'onglet
-    const sync = () => void remote.sync().catch(() => undefined)
+    const sync = () => void refreshData().catch(() => undefined)
     setInterval(() => document.visibilityState === 'visible' && sync(), POLL_MS)
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && sync())
     window.addEventListener('focus', sync)

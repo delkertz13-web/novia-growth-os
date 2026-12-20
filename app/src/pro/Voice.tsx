@@ -205,7 +205,7 @@ function CallDetail({ call: c, onClose }: { call: VoiceCall; onClose: () => void
       <div className={`call__outcome call__outcome--${c.outcome} ${fresh ? 'is-fresh' : ''}`}>
         <strong>{callOutcomeLabels[c.outcome]}</strong>
         <span>{c.summary}</span>
-        {fresh && appt && <span className="call__fresh">Ajouté à l’agenda, à sa fiche et à Revenue (réservé, pas encore confirmé).</span>}
+        {fresh && appt && <span className="call__fresh">Ajouté à l’agenda, à sa fiche et aux résultats (réservé, pas encore confirmé).</span>}
       </div>
       {c.transcript.length > 0 ? (
         <div className="call__transcript" aria-label="Transcription">
