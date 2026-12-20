@@ -127,7 +127,7 @@ export function Novia() {
               <div style={{ minWidth: 0 }}>
                 <div className="appt__who">{customerName(customer)}</div>
                 <div className="appt__what">
-                  {serviceById(last.serviceId)?.name} il y a {daysSince} jours · retour conseillé à {recommended} j (démo)
+                  {serviceById(last.serviceId)?.name} il y a {daysSince} jours · retour conseillé à {recommended} j ({novia.demo ? 'démo' : 'indicatif, à vérifier'})
                 </div>
               </div>
               <span className="badge">{customer.optOut ? 'Opposition' : customer.humanTakeover ? 'Main humaine' : !customer.consent.marketing ? 'Sans accord marketing' : 'Accord à revérifier'}</span>

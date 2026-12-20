@@ -41,7 +41,7 @@ export function CustomerFile() {
   if (!file) {
     return (
       <main className="wrap page" style={{ paddingTop: 30 }}>
-        <p>Cliente introuvable (la démo a peut-être été réinitialisée).</p>
+        <p>{novia.demo ? 'Cliente introuvable (la démo a peut-être été réinitialisée).' : 'Cliente introuvable. Vérifiez les données reçues et revenez à la liste.'}</p>
         <Link to="/pro/clientes" className="btn btn--primary">
           Retour aux clientes
         </Link>
@@ -189,7 +189,7 @@ export function CustomerFile() {
         <div className="p-section__head">
           <h2 className="p-section__title">Historique</h2>
           <span className="muted" style={{ fontSize: 12 }}>
-            Messages simulés
+            {novia.demo ? 'Messages simulés' : 'Échanges enregistrés ; aucun envoi NOVIA réel'}
           </span>
         </div>
         <Timeline events={shownHistory} />

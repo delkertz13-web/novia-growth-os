@@ -19,6 +19,8 @@ Le chargement/échec de lecture est vérifié par `readStatus.test.ts` (travail 
 
 Après le commit de documentation/preuves, rejouer **TypeScript, les trois builds, la suite complète PostgreSQL et les trois suites navigateur** sur cette tête, sans modification de code. Les sorties sont conservées dans `/private/tmp/novia-lot-c-delivery-<SHA court>/` pour éviter un cycle infini de commits de leurs propres journaux. Le SHA exact, les résultats et le chemin effectif sont consignés dans la description de la PR C. Une preuve plus ancienne ne valide pas à elle seule une nouvelle tête.
 
+Le passage `e560be0` est intermédiaire : une revue ultérieure a contextualisé les libellés démo/pilote et la notice d’agenda inconnu. Tous les contrôles sont rejoués après ce complément ; seuls les résultats liés au SHA final de la PR valident la livraison.
+
 ## Captures à consulter
 
 - [Premier écran mobile 393 px](final/chrome-mobile-premier-ecran.jpg), [mobile 320 px](final/webkit-narrow-premier-ecran.jpg), [desktop](final/chrome-desktop-premier-ecran.jpg).

@@ -6,7 +6,7 @@
 
 - Branche : `sales/lot-c-pro-cockpit`.
 - Base exacte : `e8544890b7ec7a90c2f58ff235143565a4c6f84c`, tête validée B/B.1, PR #9 conservée en brouillon, non fusionnée.
-- Commit fonctionnel C : `5f49ee495612898906c93437c10b5760d6be5e03`. La PR C cible `sales/lot-b-sales-demo` pour isoler son diff. L’identifiant de la PR et les contrôles de tête de livraison figurent dans sa description GitHub.
+- Commit fonctionnel principal C : `5f49ee495612898906c93437c10b5760d6be5e03`, suivi d’un complément contextualisant les libellés pilote et la référence d’agenda inconnue. La PR C cible `sales/lot-b-sales-demo` pour isoler son diff. Le SHA final, l’identifiant de la PR et les contrôles de tête de livraison figurent dans sa description GitHub.
 - Documents lus : rapport B, périmètre C, preuves B.1, roadmap, offre, intentions du domaine, contrats de profil/agenda/readiness et règles existantes de consentement/attribution.
 
 ## Ce qui est livré
@@ -20,6 +20,8 @@ La provenance des rendez-vous est distinguée de leur date de dernier changement
 L’observateur de lecture du client pilote rend visibles chargement, actualisation, erreur et nouvelle tentative. Il conserve les dernières données reçues et l’heure du dernier contrôle NOVIA après échec ; cette heure ne certifie pas Planity. Il réutilise le transport existant, sans modifier l’API ou l’authentification.
 
 Les panneaux partagés ont un bouton Fermer, la gestion d’Échap, une boucle clavier et un retour de focus. Les commandes de démonstration conservent leur propre gestion accessible. Le français des vues C est clarifié ; les huit domaines restent dans une vision repliable, avec leurs limites, sans transformer l’accueil en page commerciale.
+
+La revue finale contextualise aussi les libellés des vues liées : le pilote ne prétend plus que ses réglages/données ne vivent que dans la démo locale ; une réponse enregistrée reste sans envoi, et un agenda d’autorité inconnue reste à confirmer. Les réglages n’annoncent plus un éditeur de prestations de production absent de cet écran. Ce complément est uniquement de présentation, puis entièrement requalifié sur la tête finale.
 
 ## Concordance avec le cahier des charges
 

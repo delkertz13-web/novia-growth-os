@@ -84,7 +84,7 @@ function ReactionSheet({ r, onClose }: { r: Reaction; onClose: () => void }) {
         <span className="eyebrow">
           {customerName(c)} · {r.stateLabel}
         </span>
-        <SimBadge />
+        <SimBadge label={novia.demo ? 'Simulation' : 'Observation · aucun envoi'} />
       </div>
       <h2 className="display rx-sheet__title">NOVIA réagit</h2>
       <ReactionSteps reaction={r} />

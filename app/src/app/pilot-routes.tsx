@@ -14,6 +14,7 @@ import { Readiness } from '../pilot/ui/Readiness'
 import { Shadow } from '../pilot/ui/Shadow'
 import { Summary } from '../pilot/ui/Summary'
 import { Templates } from '../pilot/ui/Templates'
+import { agendaEvidence } from '../pro/cockpitModel'
 
 export const extraRootRoutes: RouteObject[] = []
 export const extraProRoutes: RouteObject[] = [
@@ -36,11 +37,11 @@ export function ExtraHubTiles() {
       <Link to="/pro/pilote" className="hub__tile">
         <Icon name="sparkle" size={20} />
         <strong>Pilote</strong>
-        <span>Préparation, readiness, shadow</span>
+        <span>Configuration et points à vérifier</span>
       </Link>
       <Link to="/pro/pilote/shadow" className="hub__tile">
         <Icon name="chart" size={20} />
-        <strong>Shadow</strong>
+        <strong>Observation</strong>
         <span>Ce que NOVIA aurait fait</span>
       </Link>
     </>
@@ -49,11 +50,11 @@ export function ExtraHubTiles() {
 
 /** Agenda : observé (Planity fait foi) ou NOVIA ; et saisie des RDV. */
 export function AgendaNotice() {
-  const planity = novia.profile.schedule.authority.value === 'planity'
+  const agenda = agendaEvidence(novia.profile, false)
   return (
     <div className="pl-banner" role="note" style={{ display: 'grid', gap: 8 }}>
       <span>
-        {planity
+        {!agenda.known ? 'Agenda de référence à confirmer. Aucune disponibilité externe ne peut être garantie.' : agenda.observed
           ? 'Agenda observé : Planity fait foi. Ces RDV sont une copie saisie ou importée ; NOVIA n’affiche aucun créneau comme disponible.'
           : 'Agenda NOVIA.'}
       </span>
