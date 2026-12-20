@@ -20,7 +20,7 @@ import { ScrollTop } from './ui/common'
 // démo : bandeau DÉMO + remise à zéro ; pilote : rien (aiguillé par NOVIA_MODE, vite.config.ts)
 import { Shell } from '@novia/shell'
 // pilote : écrans de préparation (P3) ; démo : aucun
-import { extraProRoutes } from '@novia/extra'
+import { extraProRoutes, extraRootRoutes } from '@novia/extra'
 
 function Root() {
   return (
@@ -40,6 +40,7 @@ const router = createBrowserRouter([
   {
     element: <Root />,
     children: [
+      ...extraRootRoutes,
       {
         element: <ClientLayout />,
         children: [

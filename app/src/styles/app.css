@@ -190,6 +190,20 @@ a {
   border-radius: 99px;
   padding: 2px;
 }
+.demo-banner__present {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 62px;
+  flex: 0 1 104px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-underline-offset: 3px;
+}
 .demo-banner__switch a {
   text-decoration: none;
   padding: 3px 10px;

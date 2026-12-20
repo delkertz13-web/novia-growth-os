@@ -7,7 +7,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const base = 'http://127.0.0.1:4173'
-const output = path.resolve(__dirname, '../qa/lot-b')
+const output = process.env.NOVIA_QA_OUTPUT ? path.resolve(process.env.NOVIA_QA_OUTPUT) : path.resolve(__dirname, '../qa/lot-b')
 fs.mkdirSync(output, { recursive: true })
 
 async function qualify(name, engine, viewport, mobile) {
