@@ -19,7 +19,7 @@ export function Shell() {
         <div className="demo-banner__row">
           <span className="demo-banner__tag">PILOTE</span>
           <span className="demo-banner__text">
-            {s?.business.name || s?.business.id} · mode shadow : NOVIA décide, rien n’est envoyé
+            {s?.business.name || s?.business.id} · observation : rien n’est envoyé
           </span>
           <button
             className="demo-banner__reset"

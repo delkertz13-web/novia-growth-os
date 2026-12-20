@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { Appointment, ValidationOutcome } from '../core/types'
 import { customerName, novia, paymentWording, type Reaction } from '../domain'
 import { Sheet, SimBadge, useDemoState } from '../ui/common'
@@ -17,14 +17,22 @@ export function useValidation(onReaction?: (r: Reaction, before: Appointment) =>
   const [reschedule, setReschedule] = useState<Appointment | null>(null)
   const [result, setResult] = useState<Reaction | null>(null)
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const lock = useRef(false)
 
   const run = useCallback(
     async (a: Appointment, outcome: ValidationOutcome, newStart?: Date) => {
-      const res = await novia.pro.recordOutcome(a.id, outcome, newStart)
-      if (!res.ok) return setError(res.error)
+      if (lock.current) return
+      lock.current = true
+      setBusy(true)
       setError('')
-      if (onReaction) onReaction(res.value, a)
-      else setResult(res.value)
+      try {
+        const res = await novia.pro.recordOutcome(a.id, outcome, newStart)
+        if (!res.ok) { setError(res.error); return }
+        if (onReaction) onReaction(res.value, a)
+        else setResult(res.value)
+      } catch (e) { setError(e instanceof Error ? e.message : 'La décision n’a pas pu être enregistrée.') }
+      finally { lock.current = false; setBusy(false) }
     },
     [onReaction],
   )
@@ -54,14 +62,15 @@ export function useValidation(onReaction?: (r: Reaction, before: Appointment) =>
       <Sheet open={!!result} onClose={() => setResult(null)} label="Réaction NOVIA">
         {result && <ReactionSheet r={result} onClose={() => setResult(null)} />}
       </Sheet>
+      {busy && <div className="c-notice" role="status">Enregistrement de votre déclaration…</div>}
       {error && (
-        <div className="toast" role="alert" onClick={() => setError('')}>
-          {error}
+        <div className="c-notice c-notice--error" role="alert">
+          <strong>Déclaration non enregistrée</strong><p>{error}</p><button className="btn btn--ghost btn--sm" onClick={() => setError('')}>Fermer le message</button>
         </div>
       )}
     </>
   )
-  return { pick, ui }
+  return { pick, ui, busy }
 }
 
 function ReactionSheet({ r, onClose }: { r: Reaction; onClose: () => void }) {

@@ -11,8 +11,12 @@ import { demoClock, demoStore, resetDemo } from '../demo/store'
 import { createNovia, type PaymentWording } from '../domain/intents'
 import { createEngine } from '../engine'
 import { createMockProviders } from '../providers/mock'
+import { createReadStatus } from './readStatus'
 
 export const mode = 'demo' as const
+export const readStatus = createReadStatus({ phase: 'ready' })
+/** Pas de source distante dans la démo ; l'interface n'affiche aucun bouton d'actualisation. */
+export const refreshData = async () => {}
 
 export function createDemoNovia() {
   const engine = createEngine({ store: demoStore, profile: demoProfile, providers: createMockProviders(demoClock), execution: 'simulated' })

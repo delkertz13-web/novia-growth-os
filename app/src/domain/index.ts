@@ -9,6 +9,7 @@ import { novia } from '@novia/runtime'
 import { serviceOf } from '../config/profile'
 
 export { novia }
+export { readStatus, refreshData } from '@novia/runtime'
 export { mode as noviaMode } from '@novia/runtime'
 
 /** Profil de l'entreprise courante (identité, prestations, contenu du site). */

@@ -9,6 +9,7 @@ import { bootstrap } from '@novia/runtime'
 import { Gate } from '@novia/shell'
 
 const root = createRoot(document.getElementById('root')!)
+root.render(<main className="startup-state" role="status"><h1>Ouverture de NOVIA</h1><p>Chargement de votre espace…</p></main>)
 
 bootstrap().then(async (boot) => {
   if (boot.status !== 'ready') {

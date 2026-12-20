@@ -112,7 +112,7 @@ export function DemoBanner() {
       </div>
       {novia.demo && pres.on && <PresentationBar step={pres.step} />}
 
-      <Sheet open={open} onClose={close} label="Commandes de la démonstration">
+      <Sheet open={open} onClose={close} label="Commandes de la démonstration" externalControls>
         <div className="demo-sheet" ref={sheetRef}>
           <span className="eyebrow">Démonstration NOVIA</span>
           <h2 className="display demo-sheet__title">Commandes de démo</h2>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { attendanceState, statusLabels } from '../core/appointmentStatus'
 import * as time from '../core/time'
@@ -85,23 +85,41 @@ export { Photo } from './Photo'
 
 /* ---------------- Feuille ---------------- */
 
-export function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: ReactNode; label: string }) {
+export function Sheet({ open, onClose, children, label, returnFocusRef, externalControls = false }: { open: boolean; onClose: () => void; children: ReactNode; label: string; returnFocusRef?: { readonly current: HTMLElement | null }; externalControls?: boolean }) {
+  const dialog = useRef<HTMLDivElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const close = useRef(onClose)
+  useEffect(() => { close.current = onClose }, [onClose])
   useEffect(() => {
     if (!open) return
+    const opener = returnFocusRef?.current ?? document.activeElement as HTMLElement | null
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    if (!externalControls) closeButton.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); close.current(); return }
+      if (externalControls || e.key !== 'Tab') return
+      const items = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]') ?? []).filter(el => el.getClientRects().length)
+      const first = items[0], last = items.at(-1)
+      if (!first || !last) return
+      if (!dialog.current?.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) { e.preventDefault(); first.focus() }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
       window.removeEventListener('keydown', onKey)
+      if (!externalControls) {
+        if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
+        else { const heading = document.querySelector<HTMLElement>('main h1'); if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }) } }
+      }
     }
-  }, [open, onClose])
+  }, [open, externalControls, returnFocusRef])
   if (!open) return null
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
-        <div className="sheet__grip" />
+      <div ref={dialog} className="sheet" role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
+        {externalControls ? <div className="sheet__grip" /> : <div className="sheet-toolbar"><button ref={closeButton} className="sheet-close" type="button" aria-label={`Fermer le panneau : ${label}`} onClick={onClose}>Fermer <span aria-hidden="true">×</span></button></div>}
         {children}
       </div>
     </div>

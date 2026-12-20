@@ -30,22 +30,23 @@ export function Revenue() {
           <Icon name="arrowLeft" size={18} />
         </Link>
         <div>
-          <div className="p-head__date">{novia.execution === 'shadow' ? 'Revenu observé · shadow' : 'Ce que NOVIA rapporte'}</div>
+          <div className="p-head__date">{novia.execution === 'shadow' ? 'Montants observés ou déclarés' : 'Montants du scénario fictif'}</div>
           <h1 className="display">D’où vient le revenu</h1>
         </div>
       </header>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginTop: 6, flexWrap: 'wrap' }}>
-        <div className="seg" role="tablist" aria-label="Période">
-          <button className={period === 'month' ? 'is-active' : ''} onClick={() => setPeriod('month')}>
+        <div className="seg" role="group" aria-label="Période des résultats">
+          <button aria-pressed={period === 'month'} className={period === 'month' ? 'is-active' : ''} onClick={() => setPeriod('month')}>
             {fmt.date(now, { month: 'long' })}
           </button>
-          <button className={period === 'all' ? 'is-active' : ''} onClick={() => setPeriod('all')}>
+          <button aria-pressed={period === 'all'} className={period === 'all' ? 'is-active' : ''} onClick={() => setPeriod('all')}>
             {novia.execution === 'shadow' ? 'Tout l’historique observé' : 'Tout l’historique démo'}
           </button>
         </div>
         <span className="badge badge--sim" style={{ whiteSpace: 'normal', maxWidth: '100%' }}>{novia.execution === 'shadow' ? 'Observé / déclaré · aucun encaissement NOVIA' : 'Démonstration — aucune donnée financière réelle'}</span>
       </div>
+      <p className="c-explain">Période commune aux trois niveaux : {period === 'month' ? fmt.date(now, { month: 'long', year: 'numeric' }) : 'tout l’historique disponible'}. Une réservation n’est pas un encaissement.</p>
 
       <div className="levels stagger">
         {levels.map((l) => (
@@ -97,7 +98,8 @@ export function Revenue() {
             pour le CA confirmé reste à définir avec l’établissement.
           </Notice>
         )}
-        <Notice>Une attribution n’est pas une preuve de causalité. {novia.execution === 'shadow' && 'Le shadow ne prouve aucun revenu gagné grâce à NOVIA. '}Rétention et churn évité ne sont pas comptés en revenu.</Notice>
+        <Notice>Une attribution n’est pas une preuve de causalité. {novia.execution === 'shadow' && 'Le mode observation ne prouve aucun revenu gagné grâce à NOVIA. '}Une fidélisation estimée n’est pas comptée comme un revenu.</Notice>
+        <Notice>Les catégories de sources décrivent les données enregistrées. Elles n’activent pas les futurs programmes de parrainage ou de réactivation.</Notice>
       </div>
     </main>
   )

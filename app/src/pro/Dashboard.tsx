@@ -1,17 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
-import { business, customerName, kpiDefinitions, novia, paymentWording, serviceById, type FeedItem, type Reaction, type TodayItem, type TodayState } from '../domain'
+import { business, customerName, kpiDefinitions, novia, paymentWording, serviceById, readStatus, refreshData, type FeedItem, type Reaction, type TodayItem, type TodayState } from '../domain'
 import { appointmentEnd } from '../core/appointmentStatus'
 import { formatEUR } from '../core/revenue'
 import type { Appointment } from '../core/types'
 import { Icon } from '../ui/Icon'
-import { Counter } from '../ui/motion/Counter'
 import { useReducedMotion } from '../ui/motion'
 import { capitalize, fmt, sameDay, Sheet, useDemoState, useNow } from '../ui/common'
 import { OutcomeButtons } from './parts'
 import { ReactionLinks, ReactionSteps } from './Reaction'
 import { useValidation } from './Validation'
 import './cockpit.css'
+import { dataChecks, freeSlotReason, recoveryPresentation } from './cockpitModel'
+import { AgendaContext, ReadState, RecordEvidence } from './CockpitPanels'
 
 /**
  * Cockpit NOVIA Pro. Lit une vue construite par le domaine (novia.pro.cockpit) et
@@ -23,219 +24,127 @@ export function Dashboard() {
   const st = useDemoState()
   const now = useNow()
   const view = useMemo(() => novia.pro.cockpit(now), [st, now])
+  const data = useSyncExternalStore(readStatus.subscribe, readStatus.get)
+  const simulated = novia.execution === 'simulated'
+  const checks = dataChecks(novia.profile, st, simulated)
   const reduce = useReducedMotion()
-
-  // Réactions en cours d'affichage : la carte reste visible après la décision.
   const [held, setHeld] = useState<{ before: Appointment; reaction: Reaction; leaving?: boolean }[]>([])
-  const onReaction = useCallback((reaction: Reaction, before: Appointment) => setHeld((h) => [...h.filter((x) => x.before.id !== before.id), { before, reaction }]), [])
-  const { pick, ui } = useValidation(onReaction)
-  const dismiss = (id: string) => {
-    if (reduce) return setHeld((h) => h.filter((x) => x.before.id !== id))
-    setHeld((h) => h.map((x) => (x.before.id === id ? { ...x, leaving: true } : x)))
-    window.setTimeout(() => setHeld((h) => h.filter((x) => x.before.id !== id)), 420)
-  }
-
-  const actions = [
-    ...view.toConfirm.filter((a) => !held.some((h) => h.before.id === a.id)).map((a) => ({ a, h: undefined })),
-    ...held.map((h) => ({ a: h.before, h })),
-  ].sort((x, y) => y.a.start.localeCompare(x.a.start))
-
-  const byId = (id: string) => st.customers.find((c) => c.id === id)
-  const pulse = usePulse(st)
-  const runs = view.recoveries.active.length
-  const rev = view.revenue
+  const onReaction = useCallback((reaction: Reaction, before: Appointment) => setHeld(h => [...h.filter(x => x.before.id !== before.id), { before, reaction }]), [])
+  const { pick, ui, busy: validating } = useValidation(onReaction)
+  const [task, setTask] = useState('')
+  const [error, setError] = useState('')
+  const lock = useRef(false)
   const [how, setHow] = useState(false)
-  const slots = view.freedSlots.length
+  const helpRef = useRef<HTMLButtonElement>(null)
+  const unavailable = !!task || validating || data.phase !== 'ready'
+  const act = async (label: string, work: () => Promise<{ ok: boolean; error?: string }>) => {
+    if (lock.current) return
+    lock.current = true
+    setTask(label)
+    setError('')
+    try { const r = await work(); if (!r.ok) throw new Error(r.error || 'Action non enregistrée.') }
+    catch (e) { setError(e instanceof Error ? e.message : 'Action impossible.') }
+    finally { lock.current = false; setTask('') }
+  }
+  const dismiss = (id: string) => {
+    if (reduce) return setHeld(h => h.filter(x => x.before.id !== id))
+    setHeld(h => h.map(x => x.before.id === id ? { ...x, leaving: true } : x))
+    window.setTimeout(() => setHeld(h => h.filter(x => x.before.id !== id)), 420)
+  }
+  const actions = [
+    ...view.toConfirm.filter(a => !held.some(h => h.before.id === a.id)).map(a => ({ a, h: undefined })),
+    ...held.map(h => ({ a: h.before, h })),
+  ].sort((x, y) => y.a.start.localeCompare(x.a.start))
+  const rev = view.revenue
+  const byId = (id: string) => st.customers.find(c => c.id === id)
+  const refreshing = () => { void refreshData().catch(() => undefined) }
 
   return (
     <main className="wrap page ck">
       <header className="ck-head">
-        <div>
-          <div className="ck-head__date">
-            {capitalize(fmt.dayLong(now))}
-            {novia.clockMode === 'demo' && <span className="ck-head__clock"> · {fmt.time(now)} (démo)</span>}
-          </div>
-          <h1 className="display">Bonjour {business.artistFirstName.value}</h1>
-        </div>
-        <Link to="/pro/reglages" className="avatar" aria-label="Réglages">
-          {business.artistFirstName.value.charAt(0)}
-        </Link>
+        <div><div className="ck-head__date">{capitalize(fmt.dayLong(now))}{simulated && <span> · {fmt.time(now)} (démo)</span>}</div><h1 className="display">Bonjour {business.artistFirstName.value || 'à vous'}</h1></div>
+        <Link to="/pro/reglages" className="avatar" aria-label="Réglages">{business.artistFirstName.value?.charAt(0) || 'N'}</Link>
       </header>
+      <p className="c-intro">Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.</p>
+      <ReadState state={data} onRefresh={simulated ? undefined : refreshing} />
+      {!simulated && <button className="btn btn--ghost btn--sm" disabled={data.phase === 'loading' || data.phase === 'refreshing'} onClick={refreshing}>Actualiser les données NOVIA</button>}
+      {checks.length > 0 && <section className="c-notice" aria-label="Données à vérifier"><strong>Données à vérifier</strong><ul>{checks.map(c => <li key={c}>{c}</li>)}</ul><p>Une estimation n’autorise pas une automatisation. <Link to="/pro/reglages">Consulter les réglages</Link></p></section>}
+      <nav className="c-priorities" aria-label="Priorités de votre journée">
+        <a href="#c-presences"><strong>{view.toConfirm.length}</strong><span>Présences à confirmer</span></a>
+        <a href="#c-messages"><strong>{view.needsReply.length}</strong><span>Messages humains</span></a>
+        <a href="#c-suivis"><strong>{view.recoveries.active.length}</strong><span>Annulations et absences</span></a>
+        <a href="#c-creneaux"><strong>{view.freedSlots.length}</strong><span>Créneaux à examiner</span></a>
+      </nav>
 
-      <p className="ck-pulse" aria-live="polite">
-        <span className="ck-pulse__dot" key={pulse} aria-hidden="true" />
-        <span>
-          NOVIA veille
-          {runs > 0 && ` · ${runs} récupération${runs > 1 ? 's' : ''} en cours`}
-          {slots > 0 && ` · ${slots} créneau${slots > 1 ? 'x' : ''} à remplir`}
-        </span>
-      </p>
-
-      <section className="ck-panel" aria-label="Le salon aujourd’hui">
-        <div className="ck-panel__main">
-          <span className="ck-label">{novia.execution === 'shadow' ? 'CA observé du jour' : 'CA du jour'}</span>
-          <span className="ck-big">
-            <Counter value={rev.todayBooked + rev.todayConfirmed} format={formatEUR} />
-          </span>
-          <span className="ck-split">
-            <span>
-              <i className="lv lv--booked" aria-hidden="true" />
-              {formatEUR(rev.todayBooked)} réservé
-            </span>
-            <span>
-              <i className="lv lv--confirmed" aria-hidden="true" />
-              {formatEUR(rev.todayConfirmed)} confirmé
-            </span>
-          </span>
-        </div>
-        <div className="ck-panel__row">
-          <Link to="/pro/revenue" className="ck-kpi ck-kpi--recover">
-            <span className="ck-kpi__v">
-              <Counter value={rev.toRecover} format={formatEUR} />
-            </span>
-            <span className="ck-kpi__l">à récupérer</span>
-            <span className="ck-kpi__lv">potentiel</span>
-          </Link>
-          <Link to="/pro/revenue" className="ck-kpi">
-            <span className="ck-kpi__v">
-              <Counter value={rev.noviaWonThisMonth} format={formatEUR} />
-            </span>
-            <span className="ck-kpi__l">{novia.execution === 'shadow' ? 'attribution observée ce mois' : 'gagné par NOVIA ce mois'}</span>
-            <span className="ck-kpi__lv">dont {formatEUR(rev.noviaConfirmedThisMonth)} confirmé</span>
-          </Link>
-          <Link to="/pro/novia" className="ck-kpi">
-            <span className="ck-kpi__v">
-              <Counter value={slots} />
-            </span>
-            <span className="ck-kpi__l">créneau{slots > 1 ? 'x' : ''} libéré{slots > 1 ? 's' : ''}</span>
-            <span className="ck-kpi__lv">NOVIA cherche une cliente</span>
-          </Link>
-        </div>
-        <button type="button" className="ck-how" onClick={() => setHow(true)}>
-          <Icon name="info" size={15} /> Comment sont calculés ces chiffres ?
-        </button>
-      </section>
-      {novia.execution === 'shadow' && <p className="muted">Montants observés ou déclarés par la pro. Le shadow ne prouve aucun revenu gagné grâce à NOVIA.</p>}
-      <Sheet open={how} onClose={() => setHow(false)} label="Calcul des indicateurs">
-        <KpiHelp onClose={() => setHow(false)} />
-      </Sheet>
-
-      <section className="p-section" aria-labelledby="ck-actions">
-        <div className="p-section__head">
-          <h2 className="p-section__title" id="ck-actions">
-            Actions nécessaires {view.toConfirm.length > 0 && <span className="count">{view.toConfirm.length}</span>}
-          </h2>
-        </div>
-        {actions.length === 0 ? (
-          <div className="ck-calm">
-            <Icon name="check" size={16} /> Tout est à jour. NOVIA ne déduit jamais une présence de l’heure : les rendez-vous terminés apparaîtront ici.
-          </div>
-        ) : (
-          <div className="ck-actions">
-            {actions.map(({ a, h }) => (
-              <ActionCard
-                key={a.id}
-                a={a}
-                customerName={customerName(byId(a.customerId))}
-                now={now}
-                reaction={h?.reaction}
-                leaving={h?.leaving}
-                onPick={(o) => pick(a, o)}
-                onDone={() => dismiss(a.id)}
-              />
-            ))}
-          </div>
-        )}
+      <section className="p-section" aria-labelledby="c-presences">
+        <h2 className="p-section__title c-section-title" id="c-presences" tabIndex={-1}>Présences à confirmer <span className="count">{view.toConfirm.length}</span></h2>
+        <p className="c-explain">Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.</p>
+        {actions.length ? <div className="ck-actions">{actions.map(({ a, h }) => <ActionCard key={a.id} a={a} customerName={customerName(byId(a.customerId))} now={now} reaction={h?.reaction} leaving={h?.leaving} disabled={unavailable} onPick={o => pick(a, o)} onDone={() => dismiss(a.id)} />)}</div>
+          : <div className="ck-calm"><Icon name="check" size={16} /> Aucune présence à confirmer. Le passage de l’heure ne déclare jamais une absence.</div>}
       </section>
 
-      {view.needsReply.length > 0 && (
-        <section className="p-section" aria-labelledby="ck-reply">
-          <div className="p-section__head">
-            <h2 className="p-section__title" id="ck-reply">
-              Messages à traiter <span className="count">{view.needsReply.length}</span>
-            </h2>
-            <Link to="/pro/messages" className="link-arrow">
-              Messages <Icon name="arrowRight" size={16} />
-            </Link>
-          </div>
-          <div className="ck-replies">
-            {view.needsReply.map((i) => (
-              <Link key={i.conversation.id} to={`/pro/messages/${i.conversation.id}`} className="ck-reply">
-                <span className="ck-reply__who">
-                  {customerName(i.customer)}
-                  <span>{i.conversation.needsHumanReason}</span>
-                </span>
-                <span className="ck-reply__text">« {i.last?.body} »</span>
-              </Link>
-            ))}
-          </div>
+      <section className="p-section" aria-labelledby="c-messages">
+        <h2 className="p-section__title c-section-title" id="c-messages" tabIndex={-1}>Messages nécessitant votre réponse <span className="count">{view.needsReply.length}</span></h2>
+        {view.needsReply.length ? <div className="ck-replies">{view.needsReply.map(i => <article className="c-decision" key={i.conversation.id}>
+          <div className="c-decision-head"><h3>{customerName(i.customer)}</h3><span className="c-status">Réponse humaine nécessaire</span></div>
+          <p><strong>Pourquoi :</strong> {i.conversation.needsHumanReason || 'Aucune réponse approuvée ne couvre cette demande.'}</p>
+          <blockquote>« {i.last?.body} »</blockquote><p className="c-explain">Origine : message reçu dans la conversation{simulated ? ' fictive' : ''}. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.</p>
+          <Link className="btn btn--ghost btn--sm" to={`/pro/messages/${i.conversation.id}`}>Ouvrir la conversation de {i.customer?.firstName || 'la cliente'}</Link>
+        </article>)}</div> : <div className="ck-calm">Aucun message en attente d’une réponse humaine.</div>}
+      </section>
+
+      <section className="p-section" aria-labelledby="c-suivis">
+        <h2 className="p-section__title c-section-title" id="c-suivis" tabIndex={-1}>Annulations et absences à suivre</h2>
+        <p className="c-explain">Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.</p>
+        <div className="c-decision-grid">{view.recoveries.active.map(run => {
+          const c = byId(run.customerId)
+          const a = st.appointments.find(a => a.id === run.appointmentId)
+          const p = recoveryPresentation(run, c, novia.profile, simulated)
+          return <article className="c-decision" key={run.id}><div className="c-decision-head"><h3>{customerName(c)}</h3><span className={`c-status ${p.blocked ? 'c-status--warning' : ''}`}>{p.status}</span></div>
+            <p><strong>Proposition :</strong> suivre la possibilité d’un nouveau rendez-vous.</p><p><strong>Pourquoi :</strong> {p.reason}</p><p><strong>Votre accord :</strong> {p.agreement}</p>
+            <RecordEvidence appointment={a} />
+            <p className="c-explain">Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.</p>
+            <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to="/pro/novia">Examiner le suivi de {c?.firstName || 'la cliente'}</Link>
+              <button className="btn btn--ghost btn--sm" disabled={unavailable} onClick={() => act('Mise à jour du contrôle humain', () => c?.humanTakeover ? novia.pro.letNoviaHandle(run.customerId) : novia.pro.takeOverConversation(run.customerId))}>{c?.humanTakeover ? 'Rendre la main à NOVIA' : 'Reprendre ce suivi'}</button>
+            </div>
+          </article>
+        })}</div>
+        {!view.recoveries.active.length && <div className="ck-calm">Aucune annulation ou absence avec un suivi en cours.</div>}
+      </section>
+
+      <section className="p-section" aria-labelledby="c-creneaux">
+        <h2 className="p-section__title c-section-title" id="c-creneaux" tabIndex={-1}>Créneaux à examiner pour SmartFill</h2>
+        <p className="c-explain">Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.</p>
+        <div className="c-decision-grid">{view.freedSlots.map(o => <article className="c-decision" key={o.id}><div className="c-decision-head"><h3>{capitalize(fmt.dayShort(o.slotStart!))} · {fmt.time(o.slotStart!)}</h3><span className="c-status">Proposition à examiner</span></div>
+          <p>{o.slotDurationMin} min · {formatEUR(o.amount)} potentiels, ni réservés ni encaissés.</p><p><strong>Pourquoi :</strong> {freeSlotReason(st.appointments.find(a => a.id === o.sourceAppointmentId))}</p>
+          <p><strong>Votre accord :</strong> vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.</p>
+          <RecordEvidence appointment={st.appointments.find(a => a.id === o.sourceAppointmentId)} />
+          <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to={`/pro/novia?smartfill=${o.id}`}>Examiner ce créneau</Link>
+            <button className="btn btn--ghost btn--sm" disabled={unavailable} onClick={() => act('Enregistrement de votre choix', () => novia.pro.keepSlotFree(o.id))}>Garder ce créneau libre</button></div>
+        </article>)}</div>
+        {!view.freedSlots.length && <div className="ck-calm">Aucun créneau à examiner dans les données reçues.</div>}
+      </section>
+      {task && <p className="c-notice" role="status">{task}…</p>}
+      {error && <div className="c-notice c-notice--error" role="alert"><strong>Action non enregistrée</strong><p>{error}</p><button className="btn btn--ghost btn--sm" onClick={() => setError('')}>Fermer le message</button></div>}
+
+      <section className="p-section" aria-labelledby="c-results">
+        <div className="p-section__head"><h2 className="p-section__title" id="c-results">Vos résultats, avec leurs preuves</h2><Link to="/pro/revenue" className="link-arrow">Voir les montants</Link></div>
+        <section className="ck-panel" aria-label="Montants de la journée"><span className="ck-label">Aujourd’hui uniquement</span>
+          <div className="ck-split c-today-values"><span><strong>{formatEUR(rev.todayBooked)}</strong> réservé</span><span><strong>{formatEUR(rev.todayConfirmed)}</strong> confirmé</span></div>
+          <p className="c-explain">Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et {simulated ? 'preuve de paiement fictive' : 'paiement déclaré ou preuve enregistrée'}.</p>
+          <p className="c-explain">Valeur des rendez-vous du jour : {formatEUR(rev.todayBooked + rev.todayConfirmed)} ; ce total n’est pas un encaissement NOVIA.</p>
+          <button ref={helpRef} type="button" className="ck-how" onClick={() => setHow(true)}><Icon name="info" size={15} /> Comment sont calculés ces chiffres ?</button>
         </section>
-      )}
-
-      <section className="p-section" aria-labelledby="ck-today">
-        <div className="p-section__head">
-          <h2 className="p-section__title" id="ck-today">
-            Aujourd’hui
-          </h2>
-          <Link to="/pro/agenda" className="link-arrow">
-            Agenda <Icon name="arrowRight" size={16} />
-          </Link>
-        </div>
-        <TodayRail items={view.today} now={now} />
+        <div className="c-period-results"><div><span className="c-period">Tout l’historique des opportunités</span><strong>{formatEUR(rev.toRecover)} potentiels</strong><p>Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.</p></div><div><span className="c-period">{fmt.date(now, { month: 'long', year: 'numeric' })}</span><strong>{formatEUR(rev.noviaWonThisMonth)} attribués à NOVIA</strong><p>Réservé + confirmé, dont {formatEUR(rev.noviaConfirmedThisMonth)} confirmé. Une attribution ne prouve pas une causalité.</p></div></div>
+        <p className="c-explain">Ces périodes ne sont pas comparées entre elles. {paymentWording.kpiFootnote}</p>
       </section>
-
-      <section className="p-section" aria-labelledby="ck-novia">
-        <div className="p-section__head">
-          <h2 className="p-section__title" id="ck-novia">
-            NOVIA en action
-          </h2>
-        </div>
-        <div className="ck-novia">
-          {view.freedSlots.slice(0, 1).map((o) => (
-            <Link key={o.id} to={`/pro/novia?smartfill=${o.id}`} className="ck-slot">
-              <span className="ck-label">
-                <Icon name="bolt" size={14} /> Créneau libéré
-              </span>
-              <span className="ck-slot__when">
-                {capitalize(fmt.dayShort(o.slotStart!))} · {fmt.time(o.slotStart!)}
-              </span>
-              <span className="ck-hint">
-                {o.slotDurationMin} min · {formatEUR(o.amount)} à récupérer
-              </span>
-              <span className="btn btn--lacquer btn--sm">Remplir ce créneau</span>
-            </Link>
-          ))}
-          <Link to="/pro/novia" className="ck-tile">
-            <span className="ck-label">
-              <Icon name="refresh" size={14} /> Récupérations
-            </span>
-            <span className="ck-tile__v">
-              <Counter value={runs} />
-            </span>
-            <span className="ck-hint">
-              en cours · {view.recoveries.recoveredThisMonth} réussie{view.recoveries.recoveredThisMonth > 1 ? 's' : ''} ce mois
-            </span>
-          </Link>
-          <Feed items={view.feed} now={now} />
-        </div>
-      </section>
+      <AgendaContext checkedAt={data.lastCheckedAt} />
+      <section className="p-section" aria-labelledby="ck-today"><div className="p-section__head"><h2 className="p-section__title" id="ck-today">Aujourd’hui</h2><Link to="/pro/agenda" className="link-arrow">Ouvrir l’agenda</Link></div><TodayRail items={view.today} now={now} /></section>
+      <section className="p-section" aria-label="Activité observée"><Feed items={view.feed} now={now} />{!view.feed.length && <div className="ck-calm">Aucune activité enregistrée pour le moment.</div>}</section>
+      <Sheet open={how} onClose={() => setHow(false)} label="Calcul des indicateurs" returnFocusRef={helpRef}><KpiHelp onClose={() => setHow(false)} /></Sheet>
       {ui}
     </main>
   )
-}
-
-/** Change de valeur à chaque changement d'état métier : le point du pouls clignote une fois. */
-function usePulse(st: unknown) {
-  const [n, setN] = useState(0)
-  const first = useRef(true)
-  useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
-    }
-    setN((x) => x + 1)
-  }, [st])
-  return n
 }
 
 /* ---------------- Carte d'action ---------------- */
@@ -246,6 +155,7 @@ function ActionCard({
   now,
   reaction,
   leaving,
+  disabled,
   onPick,
   onDone,
 }: {
@@ -254,6 +164,7 @@ function ActionCard({
   now: Date
   reaction?: Reaction
   leaving?: boolean
+  disabled?: boolean
   onPick: Parameters<typeof OutcomeButtons>[0]['onPick']
   onDone: () => void
 }) {
@@ -300,7 +211,9 @@ function ActionCard({
               Terminé à {fmt.time(appointmentEnd(a))}
               {!sameDay(new Date(a.start), now) ? ` le ${fmt.dayShort(a.start)}` : ''}. Était-elle là ?
             </p>
-            <OutcomeButtons a={a} now={now} onPick={onPick} />
+            <p className="c-explain">À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.</p>
+            <RecordEvidence appointment={a} />
+            <OutcomeButtons a={a} now={now} onPick={onPick} disabled={disabled} />
           </>
         )}
       </article>

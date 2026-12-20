@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { capitalize, fmt, salon, sameDay, useDemoState, useNow } from '../ui/common'
 import { AppointmentRow } from './parts'
 import { AgendaNotice } from '@novia/extra'
+import { AgendaContext } from './CockpitPanels'
 
 export function Agenda() {
   const st = useDemoState()
@@ -34,11 +35,12 @@ export function Agenda() {
         </div>
       </header>
       <AgendaNotice />
-      <div className="days" role="listbox" aria-label="Jour" style={{ marginTop: 10 }}>
+      <AgendaContext />
+      <div className="days" role="group" aria-label="Choisir un jour" style={{ marginTop: 10 }}>
         {days.map((d, i) => {
           const n = st.appointments.filter((a) => sameDay(new Date(a.start), d) && a.status !== 'rescheduled' && a.status !== 'cancelled').length
           return (
-            <button key={d.toISOString()} className={`day ${i === offset + 2 ? 'is-selected' : ''}`} onClick={() => setOffset(i - 2)} aria-selected={i === offset + 2}>
+            <button key={d.toISOString()} className={`day ${i === offset + 2 ? 'is-selected' : ''}`} onClick={() => setOffset(i - 2)} aria-pressed={i === offset + 2}>
               <small>{fmt.date(d, { weekday: 'short' }).replace('.', '')}</small>
               <b>{salon.wall(d).day}</b>
               <i>{n ? `${n} RDV` : '—'}</i>
