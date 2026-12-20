@@ -1,0 +1,42 @@
+PASS chrome-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-desktop Retour à une étape sans doubler une action
+PASS chrome-desktop Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-desktop STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS chrome-desktop Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS chrome-desktop Un clic Voice → un seul appel et un seul RDV fictifs
+PASS chrome-desktop Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS chrome-desktop Reset : confirmation annulable au clavier et retour au départ
+PASS chrome-desktop Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS chrome-desktop Sortie : état et KPI de la démo historique inchangés
+PASS chrome-desktop Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS chrome-desktop Aucune erreur JavaScript, tentative externe ou requête backend
+PASS chrome-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-mobile Retour à une étape sans doubler une action
+PASS chrome-mobile Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-mobile STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS chrome-mobile Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS chrome-mobile Un clic Voice → un seul appel et un seul RDV fictifs
+PASS chrome-mobile Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS chrome-mobile Reset : confirmation annulable au clavier et retour au départ
+PASS chrome-mobile Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS chrome-mobile Sortie : état et KPI de la démo historique inchangés
+PASS chrome-mobile Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS chrome-mobile Aucune erreur JavaScript, tentative externe ou requête backend
+webkit-desktop ENOSPC: no space left on device, open '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/release/webkit-desktop-intro.png'
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, open '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/release/webkit-desktop-results.json'
+    at Object.writeFileSync (node:fs:2483:20)
+    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:187:8)
+    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:200:19 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'open',
+  path: '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/release/webkit-desktop-results.json'
+}
+
+Node.js v24.20.0

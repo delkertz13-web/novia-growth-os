@@ -1,0 +1,23 @@
+{
+  "name": "webkit-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 740
+  },
+  "checks": [
+    "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+    "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+    "Retour à une étape sans doubler une action"
+  ],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [
+    "webkit-narrow-intro.png",
+    "webkit-narrow-before.png",
+    "webkit-narrow-after.png"
+  ],
+  "browserVersion": "26.0",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Simuler le remplissage du créneau ne peut pas être rejoué sans reset\n    at play (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:52:7)\n    at async qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:90:5)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+}

@@ -1,0 +1,20 @@
+PASS chrome-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-desktop Retour à une étape sans doubler une action
+chrome-desktop Simuler le remplissage du créneau ne peut pas être rejoué sans reset
+PASS chrome-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-mobile Retour à une étape sans doubler une action
+chrome-mobile Simuler le remplissage du créneau ne peut pas être rejoué sans reset
+PASS webkit-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-desktop Retour à une étape sans doubler une action
+webkit-desktop Simuler le remplissage du créneau ne peut pas être rejoué sans reset
+PASS webkit-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-mobile Retour à une étape sans doubler une action
+webkit-mobile Simuler le remplissage du créneau ne peut pas être rejoué sans reset
+PASS webkit-narrow Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-narrow Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-narrow Retour à une étape sans doubler une action
+webkit-narrow Simuler le remplissage du créneau ne peut pas être rejoué sans reset

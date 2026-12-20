@@ -1,0 +1,187 @@
+[
+  {
+    "name": "chrome-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+      "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+      "Un clic Voice → un seul appel et un seul RDV fictifs",
+      "Huit domaines visibles, modules futurs explicitement non opérationnels",
+      "Reset : confirmation annulable au clavier et retour au départ",
+      "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+      "Sortie : état et KPI de la démo historique inchangés",
+      "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+      "Aucune erreur JavaScript, tentative externe ou requête backend"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-desktop-intro.png",
+      "chrome-desktop-before.png",
+      "chrome-desktop-after.png",
+      "chrome-desktop-absence-smartfill.png",
+      "chrome-desktop-stop-audit.png",
+      "chrome-desktop-revenue.png",
+      "chrome-desktop-voice.png",
+      "chrome-desktop-vision.png"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "PASS"
+  },
+  {
+    "name": "chrome-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+      "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+      "Un clic Voice → un seul appel et un seul RDV fictifs",
+      "Huit domaines visibles, modules futurs explicitement non opérationnels",
+      "Reset : confirmation annulable au clavier et retour au départ",
+      "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+      "Sortie : état et KPI de la démo historique inchangés",
+      "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+      "Aucune erreur JavaScript, tentative externe ou requête backend"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-mobile-intro.png",
+      "chrome-mobile-before.png",
+      "chrome-mobile-after.png",
+      "chrome-mobile-absence-smartfill.png",
+      "chrome-mobile-stop-audit.png",
+      "chrome-mobile-revenue.png",
+      "chrome-mobile-voice.png",
+      "chrome-mobile-vision.png"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+      "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+      "Un clic Voice → un seul appel et un seul RDV fictifs",
+      "Huit domaines visibles, modules futurs explicitement non opérationnels",
+      "Reset : confirmation annulable au clavier et retour au départ",
+      "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+      "Sortie : état et KPI de la démo historique inchangés",
+      "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+      "Aucune erreur JavaScript, tentative externe ou requête backend"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-desktop-intro.png",
+      "webkit-desktop-before.png",
+      "webkit-desktop-after.png",
+      "webkit-desktop-absence-smartfill.png",
+      "webkit-desktop-stop-audit.png",
+      "webkit-desktop-revenue.png",
+      "webkit-desktop-voice.png",
+      "webkit-desktop-vision.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+      "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+      "Un clic Voice → un seul appel et un seul RDV fictifs",
+      "Huit domaines visibles, modules futurs explicitement non opérationnels",
+      "Reset : confirmation annulable au clavier et retour au départ",
+      "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+      "Sortie : état et KPI de la démo historique inchangés",
+      "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+      "Aucune erreur JavaScript, tentative externe ou requête backend"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-mobile-intro.png",
+      "webkit-mobile-before.png",
+      "webkit-mobile-after.png",
+      "webkit-mobile-absence-smartfill.png",
+      "webkit-mobile-stop-audit.png",
+      "webkit-mobile-revenue.png",
+      "webkit-mobile-voice.png",
+      "webkit-mobile-vision.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit-narrow",
+    "viewport": {
+      "width": 320,
+      "height": 740
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+      "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+      "Un clic Voice → un seul appel et un seul RDV fictifs",
+      "Huit domaines visibles, modules futurs explicitement non opérationnels",
+      "Reset : confirmation annulable au clavier et retour au départ",
+      "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+      "Sortie : état et KPI de la démo historique inchangés",
+      "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+      "Aucune erreur JavaScript, tentative externe ou requête backend"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-narrow-intro.png",
+      "webkit-narrow-before.png",
+      "webkit-narrow-after.png",
+      "webkit-narrow-absence-smartfill.png",
+      "webkit-narrow-stop-audit.png",
+      "webkit-narrow-revenue.png",
+      "webkit-narrow-voice.png",
+      "webkit-narrow-vision.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "PASS"
+  }
+]

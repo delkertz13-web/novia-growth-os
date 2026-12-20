@@ -1,5 +1,7 @@
 # Roadmap par conditions de passage
 
+> Historique du pack initial. Depuis la qualification du Lot B du 18 décembre 2026, la roadmap de développement courante est [NOVIA-SALES-READY-ROADMAP.md](../../app/NOVIA-SALES-READY-ROADMAP.md). Elle couvre les huit domaines et E1–E7 ; Voice est une option transversale. La rencontre pilote ci-dessous ne conditionne plus la poursuite du développement local : la validation du propriétaire et les critères de test font foi. P3.5 reste PENDING, sans dépense.
+
 Statut : **DECIDED — préparation avant GHL ; organisation des étapes SPECIFIED dans ce pack**. Aucun calendrier de livraison ou budget commercial n'a été validé.
 
 | Étape | Livrable attendu | Condition de passage |

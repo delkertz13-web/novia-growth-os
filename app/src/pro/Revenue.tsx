@@ -44,7 +44,7 @@ export function Revenue() {
             {novia.execution === 'shadow' ? 'Tout l’historique observé' : 'Tout l’historique démo'}
           </button>
         </div>
-        <span className="badge badge--sim">{novia.execution === 'shadow' ? 'Observé / déclaré · aucun encaissement NOVIA' : 'Démonstration — aucune donnée financière réelle'}</span>
+        <span className="badge badge--sim" style={{ whiteSpace: 'normal', maxWidth: '100%' }}>{novia.execution === 'shadow' ? 'Observé / déclaré · aucun encaissement NOVIA' : 'Démonstration — aucune donnée financière réelle'}</span>
       </div>
 
       <div className="levels stagger">

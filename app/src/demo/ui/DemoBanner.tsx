@@ -44,6 +44,25 @@ export function DemoBanner() {
   const [confirming, setConfirming] = useState(false)
   const [done, setDone] = useState(false)
   const pres = usePresentation()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    // Safari ne donne pas toujours le focus au bouton activé au toucher/souris.
+    const opener = triggerRef.current
+    closeRef.current?.focus()
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const controls = Array.from(sheetRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), summary') ?? []).filter(el => el.getClientRects().length)
+      const first = controls[0], last = controls.at(-1)
+      if (!first || !last) return
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    window.addEventListener('keydown', trap)
+    return () => { window.removeEventListener('keydown', trap); if (opener?.isConnected) opener.focus() }
+  }, [open])
   // les en-têtes collants se placent sous le bandeau complet (ligne DÉMO + barre de présentation éventuelle)
   const bannerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -75,12 +94,13 @@ export function DemoBanner() {
   return (
     <div className="demo-banner" ref={bannerRef} role="note" aria-label="Démonstration NOVIA, données fictives">
       <div className="wrap demo-banner__row">
-        <button type="button" className="demo-banner__tag" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Commandes de la démonstration">
+        <button type="button" ref={triggerRef} className="demo-banner__tag" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Commandes de la démonstration">
           DÉMO <Icon name="settings" size={12} />
         </button>
         <span className="demo-banner__text">
           Fictif<span className="demo-banner__more"> · aucun envoi réel</span>
         </span>
+        <Link className="demo-banner__present" to="/presenter">Présenter NOVIA</Link>
         <nav className="demo-banner__switch" aria-label="Changer d’espace">
           <Link to="/" viewTransition className={!isPro ? 'is-active' : ''}>
             Cliente
@@ -93,13 +113,16 @@ export function DemoBanner() {
       {novia.demo && pres.on && <PresentationBar step={pres.step} />}
 
       <Sheet open={open} onClose={close} label="Commandes de la démonstration">
-        <div className="demo-sheet">
+        <div className="demo-sheet" ref={sheetRef}>
           <span className="eyebrow">Démonstration NOVIA</span>
           <h2 className="display demo-sheet__title">Commandes de démo</h2>
           <p className="demo-sheet__text">
             Toutes les données sont fictives. Aucun SMS, appel, paiement ni réservation réelle n’est jamais effectué. Ces commandes n’existent pas dans
             NOVIA en production.
           </p>
+
+          <Link className="btn btn--primary" to="/presenter" onClick={close}>Présenter NOVIA</Link>
+          <button className="btn btn--ghost" ref={closeRef} onClick={close}>Fermer les commandes</button>
 
           <label className="demo-sheet__row">
             <span>
@@ -131,8 +154,33 @@ export function DemoBanner() {
               </button>
             )}
           </div>
+
+          <section className="demo-sheet__vision" aria-labelledby="demo-vision-title">
+            <span className="eyebrow">Périmètre commercial</span>
+            <h3 id="demo-vision-title">Ce que vous voyez — et ce qui reste à construire</h3>
+            <p className="demo-sheet__text">La démo montre le moteur NOVIA et ses garde-fous. Les domaines de croissance ci-dessous ne sont pas présentés comme opérationnels lorsqu’ils ne le sont pas.</p>
+            <div className="demo-sheet__capabilities">
+              <Capability name="Acquire / réservation" status="DÉMO VÉRIFIÉE" detail="Parcours de réservation fictif et attribution de source." />
+              <Capability name="Recovery / SmartFill" status="DÉMO VÉRIFIÉE" detail="Absence, contrôle humain, récupération et créneau simulé." />
+              <Capability name="Retention" status="PARTIEL" detail="Indicateurs de retour et règles de consentement ; pas de réactivation autonome." />
+              <Capability name="Reputation / Referral / Campaigns" status="VISION FUTURE" detail="À qualifier, avec consentements distincts et validation humaine." />
+              <Capability name="Voice" status="DÉMO SIMULÉE" detail="Scénario local fictif ; aucun appel ni SMS réel." />
+            </div>
+          </section>
         </div>
       </Sheet>
+    </div>
+  )
+}
+
+function Capability({ name, status, detail }: { name: string; status: string; detail: string }) {
+  return (
+    <div className="demo-sheet__capability">
+      <div>
+        <strong>{name}</strong>
+        <span>{detail}</span>
+      </div>
+      <b>{status}</b>
     </div>
   )
 }

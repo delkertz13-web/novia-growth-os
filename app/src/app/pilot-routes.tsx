@@ -15,6 +15,7 @@ import { Shadow } from '../pilot/ui/Shadow'
 import { Summary } from '../pilot/ui/Summary'
 import { Templates } from '../pilot/ui/Templates'
 
+export const extraRootRoutes: RouteObject[] = []
 export const extraProRoutes: RouteObject[] = [
   { path: 'pilote', element: <PilotHome /> },
   { path: 'pilote/preparation', element: <Preparation /> },

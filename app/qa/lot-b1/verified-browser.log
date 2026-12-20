@@ -1,0 +1,65 @@
+PASS chrome-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-desktop Retour à une étape sans doubler une action
+PASS chrome-desktop Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-desktop STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS chrome-desktop Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS chrome-desktop Un clic Voice → un seul appel et un seul RDV fictifs
+PASS chrome-desktop Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS chrome-desktop Reset : confirmation annulable au clavier et retour au départ
+PASS chrome-desktop Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS chrome-desktop Sortie : état et KPI de la démo historique inchangés
+PASS chrome-desktop Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS chrome-desktop Aucune erreur JavaScript, tentative externe ou requête backend
+PASS chrome-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-mobile Retour à une étape sans doubler une action
+PASS chrome-mobile Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-mobile STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS chrome-mobile Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS chrome-mobile Un clic Voice → un seul appel et un seul RDV fictifs
+PASS chrome-mobile Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS chrome-mobile Reset : confirmation annulable au clavier et retour au départ
+PASS chrome-mobile Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS chrome-mobile Sortie : état et KPI de la démo historique inchangés
+PASS chrome-mobile Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS chrome-mobile Aucune erreur JavaScript, tentative externe ou requête backend
+PASS webkit-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-desktop Retour à une étape sans doubler une action
+PASS webkit-desktop Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-desktop STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS webkit-desktop Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS webkit-desktop Un clic Voice → un seul appel et un seul RDV fictifs
+PASS webkit-desktop Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS webkit-desktop Reset : confirmation annulable au clavier et retour au départ
+PASS webkit-desktop Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS webkit-desktop Sortie : état et KPI de la démo historique inchangés
+PASS webkit-desktop Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS webkit-desktop Aucune erreur JavaScript, tentative externe ou requête backend
+PASS webkit-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-mobile Retour à une étape sans doubler une action
+PASS webkit-mobile Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-mobile STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS webkit-mobile Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS webkit-mobile Un clic Voice → un seul appel et un seul RDV fictifs
+PASS webkit-mobile Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS webkit-mobile Reset : confirmation annulable au clavier et retour au départ
+PASS webkit-mobile Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS webkit-mobile Sortie : état et KPI de la démo historique inchangés
+PASS webkit-mobile Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS webkit-mobile Aucune erreur JavaScript, tentative externe ou requête backend
+PASS webkit-narrow Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-narrow Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-narrow Retour à une étape sans doubler une action
+PASS webkit-narrow Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-narrow STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+PASS webkit-narrow Potentiel/réservé/confirmé : pas de confirmation automatique après réservation
+PASS webkit-narrow Un clic Voice → un seul appel et un seul RDV fictifs
+PASS webkit-narrow Huit domaines visibles, modules futurs explicitement non opérationnels
+PASS webkit-narrow Reset : confirmation annulable au clavier et retour au départ
+PASS webkit-narrow Reset complet : consentements, actions, réservations, Voice et montants restaurés
+PASS webkit-narrow Sortie : état et KPI de la démo historique inchangés
+PASS webkit-narrow Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile
+PASS webkit-narrow Aucune erreur JavaScript, tentative externe ou requête backend

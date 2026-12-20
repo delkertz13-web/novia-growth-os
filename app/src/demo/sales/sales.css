@@ -1,0 +1,38 @@
+.sales { max-width: 1080px; margin: auto; padding: 28px 20px 50px; color: var(--ink); }
+.sales-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.sales-head p, .sales-status { color: var(--muted); font-size: 13px; }
+.sales h1 { font-size: clamp(29px, 5vw, 46px); line-height: 1.15; margin: 20px 0; }
+.sales h2 { font-size: 20px; margin: 0 0 12px; line-height: 1.35; }
+.sales h3 { font-size: 16px; }
+.sales p { line-height: 1.65; }
+.sales-notice { padding: 14px 18px; border-left: 3px solid var(--lacquer); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 14px; }
+.sales-progress { display: flex; align-items: center; gap: 16px; margin-top: 24px; font-size: 13px; }
+.sales-progress progress { flex: 1; min-width: 0; accent-color: var(--lacquer); }
+.sales-progress span { flex-shrink: 0; }
+.sales-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sales-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sales-card { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 18px; overflow-wrap: anywhere; }
+.sales-grid .sales-card { margin-bottom: 0; }
+.sales-grid + details, .sales-grid + p { margin-top: 18px; }
+.sales-card summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-weight: 600; }
+.sales-card li { margin-bottom: 10px; }
+.sales-amount { display: block; font-family: var(--font-display); color: var(--lacquer); font-size: 34px; }
+.sales-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 0; }
+ol.sales-actions { list-style: none; flex-direction: column; }
+.sales .btn { min-height: 44px; height: auto; white-space: normal; text-align: center; line-height: 1.4; max-width: 100%; }
+.sales .btn:disabled { opacity: .5; cursor: default; }
+.sales-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 24px; }
+.sales-facts dt { font-weight: 600; }
+.sales-facts dd { margin: 0; }
+.sales-nav { display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.sales-error { padding: 12px; color: var(--brick); background: var(--brick-soft); border-radius: 12px; }
+.sales :focus-visible { outline: 3px solid var(--lacquer); outline-offset: 4px; }
+.sales h1:focus { outline: none; }
+.sales-reset:focus { outline: 3px solid var(--lacquer); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .sales-grid, .sales-grid--three { grid-template-columns: minmax(0, 1fr); }
+  .sales-card { padding: 20px; }
+  .sales-facts { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .sales-facts dd { margin-bottom: 12px; }
+  .sales-head .btn { width: 100%; }
+}
