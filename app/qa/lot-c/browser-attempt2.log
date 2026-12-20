@@ -1,0 +1,1250 @@
+chrome-desktop The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Fictif · aucun envoi réel\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  '\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  '\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  '\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  '\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  '\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  '\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  '\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  '\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+
+chrome-mobile The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Fictif · aucun envoi réel\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  '\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  '\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  '\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  '\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  '\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  '\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  '\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  '\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+
+chrome-narrow The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Fictif\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  '\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  '\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  '\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Présente\n' +
+  'Absente\n' +
+  'Annulée\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  '\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  '\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  '\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  '\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  '\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  '\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  '\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  '\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  '\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+
+webkit-desktop The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Fictif · aucun envoi réel\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+
+webkit-mobile The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Fictif · aucun envoi réel\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+
+webkit-narrow The input did not match the regular expression /295\s*€ réservé/. Input:
+
+'DÉMO\n' +
+  'Présenter NOVIA\n' +
+  'Cliente\n' +
+  'Pro\n' +
+  'JEUDI 19 NOVEMBRE · 15H10 (DÉMO)\n' +
+  'Bonjour Léa\n' +
+  'L\n' +
+  'Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.\n' +
+  '\n' +
+  '2\n' +
+  'Présences à confirmer\n' +
+  '3\n' +
+  'Messages humains\n' +
+  '2\n' +
+  'Annulations et absences\n' +
+  '1\n' +
+  'Créneaux à examiner\n' +
+  'Présences à confirmer\n' +
+  '2\n' +
+  'Le rendez-vous est terminé selon l’horaire, mais sa présence reste inconnue. Seule votre déclaration fait foi.\n' +
+  '\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  'Terminé à 14h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  'Terminé à 13h00. Était-elle là ?\n' +
+  'À valider par vous : une déclaration peut ouvrir un suivi d’absence ou d’annulation. Sans déclaration, aucun statut de présence n’est inventé.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  '\n' +
+  'Présente\n' +
+  '\n' +
+  'Absente\n' +
+  '\n' +
+  'Annulée\n' +
+  '\n' +
+  'Reportée\n' +
+  'Messages nécessitant votre réponse\n' +
+  '3\n' +
+  'Nora Girard\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Demande sur mesure : aucune réponse approuvée\n' +
+  '\n' +
+  '« Bonjour ! Je me marie le 12 décembre, est-ce que vous faites des french avec des paillettes dorées ? Et ce serait combien pour moi et deux témoins ? »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Nora\n' +
+  'Clara Lambert\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Sujet sensible : réaction cutanée\n' +
+  '\n' +
+  '« Bonjour Léa, j’ai un peu de rougeur autour des ongles depuis ma dernière pose, est-ce que c’est une réaction allergique ? Je viens après-demain. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Clara\n' +
+  'Océane Blanc\n' +
+  'Réponse humaine nécessaire\n' +
+  'Pourquoi : Elle demande à vous parler avant de reprendre rendez-vous\n' +
+  '\n' +
+  '« Bonjour, désolée pour vendredi, j’ai eu un souci de garde. Est-ce que Léa pourrait me garder un créneau tôt le matin la semaine prochaine ? Je ne peux pas avant 9h30. »\n' +
+  'Origine : message reçu dans la conversation fictive. Ouvrir la conversation ne vaut pas autorisation marketing ; reprendre la main met les suivis en pause.\n' +
+  '\n' +
+  'Ouvrir la conversation de Océane\n' +
+  'Annulations et absences à suivre\n' +
+  'Opportunités de récupération, pas de revenu acquis. Les règles et consentements sont revérifiés avant toute relance.\n' +
+  '\n' +
+  'Manon Dupuis\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une annulation a été enregistrée.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Manon\n' +
+  'Reprendre ce suivi\n' +
+  'Océane Blanc\n' +
+  'Suivi simulé en cours\n' +
+  'Proposition : suivre la possibilité d’un nouveau rendez-vous.\n' +
+  '\n' +
+  'Pourquoi : Une absence a été attestée par la professionnelle.\n' +
+  '\n' +
+  'Votre accord : Vos règles doivent être approuvées ; vous pouvez reprendre la main à tout moment.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.\n' +
+  '\n' +
+  'Examiner le suivi de Océane\n' +
+  'Reprendre ce suivi\n' +
+  'Créneaux à examiner pour SmartFill\n' +
+  'Une possibilité à vérifier avant de la proposer. Sa valeur n’est pas à ajouter une seconde fois au potentiel.\n' +
+  '\n' +
+  'Ven. 20 nov. · 15h30\n' +
+  'Proposition à examiner\n' +
+  '60 min · 45 € potentiels, ni réservés ni encaissés.\n' +
+  '\n' +
+  'Pourquoi : une annulation a libéré ce créneau dans les données reçues.\n' +
+  '\n' +
+  'Votre accord : vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.\n' +
+  '\n' +
+  'Origine et fiabilité des données\n' +
+  'Examiner ce créneau\n' +
+  'Garder ce créneau libre\n' +
+  'Vos résultats, avec leurs preuves\n' +
+  'Voir les montants\n' +
+  'AUJOURD’HUI UNIQUEMENT\n' +
+  '295 €\n' +
+  '295 €\n' +
+  'réservé\n' +
+  '35 €\n' +
+  '35 €\n' +
+  'confirmé\n' +
+  'Réservé : rendez-vous enregistré, pas encaissé. Confirmé : prestation attestée et preuve de paiement fictive.\n' +
+  '\n' +
+  'Valeur des rendez-vous du jour : 330 € ; ce total n’est pas un encaissement NOVIA.\n' +
+  '\n' +
+  'Comment sont calculés ces chiffres ?\n' +
+  'TOUT L’HISTORIQUE DES OPPORTUNITÉS\n' +
+  '80 € potentiels\n' +
+  'Sans réservation ni preuve de revenu ; chaque rendez-vous perdu est compté une seule fois.\n' +
+  '\n' +
+  'NOVEMBRE 2026\n' +
+  '245 € attribués à NOVIA\n' +
+  'Réservé + confirmé, dont 0 € confirmé. Une attribution ne prouve pas une causalité.\n' +
+  '\n' +
+  'Ces périodes ne sont pas comparées entre elles. Données de démonstration, entièrement fictives. Aucun montant n’est encaissé par NOVIA.\n' +
+  '\n' +
+  'UNE SEULE RÉFÉRENCE\n' +
+  'Agenda de référence : NOVIA\n' +
+  'Scénario fixe et fictif.\n' +
+  '\n' +
+  'Les rendez-vous NOVIA restent soumis à vos déclarations et à leurs preuves.\n' +
+  '\n' +
+  'Qui communique avec vos clientes ?\n' +
+  'Aujourd’hui\n' +
+  'Ouvrir l’agenda\n' +
+  '10h00\n' +
+  'Eva Morel\n' +
+  'Semi-permanent · 35 €\n' +
+  'Présente\n' +
+  '11h00\n' +
+  'Chloé Petit\n' +
+  'Pose complète gel · 70 €\n' +
+  'À confirmer\n' +
+  '13h00\n' +
+  'Julie Martin\n' +
+  'Remplissage · 45 €\n' +
+  'À confirmer\n' +
+  '14h30\n' +
+  'Inès Benali\n' +
+  'Semi-permanent · 35 €\n' +
+  'En cours\n' +
+  '15h10\n' +
+  '16h00\n' +
+  'Maëlle Moreau\n' +
+  'Remplissage · 45 €\n' +
+  'Prochaine\n' +
+  '17h00\n' +
+  'Camille Roux\n' +
+  'Nail art · 15 €\n' +
+  '17h30\n' +
+  'Yasmine Haddad\n' +
+  'Dépose + nouvelle pose · 85 €\n' +
+  'DERNIÈRES ACTIONS DE NOVIA\n' +
+  'Sarah · NOVIA Voice a pris un rendez-vous par téléphone (simulé)\n' +
+  'il y a 52 min\n' +
+  'Lucie · NOVIA Voice vous transfère un appel (simulé)\n' +
+  'il y a 3 h\n' +
+  'Manon · Annulation confirmée : les rappels sont arrêtés.\n' +
+  'il y a 5 h\n' +
+  'Manon · Pas de nouveau rendez-vous, pas de demande de déplacement.\n' +
+  'il y a 5 h\n' +
+  'Accueil\n' +
+  'Agenda\n' +
+  'Clientes\n' +
+  '3\n' +
+  'Messages\n' +
+  'NOVIA'
+

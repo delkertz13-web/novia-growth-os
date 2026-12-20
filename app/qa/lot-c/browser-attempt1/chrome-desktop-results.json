@@ -1,0 +1,15 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [],
+  "browserVersion": "156.0.8078.80",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: La démonstration a un état persistant\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-c.cjs:48:5)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-c.cjs:208:19"
+}
