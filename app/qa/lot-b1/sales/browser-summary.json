@@ -1,0 +1,137 @@
+[
+  {
+    "name": "chrome-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-desktop-intro.png",
+      "chrome-desktop-before.png",
+      "chrome-desktop-after.png",
+      "chrome-desktop-absence-smartfill.png",
+      "chrome-desktop-stop-audit.png"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "FAIL",
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+  },
+  {
+    "name": "chrome-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "chrome-mobile-intro.png",
+      "chrome-mobile-before.png",
+      "chrome-mobile-after.png",
+      "chrome-mobile-absence-smartfill.png",
+      "chrome-mobile-stop-audit.png"
+    ],
+    "browserVersion": "156.0.8078.80",
+    "status": "FAIL",
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+  },
+  {
+    "name": "webkit-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-desktop-intro.png",
+      "webkit-desktop-before.png",
+      "webkit-desktop-after.png",
+      "webkit-desktop-absence-smartfill.png",
+      "webkit-desktop-stop-audit.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "FAIL",
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+  },
+  {
+    "name": "webkit-mobile",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-mobile-intro.png",
+      "webkit-mobile-before.png",
+      "webkit-mobile-after.png",
+      "webkit-mobile-absence-smartfill.png",
+      "webkit-mobile-stop-audit.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "FAIL",
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+  },
+  {
+    "name": "webkit-narrow",
+    "viewport": {
+      "width": 320,
+      "height": 740
+    },
+    "checks": [
+      "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+      "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+      "Retour à une étape sans doubler une action",
+      "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+      "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+    ],
+    "errors": [],
+    "external": [],
+    "api": [],
+    "screenshots": [
+      "webkit-narrow-intro.png",
+      "webkit-narrow-before.png",
+      "webkit-narrow-after.png",
+      "webkit-narrow-absence-smartfill.png",
+      "webkit-narrow-stop-audit.png"
+    ],
+    "browserVersion": "26.0",
+    "status": "FAIL",
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+  }
+]

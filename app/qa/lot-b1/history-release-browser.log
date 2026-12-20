@@ -1,0 +1,26 @@
+PASS chrome-desktop KPI de référence 295 / 35 / 80 / 245 et bandeau fictif
+PASS chrome-desktop Cockpit sans débordement horizontal
+PASS chrome-desktop Panneau Lot B visible : périmètres et vision future explicités
+PASS chrome-desktop Panneau commercial sans débordement horizontal
+PASS chrome-desktop Guide historique : activer, suivant, précédent sans mutation métier
+PASS chrome-desktop Accueil cliente sans débordement horizontal
+PASS chrome-desktop Réservation cliente fictive bout en bout
+PASS chrome-desktop Absence → Recovery → réservation simulée
+PASS chrome-desktop SmartFill simulé : réservation créée, aucun paiement confirmé
+PASS chrome-desktop SmartFill sans débordement horizontal
+chrome-desktop ENOSPC: no space left on device, open '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/history-release/chrome-desktop-smartfill.png'
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, open '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/history-release/chrome-desktop-results.json'
+    at Object.writeFileSync (node:fs:2483:20)
+    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b.cjs:191:8)
+    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b.cjs:203:19 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'open',
+  path: '/Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/history-release/chrome-desktop-results.json'
+}
+
+Node.js v24.20.0

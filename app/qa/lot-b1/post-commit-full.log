@@ -1,0 +1,51 @@
+
+> novia-nails-demo@0.1.0 test:pilot
+> NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run --reporter=default --reporter=json --outputFile=qa/lot-b1/post-commit-results.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+ ✓ src/domain/demo-ready.test.ts (9 tests) 110ms
+(node:77263) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77263) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+ ✓ src/domain/scenario.test.ts (11 tests) 64ms
+(node:77264) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77264) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+ ✓ server/test/persistence.test.ts (2 tests) 470ms
+ ✓ server/test/migrate.test.ts (2 tests) 571ms
+ ✓ src/domain/operations.test.ts (24 tests) 167ms
+ ✓ server/test/backup.test.ts (1 test) 591ms
+   ✓ sauvegarde et restauration (1)
+     ✓ base vide → migrations → données restaurées : même état, mêmes échéances, même historique 589ms
+ ✓ src/core/time.test.ts (7 tests) 38ms
+ ✓ src/engine/engine.test.ts (25 tests) 121ms
+ ✓ server/test/http.test.ts (9 tests) 464ms
+ ✓ src/domain/stop.test.ts (6 tests) 54ms
+ ✓ src/demo/sales/session.test.ts (10 tests) 81ms
+ ✓ src/architecture.test.ts (13 tests) 34ms
+ ✓ src/pilot/p3.test.ts (12 tests) 8ms
+ ✓ src/pilot/remote.test.ts (5 tests) 7ms
+ ✓ src/domain/consistency.test.ts (62 tests) 518ms
+ ✓ src/domain/domain.test.ts (11 tests) 19ms
+ ✓ src/core/core.test.ts (28 tests) 7ms
+ ✓ server/test/guards.test.ts (6 tests) 4ms
+ ✓ src/media/media.test.ts (6 tests) 3ms
+ ✓ src/client/booking/model.test.ts (6 tests) 5ms
+ ✓ src/client/gallery/model.test.ts (5 tests) 3ms
+ ✓ server/test/p3.test.ts (14 tests) 833ms
+ ✓ server/test/pilot.test.ts (16 tests) 2337ms
+   ✓ pilote — isolation entre entreprises (base de données) (3)
+     ✓ avec le contexte de A, le rôle applicatif ne lit, ne modifie ni n’insère rien chez B 481ms
+
+ Test Files  23 passed (23)
+      Tests  290 passed (290)
+   Start at  14:26:03
+   Duration  3.25s (tests 67%, transform 16%, import 16%, worker 1%)
+
+JSON report written to /Users/drame/Documents/ChatGPT/novia/app/qa/lot-b1/post-commit-results.json

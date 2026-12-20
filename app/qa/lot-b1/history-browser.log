@@ -1,0 +1,80 @@
+PASS chrome-desktop KPI de référence 295 / 35 / 80 / 245 et bandeau fictif
+PASS chrome-desktop Cockpit sans débordement horizontal
+PASS chrome-desktop Panneau Lot B visible : périmètres et vision future explicités
+PASS chrome-desktop Panneau commercial sans débordement horizontal
+PASS chrome-desktop Guide historique : activer, suivant, précédent sans mutation métier
+PASS chrome-desktop Accueil cliente sans débordement horizontal
+PASS chrome-desktop Réservation cliente fictive bout en bout
+PASS chrome-desktop Absence → Recovery → réservation simulée
+PASS chrome-desktop SmartFill simulé : réservation créée, aucun paiement confirmé
+PASS chrome-desktop SmartFill sans débordement horizontal
+PASS chrome-desktop Lien SmartFill vers agenda
+PASS chrome-desktop Reprise humaine puis retour à NOVIA avec état du moteur vérifié
+PASS chrome-desktop Voice simulée : un clic → exactement un appel et un RDV Margaux dans l’agenda
+PASS chrome-desktop Revenus sans débordement horizontal
+PASS chrome-desktop Potentiel / réservé / confirmé séparés
+PASS chrome-desktop Réglages sans débordement horizontal
+PASS chrome-desktop Reset : KPI restaurés et contact synthétique supprimé
+PASS chrome-desktop Annulation → Recovery → réservation simulée
+PASS chrome-desktop Second reset : état identique au premier
+PASS chrome-desktop Aucune erreur JavaScript, requête externe ou appel backend
+PASS chrome-mobile KPI de référence 295 / 35 / 80 / 245 et bandeau fictif
+PASS chrome-mobile Cockpit sans débordement horizontal
+PASS chrome-mobile Panneau Lot B visible : périmètres et vision future explicités
+PASS chrome-mobile Panneau commercial sans débordement horizontal
+PASS chrome-mobile Guide historique : activer, suivant, précédent sans mutation métier
+PASS chrome-mobile Accueil cliente sans débordement horizontal
+PASS chrome-mobile Réservation cliente fictive bout en bout
+PASS chrome-mobile Absence → Recovery → réservation simulée
+PASS chrome-mobile SmartFill simulé : réservation créée, aucun paiement confirmé
+PASS chrome-mobile SmartFill sans débordement horizontal
+PASS chrome-mobile Lien SmartFill vers agenda
+PASS chrome-mobile Reprise humaine puis retour à NOVIA avec état du moteur vérifié
+PASS chrome-mobile Voice simulée : un clic → exactement un appel et un RDV Margaux dans l’agenda
+PASS chrome-mobile Revenus sans débordement horizontal
+PASS chrome-mobile Potentiel / réservé / confirmé séparés
+PASS chrome-mobile Réglages sans débordement horizontal
+PASS chrome-mobile Reset : KPI restaurés et contact synthétique supprimé
+PASS chrome-mobile Annulation → Recovery → réservation simulée
+PASS chrome-mobile Second reset : état identique au premier
+PASS chrome-mobile Aucune erreur JavaScript, requête externe ou appel backend
+PASS webkit-desktop KPI de référence 295 / 35 / 80 / 245 et bandeau fictif
+PASS webkit-desktop Cockpit sans débordement horizontal
+PASS webkit-desktop Panneau Lot B visible : périmètres et vision future explicités
+PASS webkit-desktop Panneau commercial sans débordement horizontal
+PASS webkit-desktop Guide historique : activer, suivant, précédent sans mutation métier
+PASS webkit-desktop Accueil cliente sans débordement horizontal
+PASS webkit-desktop Réservation cliente fictive bout en bout
+PASS webkit-desktop Absence → Recovery → réservation simulée
+PASS webkit-desktop SmartFill simulé : réservation créée, aucun paiement confirmé
+PASS webkit-desktop SmartFill sans débordement horizontal
+PASS webkit-desktop Lien SmartFill vers agenda
+PASS webkit-desktop Reprise humaine puis retour à NOVIA avec état du moteur vérifié
+PASS webkit-desktop Voice simulée : un clic → exactement un appel et un RDV Margaux dans l’agenda
+PASS webkit-desktop Revenus sans débordement horizontal
+PASS webkit-desktop Potentiel / réservé / confirmé séparés
+PASS webkit-desktop Réglages sans débordement horizontal
+PASS webkit-desktop Reset : KPI restaurés et contact synthétique supprimé
+PASS webkit-desktop Annulation → Recovery → réservation simulée
+PASS webkit-desktop Second reset : état identique au premier
+PASS webkit-desktop Aucune erreur JavaScript, requête externe ou appel backend
+PASS webkit-mobile KPI de référence 295 / 35 / 80 / 245 et bandeau fictif
+PASS webkit-mobile Cockpit sans débordement horizontal
+PASS webkit-mobile Panneau Lot B visible : périmètres et vision future explicités
+PASS webkit-mobile Panneau commercial sans débordement horizontal
+PASS webkit-mobile Guide historique : activer, suivant, précédent sans mutation métier
+PASS webkit-mobile Accueil cliente sans débordement horizontal
+PASS webkit-mobile Réservation cliente fictive bout en bout
+PASS webkit-mobile Absence → Recovery → réservation simulée
+PASS webkit-mobile SmartFill simulé : réservation créée, aucun paiement confirmé
+PASS webkit-mobile SmartFill sans débordement horizontal
+PASS webkit-mobile Lien SmartFill vers agenda
+PASS webkit-mobile Reprise humaine puis retour à NOVIA avec état du moteur vérifié
+PASS webkit-mobile Voice simulée : un clic → exactement un appel et un RDV Margaux dans l’agenda
+PASS webkit-mobile Revenus sans débordement horizontal
+PASS webkit-mobile Potentiel / réservé / confirmé séparés
+PASS webkit-mobile Réglages sans débordement horizontal
+PASS webkit-mobile Reset : KPI restaurés et contact synthétique supprimé
+PASS webkit-mobile Annulation → Recovery → réservation simulée
+PASS webkit-mobile Second reset : état identique au premier
+PASS webkit-mobile Aucune erreur JavaScript, requête externe ou appel backend

@@ -1,131 +1,102 @@
-# NOVIA — Lot B : audit et qualification finale
+# NOVIA — Lot B / B.1 : clôture de la démonstration commerciale
 
-Date : 18 décembre 2026. **Verdict : qualification réalisée ; Lot B PARTIALLY IMPLEMENTED au regard du cahier des charges.** La démo existante est démontrable localement. Un véritable mode commercial dédié et l'intégration complète du récit de croissance restent incomplets. Aucun statut SALES READY complet, PILOT READY ou LIVE READY n'est attribué.
+Date : 20 décembre 2026. **Statut : IMPLEMENTED AND TESTED pour la démonstration commerciale locale ; clôture proposée à validation dans la PR #9.** Le Lot C reste non démarré. Ce statut ne rend pas les workflows futurs ou les intégrations réelles opérationnels.
 
-## 1. Traçabilité et correction du rapport initial
+## 1. Traçabilité
 
-- Branche de travail : `sales/lot-b-sales-demo`.
-- Base explicite : `17ded03`, tête de la PR #8 du Lot A, non fusionnée.
-- Commit B audité : `ec4b31e`.
-- Ce commit ne changeait que trois fichiers : `DemoBanner.tsx` (+25 lignes de panneau), `app.css` (+46 lignes de style), ce rapport (+56 lignes).
-- Horloge déterministe, reset, guide 18 étapes, bannière fictive, moteur et scénarios fonctionnels existaient **avant** ce commit. Le rapport initial les attribuait trop largement au Lot B.
-- Le texte « renforcé pour 10–15 minutes » ne constituait ni un nouveau scénario intégré ni une preuve de durée.
-- Les modifications de qualification ci-dessous poursuivent B ; aucun code C ou E n'est développé.
+- Branche conservée : `sales/lot-b-sales-demo` ; PR [#9](https://github.com/delkertz13-web/novia-growth-os/pull/9), brouillon, sans fusion.
+- Tête locale et distante vérifiée **avant toute modification** : `2a18fe2a9df65cd20347ac38641e18d597fc3980`.
+- Base de la PR inchangée : `17ded03`, Lot A / PR #8, non fusionnée.
+- Commit fonctionnel B.1 : `cbfd9da53dd656af0ca8747d9293a25ca3bfb294`. La qualification PostgreSQL complète après ce commit passe ; les mises à jour suivantes portent sur les preuves et la documentation.
+- Rapports, preuves, script commercial et périmètre C existants lus avant développement.
+- Les commits initiaux B (`ec4b31e`), qualification (`57ec850`) et publication (`2a18fe2`) restent dans l'historique.
+- Branches A (`17ded03`), Planity (`67a0e39`) et P3.5 (`c467e68`) préservées. P3.5 reste PENDING.
 
-## 2. Audit précis du cahier des charges de lancement
+L'évaluation du 18 décembre classait B partiel : le panneau commercial ne constituait pas un mode dédié. B.1 réalise les scènes manquantes ci-dessous ; la baseline ancienne 280/280 n'est pas utilisée pour valider cette livraison.
 
-Évaluation du code `ec4b31e` puis état après qualification. « Satisfait » n'implique pas que la fonctionnalité ait été créée en B.
+## 2. Fonctionnalités effectivement réalisées
 
-| Exigence initiale | À ec4b31e | État après qualification et preuve |
+| Exigence B.1 | Livraison | Preuve |
 |---|---|---|
-| Vérifier PR #8, commit et périmètre documentaire | PARTIEL : lecture distante échouée lors du lancement | SATISFAIT : GitHub confirme tête 17ded03, base c5d4b1b, 6 fichiers Markdown, PR ouverte/brouillon |
-| Préserver Planity, P3.5 et ne pas fusionner | SATISFAIT localement | SATISFAIT : références préservées, aucune fusion |
-| Vision plus large que Recovery | PARTIEL : mention dans panneau/rapport | Offre, playbook et roadmap consolidés ; produit encore centré réservation/Recovery, futur explicitement annoncé |
-| Huit domaines nommés dans offre ET roadmap | MANQUANT : anciens six piliers, Campaigns absent de la roadmap | SATISFAIT documentaire : huit domaines, E1–E7, Voice transversale |
-| Un moteur partagé et des règles mutualisées | SATISFAIT : architecture existante inchangée | SATISFAIT : core/engine/domain/providers préservés, aucune duplication |
-| Deux configurations d'agenda, éviter double saisie | PARTIEL : autorité Planity/NOVIA et copie observée existantes | PARTIEL : documentation clarifiée ; suppression de la ressaisie Planity non livrée |
-| Matrice des automatismes de l'agenda et désactivation par communication | MANQUANT au-delà du champ externalReminders | PARTIEL : matrice cible documentée, configuration individuelle non développée |
-| Reputation obligatoire et configurations Google A/B/C | MANQUANT : libellé de vision seulement | SATISFAIT comme spécification dans offre/E5 ; fonctionnalité MISSING, API bloquée |
-| Avis authentiques, suivi, réponses validées, alertes, thèmes, visibilité, témoignages | MANQUANT | Critères E5 documentés ; aucun de ces flux n'est opérationnel |
-| Interdictions faux avis, filtrage, récompenses, promesses Google | MANQUANT dans les nouveaux livrables B | SATISFAIT documentaire ; tests fonctionnels futurs à écrire en E5 |
-| Referral : liens/codes, récompenses, prestation, attribution, anti-abus, STOP | MANQUANT : libellé et types seulement | Spécifié en E6 ; programme MISSING |
-| Campaigns : pages, règlement, consentement facultatif, tirage, récompenses, conversion | MANQUANT | Spécifié en E7 ; parcours MISSING |
-| Roadmap conserver B/C/D et élargir E avec acceptation | MANQUANT | SATISFAIT documentaire : E1–E7 et périmètre C préparés |
-| Statuts réels, aucune nouvelle spécification déclarée opérationnelle | PARTIEL : « démo vérifiée » pouvait masquer une absence de flux | Clarifié : logique locale, simulation, partiel, manquant et intégration bloquée sont distincts |
-| Mode professionnel fictif et resettable | SATISFAIT par l'existant | SATISFAIT : navigateur, reset et KPI contrôlés |
-| Présentation 10–15 min à une inconnue | PARTIEL : guide historique 18 étapes inchangé | PARTIEL : script écrit 12–15 min ajouté ; durée réelle avec prospect non mesurée, mode dédié absent |
-| Présentation de l'établissement fictif / situation avant NOVIA | PARTIEL / MANQUANT comme scènes intégrées | Script de présentation livré ; avant/après intégré MISSING |
-| Annulation et absence récupérées | SATISFAIT par l'existant | SATISFAIT : W03 et W04 rejoués dans les quatre contextes navigateur |
-| SmartFill simulé, contrôle humain | SATISFAIT par l'existant | SATISFAIT : réservation fictive, exclusions et pause/reprise vérifiées |
-| STOP et consentement | SATISFAIT dans le moteur ; PARTIEL dans le guide de vente | Tests unitaires et baseline PostgreSQL verts ; exclusions visibles, scène STOP entrant dédiée MISSING |
-| Potentiel, réservé et confirmé | SATISFAIT par l'existant | SATISFAIT : assertions moteur, chiffres de départ et écran ; avertissement mobile corrigé |
-| Vision fidélisation, réputation, parrainage, campagnes transparente | PARTIEL : panneau groupé uniquement | SATISFAIT documentaire, PARTIEL dans l'application ; aucun futur moteur simulé comme opérationnel |
-| Préserver démo historique / ne pas recréer le moteur | SATISFAIT | SATISFAIT : guide, seed, moteur et tests historiques inchangés |
-| Tests, build, navigateur, captures et rapport réel | MANQUANT lors de la livraison initiale | Réalisé avec preuves ; dernière intégration PostgreSQL bloquée par disque plein, voir section 4 |
-| Branche et PR B dédiées, base documentée | PARTIEL : branche seulement | Branche dédiée, base 17ded03 ; état de publication consigné en section 7 |
-| 0 €, sans intégration réelle ni données clientes, arrêt avant C | SATISFAIT | SATISFAIT ; aucun retour d'une amie/professionnelle exigé comme condition |
+| Point d'entrée « Présenter NOVIA » | Lien visible du bandeau DÉMO et lien dans les commandes ; route démo dédiée `/presenter`, hors navigation quotidienne | Contrôles d'entrée/sortie Chrome/WebKit |
+| Guide commercial 10–15 minutes | Sept étapes, progression, précédent/suivant, sortie et reprise au début ; durée prévue, explicitement non mesurée avec une prospecte | Script commercial et parcours navigateur |
+| Avant / après intégré | Annulation de Manon : opportunité de 45 €, proposition fictive, pause humaine, retour après vérification, nouvelle réservation | État du suivi et attribution produits par le moteur |
+| Créneau et absence | SmartFill fictif d'abord, puis absence de Julie et nouvelle réservation ; un agenda partagé, aucun chevauchement autorisé | Test du parcours complet et contrôles navigateur |
+| Trois niveaux financiers | Potentiel / réservé / confirmé issus des calculs existants ; les réservations ne créent pas de preuve de paiement | Tests d'attribution ; montants avant/après visibles |
+| Huit domaines | Vision complète, noms de travail et limites visibles ; Reputation, Referral et Campaigns explicitement futurs | Vérification des huit cartes |
+| STOP entrant | Vrai événement synthétique `InboundMessageReceived`, registre d'opposition, conversation, suivi arrêté et audit | Tests moteur de scène et contrôles navigateur |
+| Après STOP | Deux tentatives de relance et retour de la main humaine ne produisent aucun nouveau message automatique ; question de service et réservation volontaire possibles sans réinscription marketing | États, compteurs, messages W02 simulés et consentements vérifiés |
+| Voice unique | Un clic joue un appel et un seul RDV ; revenir à l'étape ne rejoue pas l'appel | Double clic concurrent testé dans la session ; parcours historique rejoué |
+| Reset et isolation | Session commerciale en mémoire indépendante ; remise à zéro reconstruit données, événements, identifiants et écritures simulées ; historique intact | Comparaison exacte des états et du stockage historique |
+| Clavier / toucher / panneaux | Titres focalisés à chaque étape ; annulation du reset par Échap ; fermeture explicite du panneau DÉMO, boucle Tab/Maj+Tab et retour au déclencheur, y compris Safari/WebKit | Tests desktop et gestes tactiles mobile/320 px |
 
-Un libellé, type, écran de réglage, seed ou historique d'attribution n'est jamais considéré comme le développement d'un workflow complet.
+Le scénario avant/après distingue deux résultats : faire revenir Manon ne remplit pas automatiquement le créneau qu'elle a libéré. SmartFill traite ensuite ce créneau avec une autre cliente éligible. L'ordre des scènes a été corrigé après détection d'une collision légitimement refusée par le moteur ; aucune règle de disponibilité n'a été contournée.
 
-## 3. Modifications de cette qualification
+## 3. STOP : effet réel et limites de consentement
 
-- Consolidation de l'offre, du playbook, de la roadmap, de la matrice de responsabilités des communications et du renvoi depuis la roadmap historique.
-- E1 acquisition/conversion, E2 relances/Recovery/SmartFill, E3 satisfaction/fidélisation, E4 réactivation, E5 Reputation, E6 parrainage, E7 campagnes : existant, manquant, dépendances, acceptation et développement gratuit local précisés.
-- Script écrit `NOVIA-SALES-DEMO-SCRIPT.md` et périmètre proposé `NOVIA-LOT-C-SCOPE.md`.
-- Correctif UI Voice : avec les animations réduites, les réexécutions de l'effet React pouvaient lancer un second appel scripté après la première écriture store. Le verrou local `useRef` rend l'exécution unique pour l'appel affiché. La vérification navigateur exige maintenant exactement +1 appel, +1 rendez-vous et Margaux comme première appelante, dans quatre configurations.
-- Correctif UI Revenus : retour à la ligne du badge financier qui était tronqué sur Safari iPhone ; capture avant/après et assertion de largeur.
-- Script de qualification navigateur reproductible, résultats et captures dans `qa/lot-b/`. Aucune dépendance applicative ajoutée.
-- Aucun changement des règles métier, moteurs, schémas, API, assertions ou dispositifs de sécurité.
+Le bouton transmet « STOP » par le contrôle de simulation existant ; `receiveInbound` ajoute le message et l'enregistrement `state: opposed, purpose: marketing, source: inbound_stop`. L'interface ne modifie directement ni `optOut` ni le registre.
 
-## 4. Tests et diagnostic de l'environnement
+Le moteur conserve l'accord historique et peut conserver `consent.marketing = true` : c'est **l'opposition `optOut`** qui interdit les sollicitations. B.1 ne prétend donc pas avoir retiré un accord qui reste dans l'historique. Le consentement transactionnel initial est conservé.
 
-| Vérification | Résultat réel | Preuve |
-|---|---|---|
-| TypeScript application et serveur après correctifs | PASS | qa/lot-b/typecheck.log |
-| Build Vite démo après correctifs | PASS | qa/lot-b/build-demo.log |
-| Build pilote après correctifs | PASS | qa/lot-b/build-pilot.log |
-| Build serveur après correctifs | PASS | qa/lot-b/build-server.log |
-| Suite complète avant les correctifs UI | 280/280 PASS, 22 fichiers, aucun ignoré, PostgreSQL réel | baseline-full-results.json / baseline-full.log |
-| Suite unitaire après correctifs | 236/236 PASS, 16 fichiers, aucun ignoré | unit-final-results.json / unit-final.log |
-| Nouvelle suite complète après correctifs, parallèle | 239 PASS, 18 FAIL, 23 non exécutés ; 3 erreurs de nettoyage en cascade | tests.log |
-| Nouvelle suite complète après correctifs, série | 243 PASS, 12 FAIL, 25 non exécutés | tests-serial.log / unit-integration-results.json |
-| Chrome desktop et mobile | 20/20 chacun | chrome-*-results.json |
-| WebKit desktop et mobile | 20/20 chacun | webkit-*-results.json |
-| Scénarios historiques, reset, KPI, STOP et invariants | PASS dans la baseline complète ; tests unitaires finaux verts | demo-ready, scenario, consistency, operations, stop, architecture |
-| Nouvelles scènes Sales Demo | Panneau B, navigation du guide, transparence, reset vérifiés ; pas de nouveau scénario métier implémenté | navigateur et audit du diff |
+La scène fait réellement avancer le suivi, reprendre puis rendre la main humaine, et retenter le suivi. Le nombre de nouveaux messages automatiques reste zéro. Elle joue ensuite une question approuvée demandée par Océane et une réservation qu'elle demande volontairement. Seule la confirmation transactionnelle W02 correspondante est consignée comme simulée ; l'opposition reste active et aucune réinscription explicite n'est créée.
 
-**Trois causes distinctes :**
+L'audit présente la conversation, le registre, le journal existant, les actions du suivi arrêté et le message de service. Il ne s'agit pas d'une animation qui invente un résultat.
 
-1. Le Node 25 global cherche `/opt/homebrew/opt/simdjson/lib/libsimdjson.30.dylib`, absent de ce chemin. Utiliser Node 24.20.0 installé via un PATH limité à la commande résout le lancement. Aucun lien de bibliothèque ou réglage système global modifié.
-2. L'exécution restreinte refuse `shmget(..., 03600)` pendant `initdb` : erreur « could not create shared memory segment: Operation not permitted ». L'exécution locale autorisée hors de cette restriction a permis les 280 tests complets sur PostgreSQL 16.16. Aucun mock de base ajouté.
-3. Plus tard, le volume Data est presque plein : environ 218 Mo libres, puis moins de 200 Mo. PostgreSQL échoue à étendre/créer ses fichiers `base/...` avec **No space left on device** ; les erreurs de pool/cleanup suivent l'échec de création des bases. La relance en série ne suffit pas. Ce n'est pas une assertion métier échouée pour cause de comportement démontré, mais **la dernière intégration complète reste non validée**. Aucune suppression de données personnelles, réduction d'assertions ou requalification artificielle des tests ignorés.
+## 4. Architecture et périmètre conservés
 
-La baseline verte est conservée et datée séparément ; elle ne remplace pas une nouvelle intégration complète après correctifs. Recommandation opérationnelle : rendre au moins quelques Go disponibles par un nettoyage choisi par le propriétaire, puis relancer `npm run test:pilot` sur la tête courante.
+`src/demo/sales/session.ts` compose une session sans persistance avec le moteur, les providers Mock, le profil et les fixtures existants. Les commandes de scène passent par les intentions NOVIA et les contrôles de démo existants. Un verrou d'action évite de rejouer une scène terminée ; il ne remplace pas les gardes métier.
 
-Les avertissements Vite de futur chargement de configuration et Web Crypto expérimental restent non bloquants ; ils ne sont pas supprimés.
+Aucun changement de `src/core`, `src/engine`, du modèle de consentement, de l'API ou des écrans `src/pro` dans B.1. Le cockpit général est préservé. Les seules commandes de démo partagées modifiées concernent l'entrée commerciale et l'accessibilité de leur panneau.
 
-## 5. Qualification visuelle et captures
+La route commerciale est ajoutée par la composition démo ; l'export pilote des routes racines supplémentaires reste vide. Les libellés de scène ne figurent pas dans le bundle pilote. Les écrans quotidiens et le guide historique de 18 étapes sont conservés.
 
-- Chrome 156.0.8078.80 : desktop 1440 × 1000 et mobile émulé 393 × 852.
-- WebKit 26.0 via Playwright 1.58.2 déjà installé : mêmes dimensions, parcours complets.
-- 80 contrôles navigateur PASS au total : navigation, réservation synthétique, absence/annulation, SmartFill, contrôle humain, Voice unique, niveaux financiers, reset répété, absence de débordement sur les écrans testés.
-- Aucune erreur JavaScript, tentative de requête externe ou requête backend NOVIA dans les contextes automatisés.
-- iPhone 16 natif Simulator, iOS 26.2 : Safari local, cockpit/KPI, commandes, reset, navigation NOVIA, SmartFill et lien Revenus réellement manipulés. Capture du badge financier avant/après correction.
-- Safari desktop natif : lancement très lent, aucun parcours local complet qualifié ; WebKit desktop est vérifié séparément.
-- 50 captures produites ; index et limites dans [qa/lot-b/README.md](qa/lot-b/README.md).
-- Principaux écrans : [cockpit desktop](qa/lot-b/webkit-desktop-dashboard.png), [panneau commercial mobile](qa/lot-b/webkit-mobile-sales-panel.png), [SmartFill mobile](qa/lot-b/chrome-mobile-smartfill.png), [Voice](qa/lot-b/webkit-mobile-voice.png), [revenus iPhone corrigés](qa/lot-b/iphone16-safari-revenue-after-fix.png).
+## 5. Espace disque et nettoyage autorisé
 
-**Limites UX ouvertes :** les termes anglais (Acquire, Retention, Revenue), les codes techniques de certains détails et le regroupement des futurs domaines demandent encore clarification. Les panneaux n'ont pas tous une fermeture explicite au toucher ni une gestion du focus entièrement qualifiée. Le guide historique comporte 18 étapes, sans sections avant/après et vision future intégrées. Les contrôles visuels réalisés ne sont pas un audit complet d'accessibilité.
+Au départ : environ **245 Mio libres** sur le volume Data. Le propriétaire a explicitement autorisé le seul nettoyage de `/Users/drame/.npm/_cacache`.
 
-## 6. Démontrable et préparation commerciale réelle
+| Candidat relevé | Taille approximative | Risque / décision |
+|---|---:|---|
+| Cache de téléchargements npm `/Users/drame/.npm/_cacache` | 779 Mio | Nettoyé après accord explicite ; les installations futures peuvent retélécharger leurs paquets. Aucune dépendance installée supprimée |
+| Cache navigateurs Playwright | 1,0 Gio | Conservé : moteurs nécessaires à la qualification hors ligne |
+| Xcode DerivedData | 20 Kio | Conservé : gain négligeable, recompilation éventuelle |
+| Cache Xcode | 4,1 Mio | Conservé : faible gain, régénération possible |
+| Dépendances locales `app/node_modules` | 111 Mio | Conservées : requises pour tests/builds |
+| Captures et preuves NOVIA | Plusieurs dizaines de Mio | Toutes conservées, y compris tentatives intermédiaires ; aucun nettoyage |
 
-Fonctionnent localement : site et réservation fictive, agenda NOVIA fictif, validation humaine, W03/W04, STOP/consentements, SmartFill simulé, fiches/messages, reprise humaine, attribution et preuves de paiement fictives, Voice scriptée et reset.
+Le nettoyage a rendu environ **1 Gio disponible**, ce qui a permis PostgreSQL complet. Les lancements simultanés de plusieurs navigateurs ont encore rencontré un manque d'espace ; les derniers contrôles sont exécutés séparément. Les profils éphémères créés par les outils suivent leur nettoyage automatique normal. Aucune donnée personnelle, base préexistante, projet ou capture de preuve n'a été supprimé manuellement.
 
-Manquent comme parcours complets : pipeline d'acquisition, fidélisation/satisfaction, réactivation autonome, avis/témoignages, programme de parrainage, concours/campagnes, orchestration SmartFill de production et connecteurs réels. Le panneau B et les documents n'en changent pas le statut.
+Node 24.20.0 installé est utilisé avec un PATH limité aux commandes ; aucun système de sécurité, assertion ou paramètre de base n'a été affaibli. Le blocage macOS de mémoire partagée est traité par l'exécution locale autorisée des tests, sans remplacer PostgreSQL par un mock.
 
-L'architecture propriétaire est conservée : événements → moteur commun → gardes/contrôle → providers. L'agenda faisant foi est unique. Une copie Planity manuelle ou un export n'autorise pas de promesse de disponibilité temps réel. Les futures communications partagent responsabilités, plafonds, consentements et STOP.
+## 6. Résultats de qualification courants
 
-**Préparation : DEMO READY pour les parcours locaux vérifiés, SALES READY complet non démontré.** Aucun tarif définitif, gain commercial, causalité SEO ou résultat financier réel n'est déduit de ces simulations.
+| Vérification | Résultat |
+|---|---|
+| Suite complète après commit fonctionnel B.1 | **290/290 PASS**, 23 fichiers, zéro test ignoré ou échoué |
+| Intégrations réelles PostgreSQL 16.16 | 44 tests via PostgreSQL, inclus dans les 290 : migrations, persistance, authentification, isolation, ordonnanceur, sauvegarde/restauration et P3 |
+| Nouvelles scènes B.1 | 10 tests : annulation, STOP entrant, blocage après reprise humaine, service/transactionnel, Voice concurrent unique, SmartFill/absence, reset déterministe, isolation historique, ordre invalide et parcours complet sans collision |
+| TypeScript application et serveur | PASS |
+| Builds démo, pilote et serveur | PASS |
+| Nouveau parcours Chrome/WebKit | **65 contrôles PASS** : 13 par configuration, desktop 1440 × 1000, mobile 393 × 852 et WebKit 320 × 740 |
+| Parcours historique Chrome/WebKit | **80 contrôles PASS** : 20 par configuration desktop/mobile, incluant KPI, reset, Voice unique, attribution et contrôle humain |
+| Réseau des contextes automatisés | Zéro erreur JavaScript, tentative de requête externe et appel backend NOVIA |
+| Séparation pilote/démo | Tests d'architecture verts et absence des libellés commerciaux B.1 dans les fichiers JS pilote |
 
-## 7. Conservation Git et publication
+Les preuves courantes sont indexées dans [qa/lot-b1/README.md](qa/lot-b1/README.md). Les captures de livraison sont dans `qa/lot-b1/final/` (nouveau parcours) et `qa/lot-b1/history-final/` (historique). Les anciennes captures du 18 décembre et les essais intermédiaires sont conservés, mais ne servent pas à déclarer la nouvelle tête verte.
 
-Références vérifiées avant commit de qualification :
+La qualification native iPhone 16 du 18 décembre reste historique. B.1 est vérifié sur WebKit mobile émulé et gestes tactiles ; il n'annonce pas un nouveau passage complet sur un iPhone physique ou le simulateur Xcode.
 
-| Travail | Branche | Commit préservé |
-|---|---|---|
-| Lot A | sales/lot-a-commercial-readiness | 17ded03 |
-| Lot B initial | sales/lot-b-sales-demo | ec4b31e |
-| P3.5 | pilot/p3.5-scaleway-qualification | c467e68 |
-| Étude Planity | research/planity-feasibility | 67a0e39 |
+## 7. Préparation commerciale réelle et limites
 
-PR #8 : ouverte, brouillon, six fichiers documentaires, base `c5d4b1b`. PR #7 : ouverte, brouillon, tête `c467e68`, P3.5 PENDING. La qualification B ne réécrit pas ces branches. L'historique Planity reste séparé, sans cherry-pick dans B.
+**Lot B / B.1 terminé dans son périmètre local fictif.** Les trois manques centraux du 18 décembre sont comblés : point d'entrée et guide dédiés, avant/après intégré, STOP entrant effectivement traité. Les libellés principaux sont en français ; les termes techniques restent dans l'audit explicatif lorsque nécessaires.
 
-Branches Planity et B publiées avec succès dans le dépôt existant après autorisation de cette qualification, sans contournement des protections. [PR #9 dédiée au Lot B](https://github.com/delkertz13-web/novia-growth-os/pull/9), ouverte en brouillon, base `sales/lot-a-commercial-readiness` au commit `17ded03` : elle ne contient pas le Lot A comme un nouvel ajout. Le commit de qualification initial est `57ec850`, suivi de la mise à jour documentaire de publication. Les branches A et P3.5 sont inchangées ; aucune fusion automatique.
+Sont démontrables : annulation, absence, récupération, SmartFill simulé, contrôle humain, STOP reçu, services autorisés après opposition, attribution, Voice scriptée, retour et reset sans modification de l'historique.
 
-## 8. Périmètre exact suivant et arrêt
+Restent hors de cette clôture : workflows complets Acquire/Retention/Reputation/Referral/Campaigns, réactivation autonome, SmartFill de production, agenda externe synchronisé, canaux et paiements réels. La vision de huit domaines ne change pas leur statut de la roadmap E1–E7.
 
-Le Lot C proposé est documenté dans [NOVIA-LOT-C-SCOPE.md](NOVIA-LOT-C-SCOPE.md) : accueil/attention, décisions et contrôle, résultats, vocabulaire/navigation, agenda observé, accessibilité et mobile. Il réutilise le moteur ; D conserve l'onboarding, E conserve les nouveaux workflows et F la mise en service.
+Aucune mesure de durée ou d'efficacité commerciale avec une prospecte, aucun chiffre d'affaires réel, aucune causalité SEO et aucun accès API Google/Planity ne sont prétendus. L'offre entière n'est pas pour autant PILOT READY ou LIVE READY.
 
-Avant d'autoriser C, valider ce verdict partiel, conserver le solde B identifié (mode commercial dédié, avant/après, guide court, scène STOP), et traiter l'espace disque pour une nouvelle intégration complète. Aucun entretien ou avis d'une amie/professionnelle ne conditionne le développement.
+## 8. Livraison et arrêt
 
-**STOP avant Lot C, toute fusion, dépense ou intégration réelle.** Budget engagé : 0 €. Aucun compte client réel, aucune donnée personnelle cliente, aucun message/appel/paiement, aucun Google/Planity/GHL réel, aucun déploiement Scaleway.
+La PR #9 reste la PR du Lot B, sur sa base existante. Aucune fusion ni réécriture des branches A, Planity ou P3.5. Le script commercial et la roadmap sont actualisés ; `NOVIA-LOT-C-SCOPE.md` indique que le solde B est réalisé et que C attend sa propre validation.
+
+**Budget engagé : 0 €. Aucun compte client, donnée cliente réelle, message/appel/paiement, intégration Google/Planity/GHL ou déploiement Scaleway. STOP avant Lot C, toute fusion et toute dépense.**

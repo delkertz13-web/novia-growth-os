@@ -1,5 +1,7 @@
 # Preuves de qualification du Lot B
 
+> Archive du 18 décembre 2026. La qualification B.1 courante et ses tests sur le nouveau code sont dans [../lot-b1/README.md](../lot-b1/README.md). La baseline 280/280 ci-dessous ne valide pas B.1. Les anciennes preuves sont conservées.
+
 Qualification locale du 18 décembre 2026. Aucune donnée cliente réelle. Les captures montrent le salon fictif NOVIA Nails et des scénarios synthétiques ; aucun compte externe n'est connecté.
 
 ## Résultats automatisés

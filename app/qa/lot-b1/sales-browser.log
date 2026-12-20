@@ -1,0 +1,45 @@
+PASS chrome-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-desktop Retour à une étape sans doubler une action
+PASS chrome-desktop Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-desktop STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+chrome-desktop Expected values to be strictly equal:
+
+'885 €' !== '635 €'
+
+PASS chrome-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS chrome-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS chrome-mobile Retour à une étape sans doubler une action
+PASS chrome-mobile Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS chrome-mobile STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+chrome-mobile Expected values to be strictly equal:
+
+'885 €' !== '635 €'
+
+PASS webkit-desktop Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-desktop Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-desktop Retour à une étape sans doubler une action
+PASS webkit-desktop Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-desktop STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+webkit-desktop Expected values to be strictly equal:
+
+'885 €' !== '635 €'
+
+PASS webkit-mobile Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-mobile Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-mobile Retour à une étape sans doubler une action
+PASS webkit-mobile Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-mobile STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+webkit-mobile Expected values to be strictly equal:
+
+'885 €' !== '635 €'
+
+PASS webkit-narrow Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure
+PASS webkit-narrow Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte
+PASS webkit-narrow Retour à une étape sans doubler une action
+PASS webkit-narrow Absence et remplissage fictifs via le moteur, sans paiement confirmé
+PASS webkit-narrow STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription
+webkit-narrow Expected values to be strictly equal:
+
+'885 €' !== '635 €'
+

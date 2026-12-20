@@ -1,6 +1,6 @@
 # NOVIA — Roadmap Sales-Ready
 
-Consolidation documentaire du 18 décembre 2026. Aucune fonctionnalité E n'est développée par cette qualification. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
+Consolidation documentaire du 18 décembre 2026, actualisée par le Lot B.1 le 20 décembre. Aucune fonctionnalité E n'est développée dans ce lot. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
 
 ## Conditions de passage
 
@@ -11,14 +11,14 @@ Consolidation documentaire du 18 décembre 2026. Aucune fonctionnalité E n'est 
 | PILOT READY | Profil, accès, données, procédures et infrastructure du pilote qualifiés séparément |
 | LIVE READY | Intégrations autorisées, canaux, sécurité, contrats, support, sauvegardes et arrêt prouvés |
 
-Le Lot B est techniquement qualifié pour ses parcours existants mais reste partiel au regard du cahier des charges commercial complet. DEMO READY ne vaut ni SALES READY complet ni production prête.
+Le Lot B.1 complète la présentation commerciale locale : point d'entrée dédié, sept scènes, avant/après, STOP entrant, contrôle humain, vision, retour/sortie/reset. Son statut est IMPLEMENTED AND TESTED dans le périmètre fictif vérifié ; les preuves courantes sont dans `qa/lot-b1/`. La durée prévue de 10–15 minutes n'a pas été mesurée avec une prospecte. DEMO READY ne vaut pas disponibilité de tous les workflows, PILOT READY ou LIVE READY.
 
 Statuts des fonctionnalités : **IMPLEMENTED AND TESTED** (logique locale prouvée), **PARTIALLY IMPLEMENTED**, **DEMO ONLY**, **MISSING**, **BLOCKED BY EXTERNAL INTEGRATION**. Une capacité peut avoir un moteur local testé et un canal externe bloqué.
 
 ## Lots conservés
 
 - **A — Offre et modèle économique :** fond validé, commit `17ded03`, PR #8 documentaire ouverte ; aucune fusion automatique. Prix hypothétiques inchangés.
-- **B — SALES DEMO MODE :** commit initial `ec4b31e`, base `17ded03`, puis qualification sur la même branche. Guide historique et panneau commercial éprouvés ; mode commercial dédié avec avant/après intégré encore manquant. Voir `NOVIA-LOT-B-REPORT.md`.
+- **B / B.1 — SALES DEMO MODE :** base `17ded03`, commit initial `ec4b31e`, qualification précédente `2a18fe2`, puis clôture fonctionnelle sur la même branche et PR #9. Mode `/presenter`, avant/après et STOP entrant réalisés ; historique préservé. Voir `NOVIA-LOT-B-REPORT.md` et les preuves B.1.
 - **C — Dashboard et expérience professionnelle :** hiérarchie des décisions, résultats, contrôle humain, vocabulaire et états clairs. Périmètre exact dans `NOVIA-LOT-C-SCOPE.md`. Attente de validation avant démarrage.
 - **D — Onboarding professionnel :** transformer la préparation P3 en configuration accompagnée ; identité, agenda de référence, responsabilités de communication, preuves et blocages conservés.
 - **E — Workflows de croissance :** sous-lots ci-dessous ; socle propriétaire partagé, aucun moteur indépendant par domaine.

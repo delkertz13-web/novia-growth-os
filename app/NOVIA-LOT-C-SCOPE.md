@@ -30,6 +30,6 @@ Développement E1–E7, nouveau moteur, transport SMS/e-mail, Google/Planity/GHL
 
 ## Condition d'ouverture
 
-Validation explicite du périmètre et du statut partiel du Lot B. Préserver la branche B et sa base, ouvrir C sur une branche/PR dédiée avec base documentée, sans fusion automatique. Le solde B (point d'entrée commercial dédié, avant/après intégré, guide court et scène STOP) doit rester un travail B identifié ; ne pas le faire disparaître dans C.
+Validation explicite du périmètre C après lecture du rapport B.1. Le mode commercial dédié, l'avant/après, le guide court et la scène STOP ont été complétés dans B.1 ; ils ne sont pas transférés à C. Préserver la branche B et sa base, ouvrir C sur une branche/PR dédiée avec base documentée seulement après validation, sans fusion automatique.
 
 Aucun entretien avec une amie ou une professionnelle n'est requis pour poursuivre le développement après validation.

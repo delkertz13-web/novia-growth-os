@@ -1,27 +1,35 @@
-# NOVIA — Script commercial de qualification, 12 à 15 minutes
+# NOVIA — Présenter NOVIA, parcours commercial dédié
 
-Support écrit ajouté pendant la qualification du Lot B. Il utilise exclusivement les écrans et commandes existants ; il ne constitue pas un nouveau mode commercial intégré. Le guide historique en 18 étapes et `DEMO-SCRIPT.md` sont préservés.
+Lot B.1 — 20 décembre 2026. **Point d'entrée : « Présenter NOVIA » dans le bandeau DÉMO, ou directement `/presenter` dans le build démo.**
 
-## Préparation
+Le parcours commercial comporte sept étapes. Son rythme prévu est de 10 à 15 minutes ; aucune durée avec une prospecte réelle n'a été mesurée. Le cockpit quotidien et le guide historique de 18 étapes sont conservés.
 
-Ouvrir `/pro` dans le build démo local. DÉMO → Réinitialiser → confirmer. Vérifier 330 € pour la journée, dont 295 € réservé et 35 € confirmé ; 80 € potentiel à récupérer ; 245 € attribué ce mois, dont 0 € confirmé. Les chiffres sont fictifs ; la date du salon reste le 19 novembre 2026 à 15h10, quel que soit le jour de présentation. Ne saisir que des coordonnées synthétiques.
+## Préparation et navigation
 
-## Parcours principal
+L'entrée crée une session fictive isolée, sans persistance, au 19 novembre 2026 à 15h10. Elle utilise le même moteur et les mêmes règles que la démo historique. Les essais déjà faits dans la démo historique ne sont pas effacés.
 
-| Temps | Écran et geste vérifié | Message à transmettre et limite |
+« Étape précédente » et « Étape suivante » déplacent la présentation sans rejouer les actions. Une action achevée est désactivée. « Quitter la présentation » revient au cockpit historique. « Recommencer le parcours » demande confirmation puis reconstruit uniquement la session commerciale, ses événements, consentements et identifiants. Annuler ou Échap ferme cette confirmation en conservant la scène.
+
+## Les sept étapes
+
+| Étape | Rythme indicatif | Actions et résultat réellement montrés |
 |---|---|---|
-| 0:00–1:30 | Cockpit `/pro`, puis commandes DÉMO | « NOVIA vise la croissance de l'établissement : attirer, convertir, fidéliser et développer sa réputation. Voici le salon fictif NOVIA Nails et Léa. » Le panneau annonce l'état réel des domaines. |
-| 1:30–2:30 | Avant NOVIA, récit oral ; journée et actions visibles | Annulations à suivre, créneaux libres, demandes qui attendent, retour des clientes. Le récit est une situation fictive : aucun gain mesuré avant/après ni causalité n'est annoncé. Un comparatif avant/après intégré manque encore. |
-| 2:30–4:00 | `/pro/novia` : carte Manon Dupuis, « Le temps passe », « Elle réserve » | Annulation → récupération → nouvelle réservation dans le moteur local. Le revenu reste réservé. Réinitialiser avant la scène suivante pour préserver un point de départ reproductible. |
-| 4:00–6:00 | `/pro` : Julie Martin → « Absente » → « Suivre la récupération » → « Le temps passe » → « Elle réserve » | La professionnelle atteste l'absence ; aucune présence n'est déduite de l'heure. La récupération utilise le moteur existant, les messages restent simulés. |
-| 6:00–7:30 | `/pro/novia` : « Remplir ce créneau » → « Proposer ce créneau » | SmartFill affiche les personnes éligibles/contactables et exclut opposition, absence de consentement et main humaine. Emma réserve dans la simulation ; ce n'est pas un SmartFill autonome de production. |
-| 7:30–9:00 | `/pro/messages/conv-c13` : reprendre puis rendre la main ; fiche Louise accessible depuis Clientes | Le moteur met en pause puis revérifie. La fiche de Louise et l'entonnoir montrent une opposition déjà présente. L'interface ne propose pas de saisie libre d'un message entrant STOP dans ce parcours : sa réception effective est testée automatiquement, pas jouée par un nouveau bouton. |
-| 9:00–10:30 | `/pro/revenue` : les trois niveaux et le détail des sources | Potentiel ≠ réservé ≠ confirmé. Un rendez-vous ne devient pas confirmé à sa création ; il faut une prestation attestée et une preuve de paiement fictive dans la démo. L'attribution ne prouve pas une causalité et ne mesure aucune rentabilité réelle. |
-| 10:30–12:30 | DÉMO → Périmètre commercial ; offre et roadmap en complément | Retention partiel ; Reputation, Referral et Campaigns futurs. Expliquer les trois options Reputation avec/sans Google, sans manipuler d'avis. Ni programme de parrainage ni concours complet ne fonctionne aujourd'hui. |
-| 12:30–15:00 | Option : `/pro/voice`, simuler un appel, lien agenda ; puis reset | L'appel est scripté. Un clic doit créer exactement un appel et un rendez-vous. Aucun service téléphonique n'est connecté. Le reset restaure le jeu de départ. |
+| Votre croissance | 1 min | Vision de croissance, salon fictif NOVIA Nails et Léa ; agenda unique, Planity non connecté. |
+| Une annulation, avant / après | 2–3 min | Avant : Manon a annulé, 45 € potentiels et créneau libre. Jouer la proposition, reprendre la main, rendre la main puis simuler sa réservation. Les décisions et le nouveau RDV proviennent du moteur. La nouvelle réservation de Manon ne signifie pas que vendredi 15h30 a été rempli. |
+| Absence et créneau libéré | 2 min | **SmartFill d'abord** : simuler la réservation d'Emma sur le créneau libre. Les oppositions, l'absence de consentement et la main humaine excluent Louise, Anaïs et Mila. Jouer ensuite l'absence de Julie et sa récupération : le moteur évite le créneau déjà pris. |
+| Une cliente dit STOP | 2–3 min | Recevoir le message STOP synthétique d'Océane ; voir l'opposition du registre. Vérifier deux tentatives de relance et la restitution de la main humaine : aucun nouveau message automatique. Jouer une question de service, puis une réservation explicitement demandée par Océane. La confirmation transactionnelle est fictive, l'opposition reste active. Ouvrir conversation, consentement et audit. |
+| Comprendre les montants | 1 min | Potentiel / réservé / confirmé, calculés sur tout le jeu fictif ; ne pas additionner ces niveaux. Le confirmé initial de tout l'historique est 885 €, distinct du sous-total mensuel historique de 635 €. Les nouvelles réservations ne le font pas augmenter sans prestation attestée et preuve de paiement. |
+| Le téléphone, en option | 1 min | Un clic crée un appel scripté et un seul RDV pour Margaux. Le bouton ne rejoue pas l'appel après retour d'étape. Aucun appel ni SMS réel. |
+| La vision complète | 1–2 min | Huit domaines nommés, état réel lisible : Acquire, Recovery, SmartFill, Retention, Reputation, Referral, Campaigns, Voice. Reputation, Referral et Campaigns restent futurs et ne sont pas joués. |
 
-Branche Acquire facultative : montrer le site, la galerie et une réservation avec `qa-sales@example.invalid`. Cette réservation fonctionne localement ; le pipeline d'acquisition complet reste manquant. Ne pas ajouter de demande réelle.
+## Explication de STOP à conserver
 
-## Ce qui reste à intégrer dans un véritable mode commercial dédié
+STOP enregistre une **opposition marketing**, pas une suppression inventée de l'historique. Dans le moteur actuel, l'accord marketing historique peut rester dans la projection ; `optOut` interdit les sollicitations. Le consentement transactionnel de service est conservé s'il était accordé.
 
-Point d'entrée identifiable, scénario commercial court distinct du guide historique, vue avant/après, étapes de vision de croissance et démonstration explicite du STOP reçu. Ces éléments ne sont pas prouvés par le panneau ajouté en `ec4b31e`. Leur absence ne bloque pas la construction du produit pour cause de retour prospect manquant ; elle doit être traitée comme un écart produit soumis à validation.
+Répondre à une question demandée ou confirmer une réservation volontaire ne vaut pas réinscription marketing. La scène utilise `InboundMessageReceived`, le registre existant, les vérifications de séquence et la confirmation de réservation existante. Aucune valeur de consentement n'est patchée par l'interface.
+
+## Lecture honnête
+
+Tout est fictif et simulé. Le résultat s'appuie sur le moteur ; la réponse d'une cliente, l'appel et l'acceptation SmartFill sont scriptés. La démo ne prouve pas une intégration réelle, une rentabilité, une causalité commerciale ou SEO, ni une disponibilité Planity en temps réel. Aucun tarif définitif n'est codé.
+
+Les trois cas Reputation avec ou sans fiche Google, le parrainage et les campagnes restent dans la roadmap E1–E7. Un avis d'amie ou de professionnelle n'est pas requis pour poursuivre le développement après validation du propriétaire.

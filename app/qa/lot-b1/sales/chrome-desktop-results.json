@@ -1,0 +1,27 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+    "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+    "Retour à une étape sans doubler une action",
+    "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+    "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription"
+  ],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [
+    "chrome-desktop-intro.png",
+    "chrome-desktop-before.png",
+    "chrome-desktop-after.png",
+    "chrome-desktop-absence-smartfill.png",
+    "chrome-desktop-stop-audit.png"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'885 €' !== '635 €'\n\n    at qualify (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:115:12)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-b1.cjs:196:19"
+}
