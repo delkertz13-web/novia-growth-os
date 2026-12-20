@@ -16,14 +16,14 @@ Chaque rendez-vous n'est compté qu'à un seul niveau et pour une seule source d
 
 | Indicateur | Formule | Niveau |
 |---|---|---|
-| CA du jour | Σ RDV d'aujourd'hui de niveau réservé + Σ de niveau confirmé, affichés séparément en dessous | réservé + confirmé |
+| Valeur des rendez-vous du jour | Σ RDV d'aujourd'hui de niveau réservé + Σ de niveau confirmé, affichés séparément ; le total n'est pas un encaissement NOVIA | réservé + confirmé |
 | À récupérer | `computeRevenue(...).totals.potential` sur tout l'historique | potentiel |
-| Gagné par NOVIA (ce mois) | Σ réservé + confirmé des RDV du mois (date du RDV) attribués à `smartfill`, `cancellation_recovery`, `noshow_recovery` ou `voice` (RDV pris par NOVIA Voice, ajouté au Lot 6) ; la part confirmée est affichée à part | réservé + confirmé |
-| Créneaux libérés | Opportunités SmartFill ouvertes sur un créneau à venir | aucun montant (déjà inclus dans « À récupérer ») |
+| Attribué à NOVIA ce mois | Σ réservé + confirmé des RDV du mois (date du RDV) attribués à `smartfill`, `cancellation_recovery`, `noshow_recovery` ou `voice` ; la part confirmée est affichée à part. Attribution ne prouve pas une causalité | réservé + confirmé |
+| Créneaux à examiner | Opportunités SmartFill ouvertes sur un créneau à venir, à vérifier dans l'agenda de référence ; aucune disponibilité Planity temps réel déduite d'une copie | aucun montant (déjà inclus dans « À récupérer ») |
 
 ## Ce que les actions font aux indicateurs
 
-| Action | CA du jour | À récupérer | Gagné par NOVIA |
+| Action | Valeur des RDV du jour | À récupérer | Attribué à NOVIA |
 |---|---|---|---|
 | Présente | inchangé (reste réservé) | inchangé | inchangé |
 | Preuve de paiement | réservé → confirmé | inchangé | part confirmée ↑ si attribué à NOVIA |

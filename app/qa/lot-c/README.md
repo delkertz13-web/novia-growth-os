@@ -33,7 +33,7 @@ Les images pleine page incluent les barres fixes à leur position au moment de l
 
 ## Safari natif
 
-**PENDING QA.** Simulator iPhone 16 iOS 26.2 trouvé. La tentative de chargement de C a été interrompue par le verrouillage du Mac. Déverrouillage demandé au propriétaire. Aucun ancien écran en cache n’est une preuve C. WebKit mobile automatisé est prouvé séparément et n’est pas assimilé à un test Safari natif ou iPhone physique.
+**Parcours ciblé réalisé après déverrouillage du Mac.** Voir [preuves natives et limites](native-iphone16/README.md). Safari du simulateur iPhone 16 iOS 26.2 : chargement C, reset, priorités, conversation/reprise humaine, clavier matériel et logiciel, refus/acceptation SmartFill, panneaux/Échap, agenda et résultats/périodes vérifiés. Le panneau d’aide a été corrigé pour parler d’attribution sans causalité présumée, puis rechargé dans Safari. Le glissement tactile reste à confirmer manuellement : les commandes de glissement de l’outil sont interprétées comme des clics, tandis que le défilement clavier fonctionne. Aucun ancien écran en cache n’est une preuve C. WebKit mobile automatisé reste une preuve séparée ; aucun iPhone physique n’est testé.
 
 ## Tentatives conservées et corrections
 

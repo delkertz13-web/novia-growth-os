@@ -12,9 +12,9 @@ export interface KpiDefinition {
 export const kpiDefinitions: KpiDefinition[] = [
   {
     id: 'today',
-    label: 'CA du jour',
+    label: 'Valeur des rendez-vous du jour',
     level: 'réservé + confirmé',
-    rule: 'Les rendez-vous d’aujourd’hui qui comptent : à venir, en cours, ou présence attestée. Le détail sépare le réservé (pas encore encaissé) du confirmé (présence attestée et preuve de paiement). Absences et annulations n’y figurent pas.',
+    rule: 'Les rendez-vous d’aujourd’hui qui comptent : à venir, en cours, ou présence attestée. Le détail sépare le réservé (sans preuve de paiement) du confirmé (présence attestée et preuve de paiement). Absences et annulations n’y figurent pas. Le total n’est pas un encaissement NOVIA.',
   },
   {
     id: 'toRecover',
@@ -24,14 +24,14 @@ export const kpiDefinitions: KpiDefinition[] = [
   },
   {
     id: 'noviaWon',
-    label: 'Gagné par NOVIA',
+    label: 'Attribué à NOVIA ce mois',
     level: 'réservé + confirmé',
-    rule: 'Rendez-vous obtenus ce mois-ci (selon la date du rendez-vous) grâce à NOVIA : créneau libéré rempli, annulation ou absence récupérée, appel pris par NOVIA Voice. La part « confirmée » est celle dont la prestation est attestée avec une preuve de paiement. Une attribution n’est pas une preuve de causalité.',
+    rule: 'Rendez-vous du mois (selon leur date) dont la source enregistrée est un créneau rempli, une récupération après annulation ou absence, ou une réservation téléphonique NOVIA. Réservé ne signifie pas payé. La part « confirmée » exige une prestation attestée et une preuve de paiement. Une attribution n’est pas une preuve de causalité.',
   },
   {
     id: 'freedSlots',
-    label: 'Créneaux libérés',
+    label: 'Créneaux à examiner',
     level: 'aucun montant',
-    rule: 'Créneaux à venir libérés par une annulation, que NOVIA peut proposer à une cliente. Leur valeur est déjà incluse dans « À récupérer ».',
+    rule: 'Créneaux à venir indiqués comme libérés dans les données reçues. Vérifiez l’agenda de référence avant toute proposition : une copie Planity ne garantit jamais une disponibilité réelle. Leur valeur est déjà incluse dans « À récupérer ».',
   },
 ]
