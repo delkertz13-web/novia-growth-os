@@ -1,6 +1,6 @@
 # NOVIA — Lot C : cockpit professionnel
 
-20 décembre 2026. **Réalisé et qualifié dans son périmètre local fictif ; parcours Safari natif ciblé vérifié, glissement tactile encore à confirmer.** Aucune disponibilité réelle de service n’est déduite de ce résultat.
+20 décembre 2026. **Réalisé et qualifié dans son périmètre local fictif ; parcours Safari natif ciblé vérifié et défilement de l’accueil confirmé manuellement par le propriétaire.** Aucune disponibilité réelle de service n’est déduite de ce résultat.
 
 ## Traçabilité
 
@@ -39,7 +39,7 @@ Après déverrouillage du Mac, le contrôle natif a également révélé l’anc
 | Responsabilités de communication | Préparation visuelle satisfaite ; application détaillée hors C | Le rappel externe connu est lu du profil ; confirmations/reports/annulations restent à confirmer. Aucune nouvelle activation ni matrice opérationnelle prétendue |
 | Vocabulaire et huit domaines | Satisfaite | Actions en français ; vision avec domaines futurs à développer ; mode Présenter NOVIA distinct conservé |
 | Desktop / mobile 393 / 320 / Chrome / WebKit | Satisfaite | 72 contrôles, six configurations ; boutons, focus/panneaux, débordements, gestes tactiles, agrandissement CSS 200 % sur desktop et contraste ciblé |
-| Safari iPhone 16 natif | Parcours ciblé vérifié ; glissement tactile à confirmer | Après déverrouillage : reset, priorités, conversation/reprise humaine, saisie et clavier logiciel, SmartFill refus/acceptation, fermeture tactile/Échap, agenda, périodes et aide. Le défilement clavier fonctionne ; les glissements générés par l’outil sont interprétés comme des clics. Confirmation manuelle demandée, aucune réussite de ce geste présumée |
+| Safari iPhone 16 natif | Parcours ciblé vérifié ; réserve sur le défilement de l’accueil levée | Après déverrouillage : reset, priorités, conversation/reprise humaine, saisie et clavier logiciel, SmartFill refus/acceptation, fermeture tactile/Échap, agenda, périodes et aide. Le défilement clavier est vérifié par l’agent. À la question sur le glissement manuel de l’écran « Bonjour Léa », le propriétaire confirme : « Oui, le contenu défile ». Ce dernier contrôle est une confirmation humaine, pas un test automatisé |
 | Démo historique, sept scènes B.1, KPI/reset | Non-régression exigée et preuves séparées | Voir les résumés navigateur indexés dans `qa/lot-c/README.md` ; aucune réécriture du moteur commercial B.1 |
 | Branche et PR distinctes, conservation | Satisfaite | Base B documentée, aucune fusion ; branches A/B/Planity/P3.5 préservées |
 
@@ -55,7 +55,7 @@ Le moteur Node 25 installé reste inutilisable (bibliothèque dynamique manquant
 
 ## Limites encore ouvertes et Lot D
 
-Le cockpit ne connecte aucun transport et ne livre ni autonomie SmartFill réelle, ni synchronisation Planity, ni nouveaux modules Reputation/Referral/Campaigns. Le profil garde ses inconnues ; la matrice détaillée de responsabilité et l’horodatage précis des sources demanderont des contrats et tests dédiés. Le parcours natif est décrit dans `qa/lot-c/native-iphone16/README.md` ; le glissement tactile reste à confirmer manuellement. Aucun test sur un iPhone physique ou audit VoiceOver complet n’est déduit de ces contrôles ; Chrome/WebKit mobile reste une preuve séparée.
+Le cockpit ne connecte aucun transport et ne livre ni autonomie SmartFill réelle, ni synchronisation Planity, ni nouveaux modules Reputation/Referral/Campaigns. Le profil garde ses inconnues ; la matrice détaillée de responsabilité et l’horodatage précis des sources demanderont des contrats et tests dédiés. Le parcours natif et la confirmation manuelle du défilement de l’accueil sont décrits dans `qa/lot-c/native-iphone16/README.md`. Aucun test sur un iPhone physique ou audit VoiceOver complet n’est déduit de ces contrôles ; Chrome/WebKit mobile reste une preuve séparée.
 
 Le prochain périmètre proposé est décrit dans `NOVIA-LOT-D-SCOPE.md` : configuration professionnelle guidée/reprenable, identité/prestations/horaires, niveaux de preuve, agenda unique, responsabilités sans fausse activation, textes/FAQ approuvés, import/consentements et synthèse de readiness reliée au cockpit. **Aucune fonction D n’est développée dans C.**
 

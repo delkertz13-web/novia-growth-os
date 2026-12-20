@@ -21,6 +21,8 @@ Après le commit de documentation/preuves, rejouer **TypeScript, les trois build
 
 Le passage `e560be0` est intermédiaire : une revue ultérieure a contextualisé les libellés démo/pilote et la notice d’agenda inconnu. Tous les contrôles sont rejoués après ce complément ; seuls les résultats liés au SHA final de la PR valident la livraison.
 
+La version fonctionnelle finale `7a1ee9b9377dda88727f6147d9112926094b3ba9` a ensuite passé les 300 tests, TypeScript, les trois builds et les 217 contrôles navigateur après son commit ; journaux dans `/private/tmp/novia-lot-c-delivery-7a1ee9b/`. La clôture de la confirmation humaine de défilement est uniquement documentaire : aucun code, contrat, dépendance ou configuration modifié. La PR distingue cette tête documentaire du code qualifié et conserve les preuves de `7a1ee9b` comme référence, après vérification de l’identité du code.
+
 ## Captures à consulter
 
 - [Premier écran mobile 393 px](final/chrome-mobile-premier-ecran.jpg), [mobile 320 px](final/webkit-narrow-premier-ecran.jpg), [desktop](final/chrome-desktop-premier-ecran.jpg).
@@ -33,7 +35,7 @@ Les images pleine page incluent les barres fixes à leur position au moment de l
 
 ## Safari natif
 
-**Parcours ciblé réalisé après déverrouillage du Mac.** Voir [preuves natives et limites](native-iphone16/README.md). Safari du simulateur iPhone 16 iOS 26.2 : chargement C, reset, priorités, conversation/reprise humaine, clavier matériel et logiciel, refus/acceptation SmartFill, panneaux/Échap, agenda et résultats/périodes vérifiés. Le panneau d’aide a été corrigé pour parler d’attribution sans causalité présumée, puis rechargé dans Safari. Le glissement tactile reste à confirmer manuellement : les commandes de glissement de l’outil sont interprétées comme des clics, tandis que le défilement clavier fonctionne. Aucun ancien écran en cache n’est une preuve C. WebKit mobile automatisé reste une preuve séparée ; aucun iPhone physique n’est testé.
+**Parcours ciblé réalisé après déverrouillage du Mac.** Voir [preuves natives et limites](native-iphone16/README.md). Safari du simulateur iPhone 16 iOS 26.2 : chargement C, reset, priorités, conversation/reprise humaine, clavier matériel et logiciel, refus/acceptation SmartFill, panneaux/Échap, agenda et résultats/périodes vérifiés. Le panneau d’aide a été corrigé pour parler d’attribution sans causalité présumée, puis rechargé dans Safari. Le défilement clavier fonctionne ; le défilement manuel de l’accueil est confirmé par le propriétaire : « Oui, le contenu défile ». La limite de commande de l’outil (glissements interprétés comme clics) reste documentée, mais la réserve de QA sur ce défilement de l’accueil est levée par ce contrôle humain. Aucun ancien écran en cache n’est une preuve C. WebKit mobile automatisé reste une preuve séparée ; aucun iPhone physique n’est testé.
 
 ## Tentatives conservées et corrections
 

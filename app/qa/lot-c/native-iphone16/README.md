@@ -1,6 +1,6 @@
 # Qualification Safari native — iPhone 16
 
-20 décembre 2026, reprise après déverrouillage explicite du Mac par le propriétaire. **Parcours ciblé vérifié ; glissement tactile encore à confirmer manuellement.**
+20 décembre 2026, reprise après déverrouillage explicite du Mac par le propriétaire. **Parcours ciblé vérifié ; défilement de l’accueil confirmé manuellement par le propriétaire.**
 
 ## Environnement et portée
 
@@ -8,7 +8,7 @@ Xcode Simulator, iPhone 16, iOS 26.2, appareil `47C861D3-E48E-485C-AC10-86F4C212
 
 Contrôle par l’interface réelle du simulateur avec captures de sa fenêtre complète. Les données sont celles du scénario fictif ; le reset public est utilisé avant les décisions et à la fin. Aucune donnée cliente réelle ni message envoyé. Pas d’inspection DOM native disponible dans l’arbre d’accessibilité de Simulator ; ce contrôle visuel ne remplace ni les assertions Playwright ni un audit d’accessibilité complet.
 
-La tête initiale est `4e2daed`. Le seul complément fonctionnel découvert ici concerne les textes de `domain/kpi.ts` (attribution, absence d’encaissement, agenda à vérifier), pas les calculs. Le build corrigé a été rechargé dans Safari avant les captures 27–32. Le SHA final et tous les replays après commit figurent dans la PR #10.
+La tête initiale est `4e2daed`. Le seul complément fonctionnel découvert ici concerne les textes de `domain/kpi.ts` (attribution, absence d’encaissement, agenda à vérifier), pas les calculs. Le build corrigé a été rechargé dans Safari avant les captures 27–32. Le code qualifié est `7a1ee9b9377dda88727f6147d9112926094b3ba9` ; la clôture ultérieure de la confirmation humaine est uniquement documentaire. Ces deux références et les replays après commit figurent dans la PR #10.
 
 ## Contrôles observés
 
@@ -28,10 +28,11 @@ La tête initiale est `4e2daed`. Le seul complément fonctionnel découvert ici 
 | Aide financière corrigée | « Valeur des rendez-vous du jour » et « Attribué à NOVIA ce mois » ; réservé ≠ payé ; aucune causalité ou disponibilité Planity présumée | 27, 29 |
 | Panneaux au clavier | Échap et activation clavier ferment ; Maj+Tab permet d’atteindre le dernier bouton et la fin du contenu ; Tab reste dans le panneau (position DOM exacte vérifiée séparément en WebKit automatisé) | 28–30 |
 | État final | Reset public effectué ; potentiel revenu à 80 € et compteurs d’accueil revenus à 2/3/2/1 | 31, 32 |
+| Défilement manuel de l’accueil | À la question demandant de faire glisser la page de l’écran « Bonjour Léa » dans Safari du simulateur iPhone 16, le propriétaire répond : « Oui, le contenu défile » | Confirmation dans la conversation le 20 décembre 2026 ; pas de nouvelle capture ni de test automatisé inventé |
 
 ## Limites exactes
 
-Les glissements `drag`/`scroll` envoyés par l’outil de contrôle natif n’ont pas produit le défilement attendu : un glissement sur une ligne a été interprété comme un clic ouvrant sa fiche. Le défilement par la touche Espace fonctionne dans Safari. Un diagnostic local indépendant vérifie aussi que l’ouverture de l’agenda depuis SmartFill ne laisse pas `body.style.overflow` verrouillé dans Chrome ; une tentative de `mouse.wheel` en WebKit mobile est refusée par Playwright, ce qui ne prouve aucun défaut de l’application. Confirmation du glissement manuel demandée au propriétaire ; **aucun succès de ce geste n’est présumé**.
+Les glissements `drag`/`scroll` envoyés par l’outil de contrôle natif n’ont pas produit le défilement attendu : un glissement sur une ligne a été interprété comme un clic ouvrant sa fiche. Le défilement par la touche Espace fonctionne dans Safari. Un diagnostic local indépendant vérifie aussi que l’ouverture de l’agenda depuis SmartFill ne laisse pas `body.style.overflow` verrouillé dans Chrome ; une tentative de `mouse.wheel` en WebKit mobile est refusée par Playwright, ce qui ne prouve aucun défaut de l’application. Le propriétaire a ensuite confirmé manuellement le défilement de l’accueil : **réserve levée pour ce contrôle précis**. Cette confirmation n’est pas assimilée à un glissement automatisé réussi, ni étendue à tous les écrans.
 
 Pas de nouvelle mesure automatique de largeur DOM, de réseau système Safari ou de focus DOM natif. Le zéro erreur JS / accès externe des preuves automatisées ne s’étend pas à une inspection réseau complète de Simulator. Pas de parcours B.1 complet, de compte pilote authentifié, d’iPhone physique ou de test VoiceOver natif dans ce complément.
 
