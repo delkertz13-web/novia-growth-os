@@ -1,10 +1,10 @@
 import { createServer } from 'node:net'
 import { resolve } from 'node:path'
-import { createAuth } from '../application/auth'
-import { createHttpServer } from '../http/server'
-import { setup } from '../test/fixtures'
-import { createAuthenticator } from '../test/authenticator'
-import { device } from '../test/http-client'
+import { createAuth } from '../../application/auth'
+import { createHttpServer } from '../../http/server'
+import { setup } from '../fixtures'
+import { createAuthenticator } from '../authenticator'
+import { device } from '../http-client'
 
 export async function startSetupQa() {
   const t = await setup({ businesses: [{ id: 'd-synthetic' }, { id: 'd-other', verified: true }] })
