@@ -1,0 +1,23 @@
+{
+  "name": "webkit-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 852
+  },
+  "checks": [
+    "Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue",
+    "Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite",
+    "Retour/navigation protègent le brouillon : annuler puis abandonner explicitement sans écriture",
+    "Deux prestations persistées avec retours distincts 21/35 jours ; aucune fréquence globale inventée"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-parcours.jpg",
+    "02-etablissement.jpg",
+    "03-prestations.jpg"
+  ],
+  "browserVersion": "26.0",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Agenda de référence: largeur du document\n    at width (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:32:7)\n    at async step (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:41:7)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:101:5"
+}

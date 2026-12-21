@@ -1,0 +1,110 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:59727) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59727) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS chrome-desktop Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+PASS chrome-desktop Retour/navigation protègent le brouillon ; focus dans le panneau, Tab et Échap testés, abandon explicite sans écriture
+PASS chrome-desktop Deux prestations persistées avec retours distincts 21/35 jours ; modifier une valeur vérifiée exige une nouvelle confirmation
+PASS chrome-desktop Horaires hebdomadaires et fermeture sauvegardés par l’éditeur existant, sans ajouter de disponibilité externe
+PASS chrome-desktop Quatre agendas proposés ; autre agenda externe sauvegardé, copie et double saisie explicites
+PASS chrome-desktop Treize responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation
+PASS chrome-desktop Préférences de jours et quota sauvegardées et explicitement préparatoires ; règles effectives inchangées
+PASS chrome-desktop Huit domaines avec états distincts ; souhait Reputation enregistré sans activation du module
+PASS chrome-desktop Reputation A/B/C et refus réel de métriques sans date/source ; aucun appel Google
+PASS chrome-desktop Parrainage préparatoire : prestation exigée par validation serveur, aucun programme ou avantage déclenché
+PASS chrome-desktop Campagnes préparatoires : marketing imposé refusé ; préférences sûres enregistrées sans moteur E7
+PASS chrome-desktop Import existant : aperçu sans écriture, mapping/doublons/erreurs, confirmation, provenance, STOP conservé et aucun accord marketing créé
+PASS chrome-desktop Reprise après parcours import sur l’étape mémorisée, avec vraie session serveur
+PASS chrome-desktop Synthèse des informations manquantes et capacités, plafond observation et aucune activation finale
+PASS chrome-desktop Mode accompagné sauvegardé et repris ; configuration métier strictement partagée avec le mode autonome
+PASS chrome-desktop Panne réseau injectée : erreur visible, saisie conservée, aucune écriture prétendue et nouvelle tentative réellement enregistrée
+PASS chrome-desktop Échec de progression puis reprise : aucune fausse étape mémorisée, bouton de nouvelle tentative fonctionnel
+PASS chrome-desktop Lecture PRO et isolation entre établissements maintenues dans le navigateur authentifié
+PASS chrome-desktop Aucune erreur JS ni tentative externe ; API et PostgreSQL utilisés réellement
+PASS chrome-mobile Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS chrome-mobile Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+PASS chrome-mobile Retour/navigation protègent le brouillon ; focus dans le panneau, Tab et Échap testés, abandon explicite sans écriture
+PASS chrome-mobile Deux prestations persistées avec retours distincts 21/35 jours ; modifier une valeur vérifiée exige une nouvelle confirmation
+PASS chrome-mobile Horaires hebdomadaires et fermeture sauvegardés par l’éditeur existant, sans ajouter de disponibilité externe
+PASS chrome-mobile Quatre agendas proposés ; autre agenda externe sauvegardé, copie et double saisie explicites
+PASS chrome-mobile Treize responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation
+PASS chrome-mobile Préférences de jours et quota sauvegardées et explicitement préparatoires ; règles effectives inchangées
+PASS chrome-mobile Huit domaines avec états distincts ; souhait Reputation enregistré sans activation du module
+PASS chrome-mobile Reputation A/B/C et refus réel de métriques sans date/source ; aucun appel Google
+PASS chrome-mobile Parrainage préparatoire : prestation exigée par validation serveur, aucun programme ou avantage déclenché
+PASS chrome-mobile Campagnes préparatoires : marketing imposé refusé ; préférences sûres enregistrées sans moteur E7
+PASS chrome-mobile Import existant : aperçu sans écriture, mapping/doublons/erreurs, confirmation, provenance, STOP conservé et aucun accord marketing créé
+PASS chrome-mobile Reprise après parcours import sur l’étape mémorisée, avec vraie session serveur
+PASS chrome-mobile Synthèse des informations manquantes et capacités, plafond observation et aucune activation finale
+PASS chrome-mobile Mode accompagné sauvegardé et repris ; configuration métier strictement partagée avec le mode autonome
+PASS chrome-mobile Panne réseau injectée : erreur visible, saisie conservée, aucune écriture prétendue et nouvelle tentative réellement enregistrée
+PASS chrome-mobile Échec de progression puis reprise : aucune fausse étape mémorisée, bouton de nouvelle tentative fonctionnel
+PASS chrome-mobile Lecture PRO et isolation entre établissements maintenues dans le navigateur authentifié
+PASS chrome-mobile Aucune erreur JS ni tentative externe ; API et PostgreSQL utilisés réellement
+PASS chrome-narrow Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS chrome-narrow Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+PASS chrome-narrow Retour/navigation protègent le brouillon ; focus dans le panneau, Tab et Échap testés, abandon explicite sans écriture
+PASS chrome-narrow Deux prestations persistées avec retours distincts 21/35 jours ; modifier une valeur vérifiée exige une nouvelle confirmation
+PASS chrome-narrow Horaires hebdomadaires et fermeture sauvegardés par l’éditeur existant, sans ajouter de disponibilité externe
+PASS chrome-narrow Quatre agendas proposés ; autre agenda externe sauvegardé, copie et double saisie explicites
+PASS chrome-narrow Treize responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation
+PASS chrome-narrow Préférences de jours et quota sauvegardées et explicitement préparatoires ; règles effectives inchangées
+PASS chrome-narrow Huit domaines avec états distincts ; souhait Reputation enregistré sans activation du module
+PASS chrome-narrow Reputation A/B/C et refus réel de métriques sans date/source ; aucun appel Google
+PASS chrome-narrow Parrainage préparatoire : prestation exigée par validation serveur, aucun programme ou avantage déclenché
+PASS chrome-narrow Campagnes préparatoires : marketing imposé refusé ; préférences sûres enregistrées sans moteur E7
+PASS chrome-narrow Import existant : aperçu sans écriture, mapping/doublons/erreurs, confirmation, provenance, STOP conservé et aucun accord marketing créé
+PASS chrome-narrow Reprise après parcours import sur l’étape mémorisée, avec vraie session serveur
+PASS chrome-narrow Synthèse des informations manquantes et capacités, plafond observation et aucune activation finale
+PASS chrome-narrow Mode accompagné sauvegardé et repris ; configuration métier strictement partagée avec le mode autonome
+PASS chrome-narrow Panne réseau injectée : erreur visible, saisie conservée, aucune écriture prétendue et nouvelle tentative réellement enregistrée
+PASS chrome-narrow Échec de progression puis reprise : aucune fausse étape mémorisée, bouton de nouvelle tentative fonctionnel
+PASS chrome-narrow Lecture PRO et isolation entre établissements maintenues dans le navigateur authentifié
+PASS chrome-narrow Aucune erreur JS ni tentative externe ; API et PostgreSQL utilisés réellement
+PASS webkit-desktop Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS webkit-desktop Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+webkit-desktop Focus conservé dans le panneau
+PASS webkit-mobile Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS webkit-mobile Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+webkit-mobile Focus conservé dans le panneau
+PASS webkit-narrow Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue
+PASS webkit-narrow Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite
+webkit-narrow Focus conservé dans le panneau
+ ❯ server/qa/onboarding.qa.ts (6 tests | 3 failed) 23160ms
+   ❯ Lot D — interfaces sur API et PostgreSQL réels (6)
+     × webkit-desktop 2137ms
+     × webkit-mobile 1622ms
+     × webkit-narrow 1545ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/qa/onboarding.qa.ts > Lot D — interfaces sur API et PostgreSQL réels > webkit-desktop
+ FAIL  server/qa/onboarding.qa.ts > Lot D — interfaces sur API et PostgreSQL réels > webkit-mobile
+ FAIL  server/qa/onboarding.qa.ts > Lot D — interfaces sur API et PostgreSQL réels > webkit-narrow
+AssertionError: Tous les contrôles du navigateur doivent réussir: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ server/qa/onboarding.qa.ts:16:72
+     14|         child.on('exit', resolveCode)
+     15|       })
+     16|       expect(code, 'Tous les contrôles du navigateur doivent réussir')…
+       |                                                                        ^
+     17|     } finally { await host.close() }
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  11:42:17
+   Duration  23.96s (tests 99%, import 1%)
+

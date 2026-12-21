@@ -1,0 +1,26 @@
+
+> novia-nails-demo@0.1.0 test:pilot
+> NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:56852) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56852) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+(node:56853) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56853) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+(node:56857) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56857) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+
+ Test Files  29 passed (29)
+      Tests  316 passed (316)
+   Start at  11:36:36
+   Duration  3.89s (tests 79%, import 12%, transform 9%, worker 1%)
+

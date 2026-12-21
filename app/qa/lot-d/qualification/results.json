@@ -1,0 +1,57 @@
+{
+  "head": "f3f539d16ca8abf31170df3c9376884ebbb584b9",
+  "startedAt": "2026-12-21T10:45:54.854759+00:00",
+  "checks": [
+    {
+      "task": "typecheck",
+      "exitCode": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "task": "build",
+      "exitCode": 0,
+      "log": "build.log"
+    },
+    {
+      "task": "build:pilot",
+      "exitCode": 0,
+      "log": "build-pilot.log"
+    },
+    {
+      "task": "build:server",
+      "exitCode": 0,
+      "log": "build-server.log"
+    },
+    {
+      "task": "test:pilot",
+      "exitCode": 0,
+      "log": "test-pilot.log"
+    },
+    {
+      "task": "replay-b",
+      "exitCode": 0,
+      "output": "qa/lot-d/replay-b",
+      "log": "replay-b.log"
+    },
+    {
+      "task": "replay-b1",
+      "exitCode": 0,
+      "output": "qa/lot-d/replay-b1",
+      "log": "replay-b1.log"
+    },
+    {
+      "task": "replay-c",
+      "exitCode": 0,
+      "output": "qa/lot-d/replay-c",
+      "log": "replay-c.log"
+    },
+    {
+      "task": "browser-d",
+      "exitCode": 0,
+      "checks": 120,
+      "output": "qa/lot-d/browser-final-qualified",
+      "log": "browser-d.log",
+      "note": "Sources identiques à f3f539d ; exécution avant enregistrement du commit fonctionnel."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "webkit-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 852
+  },
+  "checks": [],
+  "errors": [],
+  "external": [],
+  "screenshots": [],
+  "browserVersion": "26.0",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Entrée autonome: largeur du document\n    at width (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:32:7)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:55:5"
+}
