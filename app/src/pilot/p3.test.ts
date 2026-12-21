@@ -10,11 +10,18 @@ import { assessReadiness, completeness } from './readiness'
 import { mapRows, MAX_IMPORT_ROWS, parseCsv, planImport, summarize } from './import'
 import { narrate } from './narrative'
 import type { Customer } from '../core/types'
+import { emptySetup, type Communication } from '../config/setup'
 
 const fresh = () => createPilotProfile('pilot-001', 'Europe/Paris')
 const settings = (p: BusinessProfile) => ({ ...p.defaultSettings, voice: undefined }) as never
 const cap = (p: BusinessProfile, id: string, facts: Facts = {}) => assessReadiness(p, facts, settings(p)).find((c) => c.id === id)!
 const labels = SECTIONS.flatMap((s) => s.facts.map((f) => ({ key: f.key, label: f.label, section: s.title })))
+// D ajoute un prérequis, sans retirer les assertions P3 : ces fixtures déclarent leur responsable.
+const assigned = (p: BusinessProfile, key: Communication): BusinessProfile => {
+  const setup = emptySetup()
+  setup.sections.responsibilities[key] = { value: 'novia', status: 'verified' }
+  return { ...p, setup }
+}
 const withTemplate = (p: BusinessProfile, id: keyof BusinessProfile['templates'], status: 'estimated' | 'verified'): BusinessProfile => ({
   ...p,
   templates: { ...p.templates, [id]: { value: 'Bonjour {firstName}', status } },
@@ -42,7 +49,7 @@ describe('entreprise neuve : tout est inconnu', () => {
 
 describe('ESTIMÉ n’est jamais VÉRIFIÉ', () => {
   it('W04 : modèle estimé → bloqué avec la raison ; vérifié → prêt pour le shadow (et signalé coupé)', () => {
-    const base: BusinessProfile = { ...fresh(), rules: { ...fresh().rules, status: 'verified' } }
+    const base = assigned({ ...fresh(), rules: { ...fresh().rules, status: 'verified' } }, 'recoveryAbsence')
     const est = cap(withTemplate(base, 'W04.recovery', 'estimated'), 'W04')
     expect(est.level).toBe('BLOCKED')
     expect(est.reasons.join(' ')).toMatch(/Texte de relance après absence : estimé, à confirmer/)
@@ -52,7 +59,7 @@ describe('ESTIMÉ n’est jamais VÉRIFIÉ', () => {
   })
 
   it('SmartFill : règles et prestations vérifiées ne suffisent pas, le consentement marketing doit être connu', () => {
-    const p: BusinessProfile = { ...fresh(), smartFill: { value: { maxContacts: 3 }, status: 'verified' }, services: { ...fresh().services, status: 'verified' } }
+    const p = assigned({ ...fresh(), smartFill: { value: { maxContacts: 3 }, status: 'verified' }, services: { ...fresh().services, status: 'verified' } }, 'smartfill')
     expect(cap(p, 'smartfill').reasons.join(' ')).toMatch(/Consentement marketing des clientes : inconnu/)
     expect(cap(p, 'smartfill', { 'clients.marketingConsent': { value: 'Peut-être', status: 'estimated' } }).level).toBe('BLOCKED')
     expect(cap(p, 'smartfill', { 'clients.marketingConsent': { value: 'Aucune preuve : à recueillir', status: 'verified' } }).level).toBe('READY_FOR_SHADOW')

@@ -5,7 +5,7 @@
  *
  * Rien n'est pré-rempli : tout part « Inconnu ». « Estimé » n'est jamais traité comme « Vérifié ».
  */
-import { useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { BusinessProfile } from '../../config/profile'
 import type { Field, OpeningHours, ServiceConfig } from '../../config/schema'
@@ -13,6 +13,7 @@ import { pilotApi, type Onboarding } from '../client'
 import { pilotSession } from '../session'
 import { factOf, SECTIONS, statusText, type FactItem, type PilotStatus, type ProfileSection } from '../onboarding'
 import { completeness } from '../readiness'
+import { equalConfiguration } from '../../config/equality'
 import { ActionMsg, isOwner, Loading, OwnerOnly, PilotPage, StatusPicker, StatusTag, useAction, useLoad } from './kit'
 
 const ps = (s: string): PilotStatus => (s === 'estimated' || s === 'verified' ? s : 'unknown')
@@ -87,7 +88,7 @@ export function Preparation() {
 /* Faits libres                                                          */
 /* ------------------------------------------------------------------ */
 
-function FactEditor({ item, data, onSaved }: { item: FactItem; data: Onboarding; onSaved: () => void }) {
+export function FactEditor({ item, data, onSaved }: { item: FactItem; data: Onboarding; onSaved: () => void }) {
   const saved = factOf(data.facts, item.key)
   const [value, setValue] = useState(saved.value)
   const [status, setStatus] = useState<PilotStatus>(saved.status)
@@ -101,7 +102,7 @@ function FactEditor({ item, data, onSaved }: { item: FactItem; data: Onboarding;
         <h3>{item.label}</h3>
         <StatusTag status={saved.status} />
       </div>
-      <textarea aria-label={item.label} placeholder={item.hint ?? 'À compléter pendant le rendez-vous'} value={value} maxLength={2000} disabled={ro} onChange={(e) => setValue(e.target.value)} />
+      <textarea aria-label={item.label} placeholder={item.hint ?? 'À compléter pendant le rendez-vous'} value={value} maxLength={2000} disabled={ro} onChange={(e) => { setValue(e.target.value); if (status === 'verified') setStatus('estimated') }} />
       <StatusPicker label={item.label} value={status} onChange={setStatus} disabled={ro} />
       <input type="text" aria-label={`Note : ${item.label}`} placeholder="Note (facultative) : source, à confirmer…" value={note} maxLength={500} disabled={ro} onChange={(e) => setNote(e.target.value)} />
       {!ro && (
@@ -112,7 +113,11 @@ function FactEditor({ item, data, onSaved }: { item: FactItem; data: Onboarding;
   )
 }
 
+export const DirtyContext = createContext<((id: string, dirty: boolean) => void) | null>(null)
 function SaveRow({ dirty, busy, onSave }: { dirty: boolean; busy: boolean; onSave: () => void }) {
+  const report = useContext(DirtyContext)
+  const id = useId()
+  useEffect(() => { report?.(id, dirty); return () => report?.(id, false) }, [id, dirty, report])
   return (
     <div className="pl-row">
       <button type="button" className="btn btn--primary btn--sm" disabled={busy || !dirty} onClick={onSave}>
@@ -127,7 +132,7 @@ function SaveRow({ dirty, busy, onSave }: { dirty: boolean; busy: boolean; onSav
 /* Profil (ce que le moteur lit)                                         */
 /* ------------------------------------------------------------------ */
 
-function ProfileEditor({ section, data, onSaved }: { section: ProfileSection; data: Onboarding; onSaved: () => void }) {
+export function ProfileEditor({ section, data, onSaved }: { section: ProfileSection; data: Onboarding; onSaved: () => void }) {
   const p = data.profile
   switch (section) {
     case 'identity':
@@ -161,6 +166,8 @@ function ProfileEditor({ section, data, onSaved }: { section: ProfileSection; da
       return <RulesEditor p={p} onSaved={onSaved} />
     case 'consent':
       return <ConsentEditor p={p} onSaved={onSaved} />
+    case 'setup':
+      return null
   }
 }
 
@@ -176,25 +183,26 @@ function Block({ title, status, children }: { title: string; status: string; chi
   )
 }
 
-function useSection(section: ProfileSection, onSaved: () => void) {
+function useSection(section: ProfileSection, onSaved: () => unknown) {
   const a = useAction()
+  const [savedVersion, setSavedVersion] = useState(0)
   const save = (value: unknown) => a.run(async () => {
     await pilotApi.saveSection(section, value)
     await pilotSession()?.sync()
-    await onSaved()
+    if (await onSaved() !== false) setSavedVersion(n => n + 1)
   })
-  return { ...a, save }
+  return { ...a, save, savedVersion }
 }
 
 type TextKey = 'name' | 'artistFirstName' | 'address' | 'city' | 'phone' | 'email' | 'instagram' | 'googleReviewUrl' | 'timezone'
 const identityFields: [TextKey, string][] = [
-  ['name', 'Nom commercial'],
+  ['name', 'Nom commercial (requis)'],
   ['artistFirstName', 'Prénom de la professionnelle'],
   ['address', 'Adresse'],
   ['city', 'Ville'],
   ['phone', 'Téléphone'],
   ['email', 'E-mail'],
-  ['timezone', 'Fuseau horaire'],
+  ['timezone', 'Fuseau horaire (requis)'],
   ['instagram', 'Instagram'],
   ['googleReviewUrl', 'Google Business Profile (lien)'],
 ]
@@ -203,6 +211,7 @@ function IdentityEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => voi
   const init = () => Object.fromEntries(identityFields.map(([k]) => [k, { value: p.identity[k].value, status: ps(p.identity[k].status) }])) as Record<TextKey, Field<string>>
   const [v, setV] = useState(init)
   const s = useSection('identity', onSaved)
+  useEffect(() => setV(init()), [s.savedVersion])
   const ro = !isOwner()
   const dirty = identityFields.some(([k]) => v[k].value !== p.identity[k].value || v[k].status !== p.identity[k].status)
   return (
@@ -214,7 +223,7 @@ function IdentityEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => voi
             <span className="pl-row pl-row--between">
               {label} <StatusTag status={p.identity[k].status} />
             </span>
-            <input type="text" value={v[k].value} disabled={ro} onChange={(e) => setV({ ...v, [k]: { ...v[k], value: e.target.value } })} />
+            <input type="text" aria-label={label} value={v[k].value} disabled={ro} onChange={(e) => setV({ ...v, [k]: { value: e.target.value, status: v[k].status === 'verified' ? 'estimated' : v[k].status } })} />
           </label>
           <StatusPicker label={label} value={v[k].status as PilotStatus} disabled={ro} onChange={(st) => setV({ ...v, [k]: { ...v[k], status: st } })} />
         </div>
@@ -238,15 +247,17 @@ function ServicesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => voi
   const [items, setItems] = useState<ServiceConfig[]>(p.services.items)
   const [status, setStatus] = useState<PilotStatus>(ps(p.services.status))
   const s = useSection('services', onSaved)
+  useEffect(() => { setItems(p.services.items); setStatus(ps(p.services.status)) }, [s.savedVersion])
   const ro = !isOwner()
-  const dirty = status !== p.services.status || JSON.stringify(items) !== JSON.stringify(p.services.items)
-  const set = (i: number, patch: Partial<ServiceConfig>) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  const dirty = status !== p.services.status || !equalConfiguration(items, p.services.items)
+  const set = (i: number, patch: Partial<ServiceConfig>) => { setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x))); if (status === 'verified') setStatus('estimated') }
   const num = (v: string) => (v === '' ? NaN : Number(v))
   const add = () => {
+    if (status === 'verified') setStatus('estimated')
     const ids = new Set(items.map((x) => x.id))
     let id = `prestation-${items.length + 1}`
     while (ids.has(id)) id = `${id}-b`
-    setItems([...items, { id, name: '', description: '', durationMin: 60, price: 0, deposit: 0, category: 'pose', returnRecommendedAfterDays: null, active: true, bookableOnline: false, coverImageId: '' }])
+    setItems([...items, { id, name: '', description: '', durationMin: NaN, price: NaN, deposit: 0, category: 'pose', returnRecommendedAfterDays: null, active: true, bookableOnline: false, coverImageId: '' }])
   }
   return (
     <Block title="Prestations" status={p.services.status}>
@@ -286,11 +297,17 @@ function ServicesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => voi
               />
             </label>
           </div>
+          <details><summary>Fréquence, ressources et conditions à préparer</summary><p className="pl-msg">Le retour conseillé ci-dessus est lu par la suggestion existante. Les paramètres suivants préparent les futurs parcours ; aucune relance ou allocation de ressources n’est appliquée automatiquement.</p>
+            <label className="pl-label">Fréquence habituelle de renouvellement (jours, facultatif)<input type="number" min={1} max={365} value={x.preparation?.typicalRenewalDays ?? ''} disabled={ro} onChange={e => set(i, { preparation: { typicalRenewalDays: e.target.value === '' ? null : Number(e.target.value), bookingLeadDays: x.preparation?.bookingLeadDays ?? null, resources: x.preparation?.resources ?? '', conditions: x.preparation?.conditions ?? '' } })} /></label>
+            <label className="pl-label">Anticipation recommandée pour réserver (jours, facultatif)<input type="number" min={1} max={365} value={x.preparation?.bookingLeadDays ?? ''} disabled={ro} onChange={e => set(i, { preparation: { typicalRenewalDays: x.preparation?.typicalRenewalDays ?? null, bookingLeadDays: e.target.value === '' ? null : Number(e.target.value), resources: x.preparation?.resources ?? '', conditions: x.preparation?.conditions ?? '' } })} /></label>
+            <label className="pl-label">Ressources nécessaires (préparatoire)<input type="text" maxLength={500} value={x.preparation?.resources ?? ''} disabled={ro} onChange={e => set(i, { preparation: { typicalRenewalDays: x.preparation?.typicalRenewalDays ?? null, bookingLeadDays: x.preparation?.bookingLeadDays ?? null, resources: e.target.value, conditions: x.preparation?.conditions ?? '' } })} /></label>
+            <label className="pl-label">Conditions particulières (préparatoire)<textarea maxLength={1000} value={x.preparation?.conditions ?? ''} disabled={ro} onChange={e => set(i, { preparation: { typicalRenewalDays: x.preparation?.typicalRenewalDays ?? null, bookingLeadDays: x.preparation?.bookingLeadDays ?? null, resources: x.preparation?.resources ?? '', conditions: e.target.value } })} /></label>
+          </details>
           <label className="pl-check">
             <input type="checkbox" checked={x.bookableOnline === true} disabled={ro} onChange={(e) => set(i, { bookableOnline: e.target.checked })} /> Réservable en ligne
           </label>
           {!ro && (
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => setItems(items.filter((_, j) => j !== i))}>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setItems(items.filter((_, j) => j !== i)); if (status === 'verified') setStatus('estimated') }}>
               Retirer cette prestation
             </button>
           )}
@@ -324,12 +341,15 @@ function HoursEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
   const [breaks, setBreaks] = useState(p.breaks.value)
   const [bStatus, setBStatus] = useState<PilotStatus>(ps(p.breaks.status))
   const s = useSection('hours', onSaved)
+  useEffect(() => { setHours(p.identity.openingHours.value); setHStatus(ps(p.identity.openingHours.status)); setBreaks(p.breaks.value); setBStatus(ps(p.breaks.status)) }, [s.savedVersion])
+  const editHours = (next: OpeningHours) => { setHours(next); if (hStatus === 'verified') setHStatus('estimated') }
+  const editBreaks = (next: typeof breaks) => { setBreaks(next); if (bStatus === 'verified') setBStatus('estimated') }
   const ro = !isOwner()
   const dirty =
     hStatus !== p.identity.openingHours.status ||
     bStatus !== p.breaks.status ||
-    JSON.stringify(hours) !== JSON.stringify(p.identity.openingHours.value) ||
-    JSON.stringify(breaks) !== JSON.stringify(p.breaks.value)
+    !equalConfiguration(hours, p.identity.openingHours.value) ||
+    !equalConfiguration(breaks, p.breaks.value)
   return (
     <Block title="Horaires d’ouverture et pauses" status={p.identity.openingHours.status}>
       {DAYS.map(([d, label]) => {
@@ -337,13 +357,13 @@ function HoursEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
         return (
           <div key={d} className="pl-row">
             <label className="pl-check" style={{ minWidth: 120 }}>
-              <input type="checkbox" checked={!!h} disabled={ro} onChange={(e) => setHours({ ...hours, [d]: e.target.checked ? { open: '09:00', close: '18:00' } : null })} />
+              <input type="checkbox" checked={!!h} disabled={ro} onChange={(e) => editHours({ ...hours, [d]: e.target.checked ? { open: '09:00', close: '18:00' } : null })} />
               {label}
             </label>
             {h ? (
               <>
-                <input type="time" aria-label={`${label} : ouverture`} style={{ width: 120 }} value={h.open} disabled={ro} onChange={(e) => setHours({ ...hours, [d]: { ...h, open: e.target.value } })} />
-                <input type="time" aria-label={`${label} : fermeture`} style={{ width: 120 }} value={h.close} disabled={ro} onChange={(e) => setHours({ ...hours, [d]: { ...h, close: e.target.value } })} />
+                <input type="time" aria-label={`${label} : ouverture`} style={{ width: 120 }} value={h.open} disabled={ro} onChange={(e) => editHours({ ...hours, [d]: { ...h, open: e.target.value } })} />
+                <input type="time" aria-label={`${label} : fermeture`} style={{ width: 120 }} value={h.close} disabled={ro} onChange={(e) => editHours({ ...hours, [d]: { ...h, close: e.target.value } })} />
               </>
             ) : (
               <span className="pl-msg">Fermé</span>
@@ -355,24 +375,24 @@ function HoursEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
       <h3>Pauses</h3>
       {breaks.map((b, i) => (
         <div key={i} className="pl-row">
-          <select aria-label="Jour de la pause" style={{ width: 130 }} value={b.weekday} disabled={ro} onChange={(e) => setBreaks(breaks.map((x, j) => (j === i ? { ...x, weekday: Number(e.target.value) } : x)))}>
+          <select aria-label="Jour de la pause" style={{ width: 130 }} value={b.weekday} disabled={ro} onChange={(e) => editBreaks(breaks.map((x, j) => (j === i ? { ...x, weekday: Number(e.target.value) } : x)))}>
             {DAYS.map(([d, l]) => (
               <option key={d} value={d}>
                 {l}
               </option>
             ))}
           </select>
-          <input type="time" aria-label="Début de la pause" style={{ width: 120 }} value={b.start} disabled={ro} onChange={(e) => setBreaks(breaks.map((x, j) => (j === i ? { ...x, start: e.target.value } : x)))} />
-          <input type="time" aria-label="Fin de la pause" style={{ width: 120 }} value={b.end} disabled={ro} onChange={(e) => setBreaks(breaks.map((x, j) => (j === i ? { ...x, end: e.target.value } : x)))} />
+          <input type="time" aria-label="Début de la pause" style={{ width: 120 }} value={b.start} disabled={ro} onChange={(e) => editBreaks(breaks.map((x, j) => (j === i ? { ...x, start: e.target.value } : x)))} />
+          <input type="time" aria-label="Fin de la pause" style={{ width: 120 }} value={b.end} disabled={ro} onChange={(e) => editBreaks(breaks.map((x, j) => (j === i ? { ...x, end: e.target.value } : x)))} />
           {!ro && (
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => setBreaks(breaks.filter((_, j) => j !== i))}>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => editBreaks(breaks.filter((_, j) => j !== i))}>
               Retirer
             </button>
           )}
         </div>
       ))}
       {!ro && (
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => setBreaks([...breaks, { weekday: 1, start: '12:00', end: '13:00' }])}>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={() => editBreaks([...breaks, { weekday: 1, start: '12:00', end: '13:00' }])}>
           Ajouter une pause
         </button>
       )}
@@ -400,15 +420,16 @@ function NumbersEditor<T extends object>({
   const [value, setValue] = useState<T>(field.value)
   const [status, setStatus] = useState<PilotStatus>(ps(field.status))
   const s = useSection(section, onSaved)
+  useEffect(() => { setValue(field.value); setStatus(ps(field.status)) }, [s.savedVersion])
   const ro = !isOwner()
-  const dirty = status !== field.status || JSON.stringify(value) !== JSON.stringify(field.value)
+  const dirty = status !== field.status || !equalConfiguration(value, field.value)
   return (
     <Block title={title} status={field.status}>
       <div className="pl-fields">
         {inputs.map(([k, label]) => (
           <label key={k} className="pl-label">
             {label}
-            <input type="number" min={0} value={String((value as Record<string, unknown>)[k] ?? '')} disabled={ro} onChange={(e) => setValue({ ...value, [k]: Number(e.target.value) })} />
+            <input type="number" min={0} value={String((value as Record<string, unknown>)[k] ?? '')} disabled={ro} onChange={(e) => { setValue({ ...value, [k]: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} />
           </label>
         ))}
       </div>
@@ -420,28 +441,30 @@ function NumbersEditor<T extends object>({
 }
 
 function ScheduleEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }) {
-  const [authority, setAuthority] = useState<Field<'planity' | 'novia'>>({ ...p.schedule.authority, status: ps(p.schedule.authority.status) })
+  const [authority, setAuthority] = useState<BusinessProfile['schedule']['authority']>({ ...p.schedule.authority, status: ps(p.schedule.authority.status) })
   const [reminders, setReminders] = useState<Field<boolean>>({ ...p.schedule.externalReminders, status: ps(p.schedule.externalReminders.status) })
   const s = useSection('schedule', onSaved)
+  useEffect(() => { setAuthority({ ...p.schedule.authority, status: ps(p.schedule.authority.status) }); setReminders({ ...p.schedule.externalReminders, status: ps(p.schedule.externalReminders.status) }) }, [s.savedVersion])
   const ro = !isOwner()
-  const dirty = JSON.stringify([authority, reminders]) !== JSON.stringify([p.schedule.authority, p.schedule.externalReminders])
+  const dirty = !equalConfiguration([authority, reminders], [p.schedule.authority, p.schedule.externalReminders])
   return (
     <Block title="Agenda de référence" status={p.schedule.authority.status}>
       <p className="pl-msg">
-        Scénario A : Planity reste l’agenda qui fait foi. NOVIA n’en garde qu’une copie observée (RDV saisis ou importés) et n’affiche aucun créneau comme
-        disponible.
+        Un seul agenda fait foi. Avec Planity, un autre agenda externe ou un agenda manuel, NOVIA observe des copies saisies ou importées : aucune synchronisation ni disponibilité réelle n’est garantie. La double saisie reste nécessaire tant qu’une intégration n’est pas qualifiée.
       </p>
       <label className="pl-label">
         Qui fait foi pour l’agenda ?
-        <select value={authority.value} disabled={ro} onChange={(e) => setAuthority({ ...authority, value: e.target.value as 'planity' | 'novia' })}>
-          <option value="planity">Planity (agenda observé dans NOVIA)</option>
+        <select aria-label="Qui fait foi pour l’agenda ?" value={authority.value} disabled={ro} onChange={(e) => setAuthority({ value: e.target.value as typeof authority.value, status: authority.status === 'verified' ? 'estimated' : authority.status })}>
+          <option value="planity">Planity</option>
+          <option value="external">Autre agenda externe</option>
+          <option value="paper">Agenda manuel</option>
           <option value="novia">NOVIA</option>
         </select>
       </label>
       <StatusPicker label="Agenda de référence" value={authority.status as PilotStatus} onChange={(st) => setAuthority({ ...authority, status: st })} disabled={ro} />
       <label className="pl-label">
         L’agenda envoie-t-il déjà des rappels aux clientes ?
-        <select value={reminders.value ? 'oui' : 'non'} disabled={ro} onChange={(e) => setReminders({ ...reminders, value: e.target.value === 'oui' })}>
+        <select aria-label="L’agenda envoie-t-il déjà des rappels aux clientes ?" value={reminders.value ? 'oui' : 'non'} disabled={ro} onChange={(e) => setReminders({ value: e.target.value === 'oui', status: reminders.status === 'verified' ? 'estimated' : reminders.status })}>
           <option value="non">Non</option>
           <option value="oui">Oui (NOVIA n’en ajoute pas)</option>
         </select>
@@ -457,17 +480,18 @@ function CancellationEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () =>
   const [value, setValue] = useState(p.cancellation.value)
   const [status, setStatus] = useState<PilotStatus>(ps(p.cancellation.status))
   const s = useSection('cancellation', onSaved)
+  useEffect(() => { setValue(p.cancellation.value); setStatus(ps(p.cancellation.status)) }, [s.savedVersion])
   const ro = !isOwner()
-  const dirty = status !== p.cancellation.status || JSON.stringify(value) !== JSON.stringify(p.cancellation.value)
+  const dirty = status !== p.cancellation.status || !equalConfiguration(value, p.cancellation.value)
   return (
     <Block title="Politique d’annulation" status={p.cancellation.status}>
       <label className="pl-label">
         Annulation sans frais jusqu’à (heures avant)
-        <input type="number" min={0} value={value.freeCancellationHours} disabled={ro} onChange={(e) => setValue({ ...value, freeCancellationHours: Number(e.target.value) })} />
+        <input type="number" min={0} value={value.freeCancellationHours} disabled={ro} onChange={(e) => { setValue({ ...value, freeCancellationHours: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} />
       </label>
       <label className="pl-label">
         Texte de la politique
-        <textarea value={value.text} maxLength={600} disabled={ro} onChange={(e) => setValue({ ...value, text: e.target.value })} />
+        <textarea value={value.text} maxLength={600} disabled={ro} onChange={(e) => { setValue({ ...value, text: e.target.value }); if (status === 'verified') setStatus('estimated') }} />
       </label>
       <StatusPicker label="Politique d’annulation" value={status} onChange={setStatus} disabled={ro} />
       {!ro && <SaveRow dirty={dirty} busy={s.busy} onSave={() => s.save({ value, status })} />}
@@ -480,12 +504,13 @@ function ConsentEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void
   const [text, setText] = useState(p.consent.value.marketingOptInText)
   const [status, setStatus] = useState<PilotStatus>(ps(p.consent.status))
   const s = useSection('consent', onSaved)
+  useEffect(() => { setText(p.consent.value.marketingOptInText); setStatus(ps(p.consent.status)) }, [s.savedVersion])
   const ro = !isOwner()
   const dirty = status !== p.consent.status || text !== p.consent.value.marketingOptInText
   return (
     <Block title="Texte de la case de consentement marketing" status={p.consent.status}>
       <p className="pl-msg">Ce texte servira de preuve quand une cliente accepte de recevoir des offres. Il ne crée aucun consentement à lui seul.</p>
-      <textarea value={text} maxLength={600} disabled={ro} onChange={(e) => setText(e.target.value)} />
+      <textarea value={text} maxLength={600} disabled={ro} onChange={(e) => { setText(e.target.value); if (status === 'verified') setStatus('estimated') }} />
       <StatusPicker label="Texte de consentement" value={status} onChange={setStatus} disabled={ro} />
       {!ro && <SaveRow dirty={dirty} busy={s.busy} onSave={() => s.save({ value: { marketingOptInText: text }, status })} />}
       <ActionMsg msg={s.msg} />
@@ -501,6 +526,7 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
   const [w03, setW03] = useState(r.w03)
   const [w04, setW04] = useState(r.w04)
   const s = useSection('rules', onSaved)
+  useEffect(() => { setStatus(ps(r.status)); setWin(r.sendWindow); setRem(r.w02.remindersHoursBefore.join(', ')); setW03(r.w03); setW04(r.w04) }, [s.savedVersion])
   const ro = !isOwner()
   const reminders = rem
     .split(/[,; ]+/)
@@ -508,17 +534,17 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
     .map(Number)
   const dirty =
     status !== r.status ||
-    JSON.stringify([win, w03, w04]) !== JSON.stringify([r.sendWindow, r.w03, r.w04]) ||
+    !equalConfiguration([win, w03, w04], [r.sendWindow, r.w03, r.w04]) ||
     reminders.join(',') !== r.w02.remindersHoursBefore.join(',')
   const pair = (label: string, v: { waitBeforeRecoveryHours: number; lastFollowUpDelayHours: number }, set: (x: typeof v) => void) => (
     <div className="pl-fields">
       <label className="pl-label">
         {label} : attente avant relance (h)
-        <input type="number" min={0} value={v.waitBeforeRecoveryHours} disabled={ro} onChange={(e) => set({ ...v, waitBeforeRecoveryHours: Number(e.target.value) })} />
+        <input type="number" min={0} value={v.waitBeforeRecoveryHours} disabled={ro} onChange={(e) => { set({ ...v, waitBeforeRecoveryHours: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} />
       </label>
       <label className="pl-label">
         {label} : délai de la dernière relance (h)
-        <input type="number" min={1} value={v.lastFollowUpDelayHours} disabled={ro} onChange={(e) => set({ ...v, lastFollowUpDelayHours: Number(e.target.value) })} />
+        <input type="number" min={1} value={v.lastFollowUpDelayHours} disabled={ro} onChange={(e) => { set({ ...v, lastFollowUpDelayHours: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} />
       </label>
     </div>
   )
@@ -527,16 +553,16 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
       <div className="pl-fields">
         <label className="pl-label">
           Plage d’envoi : début
-          <input type="time" value={win.start} disabled={ro} onChange={(e) => setWin({ ...win, start: e.target.value })} />
+          <input type="time" value={win.start} disabled={ro} onChange={(e) => { setWin({ ...win, start: e.target.value }); if (status === 'verified') setStatus('estimated') }} />
         </label>
         <label className="pl-label">
           Plage d’envoi : fin
-          <input type="time" value={win.end} disabled={ro} onChange={(e) => setWin({ ...win, end: e.target.value })} />
+          <input type="time" value={win.end} disabled={ro} onChange={(e) => { setWin({ ...win, end: e.target.value }); if (status === 'verified') setStatus('estimated') }} />
         </label>
       </div>
       <label className="pl-label">
         Rappels de RDV : heures avant (ex. 48, 24)
-        <input type="text" inputMode="numeric" value={rem} disabled={ro} onChange={(e) => setRem(e.target.value)} />
+        <input type="text" inputMode="numeric" value={rem} disabled={ro} onChange={(e) => { setRem(e.target.value); if (status === 'verified') setStatus('estimated') }} />
       </label>
       {pair('Annulation (W03)', w03, setW03)}
       {pair('Absence (W04)', w04, setW04)}

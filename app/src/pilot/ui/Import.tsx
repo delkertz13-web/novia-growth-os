@@ -118,7 +118,7 @@ export function Import() {
           </div>
           <label className="pl-label">
             Provenance du fichier (obligatoire)
-            <select value={source} disabled={a.busy} onChange={(e) => { setServer(null); setSource(e.target.value as ImportSource | '') }}>
+            <select aria-label="Provenance du fichier (obligatoire)" value={source} disabled={a.busy} onChange={(e) => { setServer(null); setSource(e.target.value as ImportSource | '') }}>
               <option value="">Choisir…</option>
               <option value="PLANITY_EXPORT">Export Planity (fait par la pro)</option>
               <option value="IMPORT">Autre fichier (tableur, carnet…)</option>

@@ -32,8 +32,8 @@ export function agendaEvidence(profile: BusinessProfile, simulated: boolean) {
   const known = usable(profile.schedule.authority.status, simulated)
   return {
     known,
-    name: known ? profile.schedule.authority.value === 'planity' ? 'Planity' : 'NOVIA' : 'À confirmer',
-    observed: known && profile.schedule.authority.value === 'planity',
+    name: known ? ({ planity: 'Planity', external: 'Autre agenda externe', paper: 'Agenda manuel', novia: 'NOVIA' })[profile.schedule.authority.value] : 'À confirmer',
+    observed: known && profile.schedule.authority.value !== 'novia',
     freshness: simulated ? 'Scénario fixe et fictif' : known && profile.schedule.authority.value === 'novia' ? 'Données NOVIA ; vérifier les dernières déclarations' : 'Fraîcheur de l’agenda externe non renseignée',
     reminders: usable(profile.schedule.externalReminders.status, simulated)
       ? profile.schedule.externalReminders.value ? 'Agenda existant : déjà pris en charge' : 'NOVIA : à vérifier dans les réglages'

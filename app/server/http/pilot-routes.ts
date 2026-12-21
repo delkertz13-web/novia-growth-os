@@ -170,6 +170,7 @@ async function readOnboarding(app: NoviaApp, b: string) {
     templateMeta: TEMPLATE_META,
     faq: await listFaq(u.sql, b),
     settings: u.state().settings,
+    profileMeta: await u.sql.query('select updated_at, updated_by from business_profiles where business_id = $1', [b]).then(r => ({ updatedAt: new Date(r.rows[0].updated_at).toISOString(), updatedBy: r.rows[0].updated_by })),
   })).then((r) => r.value)
 }
 

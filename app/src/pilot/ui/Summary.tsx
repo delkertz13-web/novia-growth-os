@@ -67,9 +67,9 @@ export function Summary() {
           </ul>
         </section>
         <section className="pl-card">
-          <h3>Planity (scénario A)</h3>
+          <h3>Agenda de référence</h3>
           <p className="pl-msg">
-            Agenda de référence : {p.schedule.authority.value === 'planity' ? 'Planity (NOVIA observe)' : 'NOVIA'} <StatusTag status={p.schedule.authority.status} /> · Rappels
+            Agenda de référence : {({ planity: 'Planity (copie observée)', external: 'Autre agenda externe (copie observée)', paper: 'Agenda manuel (copie observée)', novia: 'NOVIA' })[p.schedule.authority.value]} <StatusTag status={p.schedule.authority.status} /> · Rappels
             de l’agenda : {p.schedule.externalReminders.value ? 'oui' : 'non'} <StatusTag status={p.schedule.externalReminders.status} />
           </p>
           {factBlock('planity')}

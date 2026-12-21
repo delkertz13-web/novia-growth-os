@@ -13,6 +13,7 @@
 import type { BusinessProfile } from '../config/profile'
 import type { DataStatus, Field, OpeningHours, ServiceCategory, ServiceConfig } from '../config/schema'
 import { isValidTimeZone } from '../core/time'
+import { patchSetup } from '../config/setup'
 
 /** statuts permis dans un profil pilote (jamais « demo ») */
 export const PILOT_STATUSES = ['unknown', 'estimated', 'verified'] as const
@@ -43,7 +44,7 @@ export interface OnboardingSection {
   facts: FactItem[]
 }
 
-export type ProfileSection = 'identity' | 'services' | 'hours' | 'booking' | 'schedule' | 'cancellation' | 'rules' | 'smartFill' | 'consent'
+export type ProfileSection = 'identity' | 'services' | 'hours' | 'booking' | 'schedule' | 'cancellation' | 'rules' | 'smartFill' | 'consent' | 'setup'
 
 export const SECTIONS: OnboardingSection[] = [
   { id: 'identite', title: 'Identité', profile: ['identity'], facts: [] },
@@ -195,6 +196,10 @@ function validService(s: unknown): ServiceConfig {
   if (!num(o.price, 0, 10_000) || !num(o.durationMin, 5, 600) || !num(o.deposit ?? 0, 0, 10_000)) throw new OnboardingError(`Prestation « ${o.name} » : prix, durée ou acompte invalide.`)
   if (o.returnRecommendedAfterDays !== null && !num(o.returnRecommendedAfterDays, 1, 365)) throw new OnboardingError(`Prestation « ${o.name} » : retour recommandé invalide.`)
   if (o.bufferMin !== undefined && !num(o.bufferMin, 0, 240)) throw new OnboardingError(`Prestation « ${o.name} » : battement invalide.`)
+  if (o.preparation) {
+    const x = o.preparation
+    if (![x.typicalRenewalDays, x.bookingLeadDays].every(n => n === null || Number.isInteger(n) && num(n, 1, 365)) || !str(x.resources, 500) || !str(x.conditions, 1000)) throw new OnboardingError('Fréquence, anticipation ou ressources de la prestation invalides.')
+  }
   return {
     id: o.id,
     name: o.name.trim(),
@@ -208,6 +213,7 @@ function validService(s: unknown): ServiceConfig {
     bookableOnline: o.bookableOnline === true,
     ...(o.bufferMin !== undefined ? { bufferMin: o.bufferMin } : {}),
     coverImageId: '',
+    ...(o.preparation ? { preparation: { ...o.preparation } } : {}),
   }
 }
 
@@ -219,6 +225,8 @@ export function applyProfileSection(p: BusinessProfile, section: ProfileSection,
   const v = value as Record<string, unknown>
   if (!v || typeof v !== 'object') throw new OnboardingError('Section invalide.')
   switch (section) {
+    case 'setup':
+      return { ...p, setup: patchSetup(p.setup, value) }
     case 'identity': {
       const tz = field<string>(v.timezone, (x) => typeof x === 'string' && isValidTimeZone(x), 'Fuseau horaire')
       return {
@@ -268,7 +276,7 @@ export function applyProfileSection(p: BusinessProfile, section: ProfileSection,
       return {
         ...p,
         schedule: {
-          authority: field<'planity' | 'novia'>(v.authority, (x) => x === 'planity' || x === 'novia', 'Agenda de référence'),
+          authority: field<BusinessProfile['schedule']['authority']['value']>(v.authority, (x) => ['planity', 'external', 'paper', 'novia'].includes(String(x)), 'Agenda de référence'),
           externalReminders: field<boolean>(v.externalReminders, (x) => typeof x === 'boolean', 'Rappels envoyés par l’agenda'),
         },
       }
@@ -306,7 +314,7 @@ export function applyProfileSection(p: BusinessProfile, section: ProfileSection,
   }
 }
 
-export const PROFILE_SECTIONS: ProfileSection[] = ['identity', 'services', 'hours', 'booking', 'schedule', 'cancellation', 'rules', 'smartFill', 'consent']
+export const PROFILE_SECTIONS: ProfileSection[] = ['identity', 'services', 'hours', 'booking', 'schedule', 'cancellation', 'rules', 'smartFill', 'consent', 'setup']
 
 /** Toutes les valeurs du profil et leur statut, à plat (pour le résumé et la readiness). */
 export interface ProfileItem {

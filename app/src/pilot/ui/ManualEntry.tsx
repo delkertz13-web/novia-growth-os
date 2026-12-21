@@ -44,8 +44,8 @@ export function ManualEntry() {
   return (
     <PilotPage title="Saisies manuelles">
       <p className="pl-banner">
-        {authority === 'planity'
-          ? 'Agenda observé : recopiez les RDV tels qu’ils sont dans Planity. Planity fait foi ; NOVIA ne propose aucun créneau comme disponible.'
+        {authority !== 'novia'
+          ? 'Agenda observé : recopiez les rendez-vous de votre agenda de référence. Ces données ne prouvent pas une disponibilité réelle ; NOVIA ne propose aucun créneau externe comme disponible.'
           : 'Agenda NOVIA : les RDV saisis ici font partie de l’agenda.'}
       </p>
       <div className="pl-grid" style={{ marginTop: 12 }}>

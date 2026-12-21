@@ -1,5 +1,5 @@
 /** Petits composants partagés des écrans de préparation du pilote. */
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Icon } from '../../ui/Icon'
 import { PILOT_STATUSES, statusText, type PilotStatus } from '../onboarding'
@@ -9,18 +9,19 @@ import './pilot.css'
 export const isOwner = () => pilotApi.role() === 'OWNER'
 
 const links: [string, string][] = [
+  ['/pro/configuration', 'Mon établissement'],
   ['/pro/pilote', 'Pilote'],
-  ['/pro/pilote/preparation', 'Préparation'],
-  ['/pro/pilote/readiness', 'Readiness'],
+  ['/pro/pilote/preparation', 'Fiche détaillée'],
+  ['/pro/pilote/readiness', 'Capacités'],
   ['/pro/pilote/messages', 'Messages'],
   ['/pro/pilote/faq', 'FAQ'],
-  ['/pro/pilote/shadow', 'Shadow'],
+  ['/pro/pilote/shadow', 'Observation'],
   ['/pro/pilote/saisie', 'Saisie'],
   ['/pro/pilote/import', 'Import'],
   ['/pro/pilote/resume', 'Résumé'],
 ]
 
-export function PilotPage({ title, eyebrow = 'Pilote · préparation', children, back = '/pro/novia' }: { title: string; eyebrow?: string; children: ReactNode; back?: string }) {
+export function PilotPage({ title, eyebrow = 'Pilote · préparation', children, back = '/pro/novia', navigation = true }: { title: string; eyebrow?: string; children: ReactNode; back?: string; navigation?: boolean }) {
   return (
     <main className="wrap page pl">
       <header className="p-head">
@@ -32,13 +33,13 @@ export function PilotPage({ title, eyebrow = 'Pilote · préparation', children,
           <h1 className="display">{title}</h1>
         </div>
       </header>
-      <nav className="pl-nav pl-noprint" aria-label="Préparation du pilote">
+      {navigation && <nav className="pl-nav pl-noprint" aria-label="Préparation du pilote">
         {links.map(([to, label]) => (
           <NavLink key={to} to={to} end className={({ isActive }) => `chip chip--sm ${isActive ? 'is-active' : ''}`}>
             {label}
           </NavLink>
         ))}
-      </nav>
+      </nav>}
       {children}
     </main>
   )
@@ -70,8 +71,10 @@ export function useLoad<T>(load: () => Promise<T>) {
     try {
       setData(await load())
       setError('')
+      return true
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur inattendue.')
+      return false
     }
   }, [])
   useEffect(() => {
@@ -82,9 +85,12 @@ export function useLoad<T>(load: () => Promise<T>) {
 
 /** Action d'enregistrement : occupé, message d'erreur ou de succès. */
 export function useAction() {
+  const lock = useRef(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const run = async <T,>(work: () => Promise<T>, okText: string | ((v: T) => string) = 'Enregistré.') => {
+    if (lock.current) return false
+    lock.current = true
     setBusy(true)
     setMsg(null)
     try {
@@ -95,6 +101,7 @@ export function useAction() {
       setMsg({ ok: false, text: e instanceof Error ? e.message : 'Erreur inattendue.' })
       return false
     } finally {
+      lock.current = false
       setBusy(false)
     }
   }

@@ -10,11 +10,13 @@ import { cancellationPolicy, faq, gallery, reviews, serviceForCategory } from '.
 import { approvedAnswers, defaultSettings, sensitiveKeywords } from './novia'
 import { rules } from './rules'
 import { services, servicesStatus } from './services'
+import { emptySetup, COMMUNICATIONS } from '../../config/setup'
 
 export const DEMO_BUSINESS_ID = 'demo-novia-nails'
 
 export const demoProfile: BusinessProfile = {
   businessId: DEMO_BUSINESS_ID,
+  setup: { ...emptySetup(), sections: { ...emptySetup().sections, responsibilities: Object.fromEntries(COMMUNICATIONS.map(([key]) => [key, demo('novia')])) } },
   identity: business,
   services: { status: servicesStatus, items: services },
   // la démonstration simule un salon dont NOVIA tient l'agenda

@@ -11,6 +11,7 @@
  */
 import { usable, type BusinessProfile, type TemplateId } from './profile'
 import type { DataStatus } from './schema'
+import { COMMUNICATIONS, type Communication } from './setup'
 
 export type Capability = 'booking_online' | 'W02.confirmation' | 'W02.reschedule' | 'W02.reminder' | 'W03' | 'W04' | 'smartfill' | 'faq'
 
@@ -36,7 +37,7 @@ const templateLabels: Record<TemplateId, string> = {
 }
 const tpl = (p: BusinessProfile, id: TemplateId): Requirement => ({ label: templateLabels[id], status: p.templates[id].status })
 
-export function requirementsFor(p: BusinessProfile, cap: Capability): Requirement[] {
+function baseRequirements(p: BusinessProfile, cap: Capability): Requirement[] {
   const name: Requirement = { label: 'Nom commercial', status: p.identity.name.status }
   const rules: Requirement = { label: 'Règles de messages (délais, plage d’envoi)', status: p.rules.status }
   switch (cap) {
@@ -46,7 +47,7 @@ export function requirementsFor(p: BusinessProfile, cap: Capability): Requiremen
           label: 'Agenda de référence',
           status: p.schedule.authority.status,
           valueOk: p.schedule.authority.value === 'novia',
-          valueReason: 'Planity fait foi pour l’agenda : NOVIA n’affiche aucun créneau comme disponible.',
+          valueReason: p.schedule.authority.value === 'planity' ? 'Planity fait foi pour l’agenda : NOVIA n’affiche aucun créneau comme disponible.' : 'Un agenda externe ou manuel fait foi : NOVIA n’affiche aucun créneau comme disponible.',
         },
         { label: 'Horaires d’ouverture', status: p.identity.openingHours.status },
         { label: 'Pauses et fermetures', status: p.breaks.status },
@@ -81,6 +82,25 @@ export function requirementsFor(p: BusinessProfile, cap: Capability): Requiremen
     case 'faq':
       return [{ label: 'Réponses approuvées (FAQ)', status: p.approvedAnswers.status }]
   }
+}
+
+export const COMMUNICATION_CAPABILITY: Partial<Record<Capability, Communication>> = {
+  'W02.confirmation': 'booking', 'W02.reminder': 'reminder', 'W02.reschedule': 'change',
+  W03: 'recoveryCancellation', W04: 'recoveryAbsence', smartfill: 'smartfill',
+}
+
+/** D : la même responsabilité est relue par le moteur avant chaque message et par la préparation. */
+export function requirementsFor(p: BusinessProfile, cap: Capability): Requirement[] {
+  const reqs = baseRequirements(p, cap)
+  const key = COMMUNICATION_CAPABILITY[cap]
+  if (!key) return reqs
+  const field = p.setup?.sections?.responsibilities?.[key]
+  return [...reqs, {
+    label: `Responsabilité : ${COMMUNICATIONS.find(c => c[0] === key)![1]}`,
+    status: field?.status ?? 'unknown',
+    valueOk: field?.value === 'novia',
+    valueReason: 'NOVIA n’est pas le responsable vérifié de cette communication : aucune initiative NOVIA (risque de doublon).',
+  }]
 }
 
 /** Exigence remplie ? (en simulation, une valeur de démonstration suffit) */

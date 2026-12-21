@@ -8,6 +8,7 @@ import { api } from './api'
 import type { ImportRow, ImportSource, PlannedRow } from './import'
 import type { Fact, Facts, PilotStatus, ProfileSection } from './onboarding'
 import { pilotSession } from './session'
+import type { SetupSection } from '../config/setup'
 
 export interface TemplateRow {
   key: TemplateId
@@ -43,6 +44,7 @@ export interface Onboarding {
   templateMeta: Record<TemplateId, { workflow: string; purpose: string; label: string; variables: string[] }>
   faq: FaqRow[]
   settings: NoviaSettings
+  profileMeta?: { updatedAt: string; updatedBy: string }
 }
 
 export type Verdict = 'AGREE' | 'DISAGREE' | 'UNSURE'
@@ -89,6 +91,7 @@ export const pilotApi = {
   onboarding: () => api<Onboarding>(`${base()}/onboarding`),
   saveFact: (key: string, fact: Pick<Fact, 'value' | 'status' | 'note'>) => api<{ fact: Fact }>(`${base()}/onboarding/facts/${encodeURIComponent(key)}`, { method: 'PUT', body: fact }),
   saveSection: (section: ProfileSection, value: unknown) => api<{ ok: true }>(`${base()}/profile/${section}`, { method: 'PUT', body: { value } }),
+  saveSetup: (expectedVersion: number, section: SetupSection | 'journey', data: unknown, note = '') => api<{ ok: true }>(`${base()}/profile/setup`, { method: 'PUT', body: { value: { expectedVersion, section, data, note } } }),
   draftTemplate: (key: TemplateId, body: string) => api<{ version: number }>(`${base()}/templates`, { method: 'POST', body: { key, body } }),
   templateOp: (key: TemplateId, version: number, op: 'approve' | 'archive') => api(`${base()}/templates/${key}/${version}/${op}`, { method: 'POST', body: {} }),
   saveFaq: (input: { id?: string; intent: string; keywords: string[]; answer: string }) => api<{ id: string }>(`${base()}/faq`, { method: 'POST', body: input }),

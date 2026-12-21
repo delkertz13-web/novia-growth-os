@@ -13,6 +13,7 @@ import type { Actor } from './state'
 import { insertInitialSettings } from './state'
 import { audit } from './audit'
 import { mergeApproved } from './pilot'
+import { validateSetup } from '../../src/config/setup'
 
 export class ProfileError extends Error {}
 
@@ -39,6 +40,7 @@ export function validatePilotProfile(p: BusinessProfile, businessId: string) {
   for (const k of Object.keys(template) as (keyof BusinessProfile)[]) if (!(k in p)) throw new ProfileError(`Champ manquant : ${k}`)
   for (const k of Object.keys(template.templates)) if (!(k in p.templates)) throw new ProfileError(`Modèle manquant : ${k}`)
   if (!Array.isArray(p.services.items)) throw new ProfileError('Prestations invalides.')
+  if (p.setup) validateSetup(p.setup)
   return p
 }
 

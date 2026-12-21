@@ -1,4 +1,12 @@
 /* Écrans de préparation du pilote (P3) : simples, lisibles sur téléphone, imprimables. */
+.pl select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
 .pl {
   padding-bottom: 120px;
 }
