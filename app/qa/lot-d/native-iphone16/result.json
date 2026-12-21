@@ -1,0 +1,485 @@
+{
+  "status": "PASS",
+  "sessionTransferUsedOnce": true,
+  "realApiAndPostgreSQL": true,
+  "profile": {
+    "rules": {
+      "w01": {
+        "maxFollowUps": 0,
+        "followUpDelayHours": 0
+      },
+      "w02": {
+        "remindersHoursBefore": [],
+        "validationRequestDelayMin": 0
+      },
+      "w03": {
+        "lastFollowUpDelayHours": 0,
+        "waitBeforeRecoveryHours": 0
+      },
+      "w04": {
+        "lastFollowUpDelayHours": 0,
+        "waitBeforeRecoveryHours": 0
+      },
+      "status": "unknown",
+      "sendWindow": {
+        "end": "20:00",
+        "start": "09:00"
+      }
+    },
+    "setup": {
+      "notes": {
+        "business": ""
+      },
+      "journey": {
+        "mode": "assisted",
+        "step": "synthese",
+        "visited": [
+          "depart",
+          "etablissement",
+          "prestations",
+          "agenda",
+          "responsabilites",
+          "reputation",
+          "synthese"
+        ]
+      },
+      "version": 9,
+      "sections": {
+        "domains": {
+          "voice": {
+            "value": "",
+            "status": "unknown"
+          },
+          "acquire": {
+            "value": "",
+            "status": "unknown"
+          },
+          "recovery": {
+            "value": "",
+            "status": "unknown"
+          },
+          "referral": {
+            "value": "",
+            "status": "unknown"
+          },
+          "campaigns": {
+            "value": "",
+            "status": "unknown"
+          },
+          "retention": {
+            "value": "",
+            "status": "unknown"
+          },
+          "smartfill": {
+            "value": "",
+            "status": "unknown"
+          },
+          "reputation": {
+            "value": "",
+            "status": "unknown"
+          }
+        },
+        "business": {
+          "area": {
+            "value": "",
+            "status": "unknown"
+          },
+          "team": {
+            "value": "",
+            "status": "unknown"
+          },
+          "tone": {
+            "value": "",
+            "status": "unknown"
+          },
+          "brand": {
+            "value": "",
+            "status": "unknown"
+          },
+          "sector": {
+            "value": "Esthétique synthétique Safari",
+            "status": "estimated"
+          },
+          "closures": {
+            "value": "",
+            "status": "unknown"
+          },
+          "language": {
+            "value": "",
+            "status": "unknown"
+          }
+        },
+        "referral": {
+          "abuse": {
+            "value": "",
+            "status": "unknown"
+          },
+          "amount": {
+            "value": null,
+            "status": "unknown"
+          },
+          "limits": {
+            "value": "",
+            "status": "unknown"
+          },
+          "eligibility": {
+            "value": "",
+            "status": "unknown"
+          },
+          "validityDays": {
+            "value": null,
+            "status": "unknown"
+          },
+          "sponsorReward": {
+            "value": "",
+            "status": "unknown"
+          },
+          "referredReward": {
+            "value": "",
+            "status": "unknown"
+          },
+          "completedService": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "campaigns": {
+          "birthday": {
+            "value": null,
+            "status": "unknown"
+          },
+          "contests": {
+            "value": null,
+            "status": "unknown"
+          },
+          "seasonal": {
+            "value": null,
+            "status": "unknown"
+          },
+          "maxMonthly": {
+            "value": null,
+            "status": "unknown"
+          },
+          "promotions": {
+            "value": null,
+            "status": "unknown"
+          },
+          "humanApproval": {
+            "value": null,
+            "status": "unknown"
+          },
+          "marketingOptional": {
+            "value": null,
+            "status": "unknown"
+          },
+          "reviewIndependent": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "reputation": {
+          "route": {
+            "value": "",
+            "status": "unknown"
+          },
+          "rating": {
+            "value": null,
+            "status": "unknown"
+          },
+          "replies": {
+            "value": "",
+            "status": "unknown"
+          },
+          "requests": {
+            "value": "",
+            "status": "unknown"
+          },
+          "reviewUrl": {
+            "value": "",
+            "status": "unknown"
+          },
+          "profileUrl": {
+            "value": "",
+            "status": "unknown"
+          },
+          "reviewCount": {
+            "value": null,
+            "status": "unknown"
+          },
+          "testimonials": {
+            "value": null,
+            "status": "unknown"
+          },
+          "verification": {
+            "value": "",
+            "status": "unknown"
+          },
+          "referenceDate": {
+            "value": "",
+            "status": "unknown"
+          },
+          "referenceSource": {
+            "value": "",
+            "status": "unknown"
+          }
+        },
+        "communications": {
+          "days": {
+            "value": "",
+            "status": "unknown"
+          },
+          "approval": {
+            "value": "",
+            "status": "unknown"
+          },
+          "channels": {
+            "value": "",
+            "status": "unknown"
+          },
+          "takeover": {
+            "value": "",
+            "status": "unknown"
+          },
+          "maxMonthly": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "responsibilities": {
+          "change": {
+            "value": "",
+            "status": "unknown"
+          },
+          "review": {
+            "value": "",
+            "status": "unknown"
+          },
+          "booking": {
+            "value": "",
+            "status": "unknown"
+          },
+          "campaign": {
+            "value": "",
+            "status": "unknown"
+          },
+          "referral": {
+            "value": "",
+            "status": "unknown"
+          },
+          "reminder": {
+            "value": "",
+            "status": "unknown"
+          },
+          "smartfill": {
+            "value": "",
+            "status": "unknown"
+          },
+          "nextBooking": {
+            "value": "",
+            "status": "unknown"
+          },
+          "cancellation": {
+            "value": "",
+            "status": "unknown"
+          },
+          "reactivation": {
+            "value": "",
+            "status": "unknown"
+          },
+          "satisfaction": {
+            "value": "",
+            "status": "unknown"
+          },
+          "recoveryAbsence": {
+            "value": "",
+            "status": "unknown"
+          },
+          "recoveryCancellation": {
+            "value": "",
+            "status": "unknown"
+          }
+        }
+      },
+      "schemaVersion": 1
+    },
+    "voice": {
+      "value": {
+        "greeting": "",
+        "defaultMode": "missed"
+      },
+      "status": "unknown"
+    },
+    "breaks": {
+      "value": [],
+      "status": "unknown"
+    },
+    "booking": {
+      "value": {
+        "bufferMin": 0,
+        "slotStepMin": 30,
+        "maxAdvanceDays": 0,
+        "minNoticeHours": 0
+      },
+      "status": "unknown"
+    },
+    "consent": {
+      "value": {
+        "marketingOptInText": ""
+      },
+      "status": "unknown"
+    },
+    "content": {
+      "faq": [],
+      "gallery": [],
+      "reviews": [],
+      "serviceForCategory": {}
+    },
+    "identity": {
+      "city": {
+        "value": "",
+        "status": "unknown"
+      },
+      "name": {
+        "value": "Institut synthétique Safari",
+        "status": "verified"
+      },
+      "email": {
+        "value": "",
+        "status": "unknown"
+      },
+      "phone": {
+        "value": "",
+        "status": "unknown"
+      },
+      "address": {
+        "value": "",
+        "status": "unknown"
+      },
+      "tagline": {
+        "value": "",
+        "status": "unknown"
+      },
+      "currency": "EUR",
+      "timezone": {
+        "value": "Europe/Paris",
+        "status": "unknown"
+      },
+      "instagram": {
+        "value": "",
+        "status": "unknown"
+      },
+      "openingHours": {
+        "value": {
+          "0": null,
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "status": "unknown"
+      },
+      "artistFirstName": {
+        "value": "",
+        "status": "unknown"
+      },
+      "googleReviewUrl": {
+        "value": "",
+        "status": "unknown"
+      }
+    },
+    "schedule": {
+      "authority": {
+        "value": "external",
+        "status": "verified"
+      },
+      "externalReminders": {
+        "value": false,
+        "status": "unknown"
+      }
+    },
+    "services": {
+      "items": [],
+      "status": "unknown"
+    },
+    "smartFill": {
+      "value": {
+        "maxContacts": 0
+      },
+      "status": "unknown"
+    },
+    "templates": {
+      "W02.reminder": {
+        "value": "",
+        "status": "unknown"
+      },
+      "W03.recovery": {
+        "value": "",
+        "status": "unknown"
+      },
+      "W04.recovery": {
+        "value": "",
+        "status": "unknown"
+      },
+      "W02.reschedule": {
+        "value": "",
+        "status": "unknown"
+      },
+      "W02.confirmation": {
+        "value": "",
+        "status": "unknown"
+      }
+    },
+    "businessId": "d-synthetic",
+    "attribution": {
+      "value": {
+        "recoveryWindowDays": 0
+      },
+      "status": "unknown"
+    },
+    "cancellation": {
+      "value": {
+        "text": "",
+        "freeCancellationHours": 0
+      },
+      "status": "unknown"
+    },
+    "approvedAnswers": {
+      "value": [],
+      "status": "unknown"
+    },
+    "defaultSettings": {
+      "channels": {
+        "sms": true,
+        "email": false,
+        "instagram": false
+      },
+      "sendWindow": {
+        "end": "20:00",
+        "start": "09:00"
+      },
+      "automations": {
+        "reviews": false,
+        "referral": false,
+        "rebooking": false,
+        "smartFill": false,
+        "noShowRecovery": false,
+        "cancellationRecovery": false
+      }
+    },
+    "sensitiveKeywords": [
+      "allerg",
+      "reaction",
+      "irrit",
+      "douleur",
+      "infection",
+      "brul",
+      "rembours",
+      "plainte",
+      "enceinte",
+      "medic"
+    ]
+  },
+  "noMessages": true
+}

@@ -38,9 +38,9 @@ Chaque contexte possède douze captures JPEG pleine page. Les barres fixes peuve
 
 Captures desktop et mobiles inspectées visuellement, dont départ320, agenda320 WebKit et synthèse ; contrôles automatiques d’absence de débordement à chaque étape visitée. Les scénarios vérifient aussi les erreurs serveur, la protection des brouillons, Tab/Échap, le mode accompagné, la lecture PRO et le refus d’accès à l’autre établissement.
 
-## Safari natif iPhone16 — PENDING QA
+## Safari natif iPhone16 — parcours ciblé réalisé
 
-Le simulateur était disponible lors de C, mais le contrôle D par `com.apple.iphonesimulator` renvoie : « The Mac is locked and automatic unlock could not unlock it ». Recontrôlé pendant D, même blocage. Une demande de déverrouillage est adressée au propriétaire ; aucune réponse de déverrouillage D n’a encore été reçue au moment de la livraison. Aucun écran D contrôlé nativement, aucune capture native D ni validation de défilement D prétendue. Les preuves et la confirmation humaine C restent exclusivement des preuves C. Aucun iPhone physique ou audit VoiceOver déduit de WebKit.
+Le blocage initial était le Mac verrouillé. Après la réponse « deverouill » du propriétaire, le parcours ciblé a été réalisé dans Safari du simulateur iPhone16/iOS26.2 : 31 captures et état final vérifié avec la vraie API/PostgreSQL. Voir [le journal détaillé et les limites](native-iphone16/README.md). Défilement au clavier vérifié ; glissement tactile PENDING QA, confirmation humaine demandée. Aucun iPhone physique, audit VoiceOver complet ou création de passkey Apple/Safari déduit de ce contrôle. Les preuves C restent distinctes.
 
 ## Reproduction locale
 

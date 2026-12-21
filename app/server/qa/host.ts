@@ -21,5 +21,5 @@ export async function startSetupQa() {
   const accept = await owner.acceptInvitation(await auth.createInvitation('d-synthetic', 'OWNER', 'QA propriétaire synthétique', 'system:qa'), 'Propriétaire synthétique')
   if (accept.status !== 200) throw new Error('Authentification synthétique refusée')
   if ((await pro.acceptInvitation(await auth.createInvitation('d-synthetic', 'PRO', 'QA lecture', 'system:qa'))).status !== 200) throw new Error('Authentification synthétique PRO refusée')
-  return { base, owner, pro, t, auth, async close() { await new Promise<void>(r => server.close(() => r())); await t.close() } }
+  return { base, owner, pro, t, auth, server, async close() { await new Promise<void>(r => server.close(() => r())); await t.close() } }
 }
