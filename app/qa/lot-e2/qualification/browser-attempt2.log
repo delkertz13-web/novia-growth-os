@@ -1,0 +1,17 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:53590) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53590) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Entrée dédiée, annulation attestée et candidates synthétiques visibles sur le vrai serveur
+PASS chrome-desktop Pause humaine réellement persistée
+PASS chrome-desktop Reprise explicite, sans envoi réel
+PASS chrome-desktop Sélection persistante de deux candidates sans communication
+PASS chrome-desktop Réservation unique rattachée à une référence externe déclarée, perdante clôturée, aucun encaissement inventé
+PASS chrome-desktop Aucune erreur JS ni requête externe, largeur contrôlée sur trois états
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  11:36:50
+   Duration  2.15s (tests 95%, import 4%, transform 1%)

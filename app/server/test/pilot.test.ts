@@ -212,6 +212,7 @@ describe.skipIf(!hasPg())('pilote — gardes, STOP, reprise humaine, shadow', ()
 
   async function noShow() {
     const { customer, appointment } = await book(t, 'salon-a', 1, 1 * H)
+    expect((await t.app.command('salon-a', pro, { type: 'ConsentChanged', customerId: customer.id, change: { channel: 'sms', purpose: 'marketing', state: 'granted', source: 'pro_declared', proofRef: 'Accord synthétique explicite pour Recovery' } })).value.ok).toBe(true)
     t.clock.set(new Date(T0.getTime() + 2 * H + 30 * 60_000))
     const r = await t.app.command('salon-a', pro, { type: 'AttendanceRecorded', appointmentId: appointment.id, attended: false, statusSource: 'cockpit' })
     expect(r.value).toMatchObject({ ok: true })
@@ -252,12 +253,15 @@ describe.skipIf(!hasPg())('pilote — gardes, STOP, reprise humaine, shadow', ()
     expect(withGuards.guards).toContainEqual({ name: 'pas d’opposition (STOP)', ok: false })
   })
 
-  it('reprise humaine : met la relance en pause (échéance annulée), le retour la réarme ; historique conservé', async () => {
+  it('reprise humaine : échéance annulée ; rendre la main ne réarme pas sans reprise explicite', async () => {
     const { customer, job } = await noShow()
     await t.app.command('salon-a', pro, { type: 'HumanTakeoverChanged', customerId: customer.id, value: true })
     expect((await jobs(t, 'salon-a')).find((j) => j.key === job.key)!.status).toBe('cancelled')
     expect((await t.app.shadowDecisions('salon-a')).some((d) => d.result === 'BLOCKED' && /reprise humaine/.test(d.reason))).toBe(true)
     await t.app.command('salon-a', pro, { type: 'HumanTakeoverChanged', customerId: customer.id, value: false })
+    expect((await jobs(t, 'salon-a')).some((j) => j.kind === 'SequenceStepDue' && j.status === 'pending')).toBe(false)
+    const run=(await t.app.snapshot('salon-a')).state.runs.find(r=>r.customerId===customer.id&&r.workflow==='W04')!
+    expect((await t.app.command('salon-a',pro,{type:'RecoveryControlled',runId:run.id,action:'resume',reason:'Contrôle humain synthétique explicite'})).value.ok).toBe(true)
     expect((await jobs(t, 'salon-a')).some((j) => j.kind === 'SequenceStepDue' && j.status === 'pending')).toBe(true)
     const history = await t.db.businessTx('salon-a', (c) => c.query(`select value, actor from human_takeovers where business_id = 'salon-a' order by id`))
     expect(history.rows).toEqual([

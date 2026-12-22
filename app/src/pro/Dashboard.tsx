@@ -68,6 +68,7 @@ export function Dashboard() {
       <p className="c-intro">Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.</p>
       <ReadState state={data} onRefresh={simulated ? undefined : refreshing} />
       {!simulated&&<section className="c-notice" aria-label="Demandes à traiter"><strong>{novia.pro.prospects().filter(p=>p.stage!=='converted'&&p.stage!=='closed').length} demande(s) à traiter</strong><p>Clarifications, propositions et décisions humaines.</p><Link className="btn btn--ghost" to="/pro/demandes">Ouvrir les demandes et prospects</Link></section>}
+      {!simulated&&<section className="c-notice" aria-label="Récupérations et créneaux"><strong>Récupérations et créneaux à examiner</strong><p>Valider ou refuser les propositions locales, vérifier l’agenda et suivre les échéances.</p><Link className="btn btn--ghost" to="/pro/recuperations">Ouvrir les récupérations et créneaux</Link></section>}
       {!simulated && <button className="btn btn--ghost btn--sm" disabled={data.phase === 'loading' || data.phase === 'refreshing'} onClick={refreshing}>Actualiser les données NOVIA</button>}
       {checks.length > 0 && <section className="c-notice" aria-label="Données à vérifier"><strong>Données à vérifier</strong><ul>{checks.map(c => <li key={c}>{c}</li>)}</ul><p>Une estimation n’autorise pas une automatisation. <Link to="/pro/reglages">Consulter les réglages</Link></p></section>}
       <nav className="c-priorities" aria-label="Priorités de votre journée">
@@ -105,7 +106,7 @@ export function Dashboard() {
             <p><strong>Proposition :</strong> suivre la possibilité d’un nouveau rendez-vous.</p><p><strong>Pourquoi :</strong> {p.reason}</p><p><strong>Votre accord :</strong> {p.agreement}</p>
             <RecordEvidence appointment={a} />
             <p className="c-explain">Reprendre la main suspend les relances. Rendre la main impose une nouvelle vérification et ne lève jamais STOP.</p>
-            <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to="/pro/novia">Examiner le suivi de {c?.firstName || 'la cliente'}</Link>
+            <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to={simulated?'/pro/novia':'/pro/recuperations'}>Examiner le suivi de {c?.firstName || 'la cliente'}</Link>
               <button className="btn btn--ghost btn--sm" disabled={unavailable} onClick={() => act('Mise à jour du contrôle humain', () => c?.humanTakeover ? novia.pro.letNoviaHandle(run.customerId) : novia.pro.takeOverConversation(run.customerId))}>{c?.humanTakeover ? 'Rendre la main à NOVIA' : 'Reprendre ce suivi'}</button>
             </div>
           </article>
@@ -120,7 +121,7 @@ export function Dashboard() {
           <p>{o.slotDurationMin} min · {formatEUR(o.amount)} potentiels, ni réservés ni encaissés.</p><p><strong>Pourquoi :</strong> {freeSlotReason(st.appointments.find(a => a.id === o.sourceAppointmentId))}</p>
           <p><strong>Votre accord :</strong> vérifiez d’abord l’agenda de référence. Refuser laisse le créneau libre et ne contacte personne.</p>
           <RecordEvidence appointment={st.appointments.find(a => a.id === o.sourceAppointmentId)} />
-          <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to={`/pro/novia?smartfill=${o.id}`}>Examiner ce créneau</Link>
+          <div className="c-action-row"><Link className="btn btn--ghost btn--sm" to={simulated?`/pro/novia?smartfill=${o.id}`:'/pro/recuperations'}>Examiner ce créneau</Link>
             <button className="btn btn--ghost btn--sm" disabled={unavailable} onClick={() => act('Enregistrement de votre choix', () => novia.pro.keepSlotFree(o.id))}>Garder ce créneau libre</button></div>
         </article>)}</div>
         {!view.freedSlots.length && <div className="ck-calm">Aucun créneau à examiner dans les données reçues.</div>}

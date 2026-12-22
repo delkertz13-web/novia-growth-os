@@ -26,6 +26,7 @@ export interface CustomerExport {
   conversations: NoviaState['conversations']
   automaticMessages: NoviaState['messages']
   sequences: NoviaState['runs']
+  opportunities: NoviaState['opportunities']
   calls: NoviaState['calls']
 }
 
@@ -43,6 +44,7 @@ export function exportCustomer(state: NoviaState, customerId: string, at: Date):
     conversations: state.conversations.filter((x) => x.customerId === customerId),
     automaticMessages: state.messages.filter((m) => m.customerId === customerId),
     sequences: state.runs.filter((r) => r.customerId === customerId),
+    opportunities: state.opportunities.filter(o=>o.smartFillControl?.proposals.some(p=>p.customerId===customerId)||state.appointments.some(a=>a.customerId===customerId&&(a.id===o.sourceAppointmentId||a.id===o.resultAppointmentId))),
     calls: state.calls.filter((x) => x.customerId === customerId),
   }
 }
@@ -72,12 +74,22 @@ export function anonymizeCustomer(state: NoviaState, customerId: string, at: Dat
             consents: x.consents.map((k) => (k.proofRef ? { ...k, proofRef: ERASED } : k)),
           },
     ),
+    appointments:state.appointments.map(a=>a.customerId===customerId?{...a,externalRefs:[]}:a),
     // plus personne à contacter : les séquences s'arrêtent
     runs: state.runs.map((r) =>
-      r.customerId === customerId && (r.state === 'active' || r.state === 'paused')
-        ? { ...r, state: 'stopped', step: 'done', endedAt: iso, outcome: 'stopped', actions: [...r.actions, { at: iso, kind: 'stop', label: 'Données de la cliente effacées : NOVIA s’arrête.' }] }
-        : r,
+      r.customerId !== customerId ? r : {
+        ...r,
+        ...((r.state === 'active' || r.state === 'paused') ? { state:'stopped' as const,step:'done' as const,endedAt:iso,outcome:'stopped' } : {}),
+        actions:[...r.actions.map(a=>({...a,label:ERASED})),{at:iso,kind:'stop' as const,label:'Données de la cliente effacées : NOVIA s’arrête.'}],
+        ...(r.recoveryControl?{recoveryControl:{...r.recoveryControl,reason:ERASED}}:{}),
+      },
     ),
+    opportunities:state.opportunities.map(o=>{
+      if(!o.smartFillControl?.proposals.some(p=>p.customerId===customerId))return o
+      const sf=o.smartFillControl, proposals=sf.proposals.map(p=>p.customerId===customerId?{...p,status:'closed' as const,reason:ERASED}:p)
+      const noOpen=proposals.every(p=>p.status!=='waiting'&&p.status!=='selected')
+      return {...o,smartFillControl:{...sf,version:sf.version+1,proposals,agendaReference:ERASED,bookingReference:sf.bookingReference?ERASED:undefined,history:sf.history.map(h=>({...h,reason:ERASED})),...(noOpen&&o.status==='open'?{stage:'closed' as const}:{})},...(noOpen&&o.status==='open'?{status:'lost' as const}:{})}
+    }),
     conversations: state.conversations.map((x) => (x.customerId === customerId ? { ...x, messages: x.messages.map((m) => ({ ...m, body: ERASED })), needsHumanReason: undefined } : x)),
     messages: state.messages.map((m) => (m.customerId === customerId ? { ...m, to: 'Cliente anonymisée', body: ERASED } : m)),
     calls: state.calls.map((x) => (x.customerId === customerId ? { ...x, callerName: 'Cliente anonymisée', phone: '', summary: ERASED, transcript: [] } : x)),

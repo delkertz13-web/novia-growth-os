@@ -10,8 +10,9 @@ const hasPendingOrFutureBooking = (appointments: Appointment[], customerId: stri
   appointments.some((a) => a.customerId === customerId && isActiveBooking(a.status))
 
 /**
- * SmartFill — SIMULATION. W12 reste À CONCEVOIR : l'éligibilité ci-dessous
- * est une règle de démonstration, pas une politique validée.
+ * Éligibilité de base partagée par la démonstration et le parcours local E2.
+ * E2 ajoute des vérifications de provenance, liste d'attente compatible,
+ * consentement, cadence et agenda dans engine/growth.ts. Aucun transport W12.
  * Éligibles : clientes sans RDV à venir, inscrites en liste d'attente ou
  * arrivant au délai de remplissage recommandé.
  * Contactables : éligibles sans opposition, avec consentement, sans reprise humaine.

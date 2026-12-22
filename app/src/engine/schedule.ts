@@ -14,6 +14,7 @@ import type { NoviaState } from './model'
 export type DueJob =
   | { key: string; kind: 'ReminderDue'; dueAt: Date; appointmentId: string; hoursBefore: number }
   | { key: string; kind: 'SequenceStepDue'; dueAt: Date; runId: string }
+  | { key: string; kind: 'SmartFillDue'; dueAt: Date; opportunityId: string }
 
 const HOUR = 3_600_000
 
@@ -51,6 +52,10 @@ export function expectedJobs(state: NoviaState, rules: WorkflowRules, timeZone: 
     // jamais avant l'ouverture de la plage d'envoi (heure du salon)
     const dueAt = nextSendWindowStart(new Date(base), { ...rules.sendWindow, ...state.settings.sendWindow }, timeZone)
     jobs.push({ key: `seq:${run.id}:${run.step}:${run.messagesSent}`, kind: 'SequenceStepDue', dueAt, runId: run.id })
+  }
+  for (const o of state.opportunities) {
+    const sf=o.smartFillControl
+    if(o.kind==='smartfill' && o.status==='open' && sf && ['selected','waiting'].includes(sf.stage)) jobs.push({key:`smartfill:${o.id}:expiry`,kind:'SmartFillDue',opportunityId:o.id,dueAt:new Date(sf.expiresAt)})
   }
   return jobs
 }

@@ -143,6 +143,28 @@ export function parseCommand(body: unknown): Draft {
     case 'LaunchSmartFill':
       noExtra(body, ['type', 'opportunityId'])
       return { type, opportunityId: str(body, 'opportunityId', { pattern: ID })! }
+    case 'SmartFillPrepared': {
+      noExtra(body, ['type', 'opportunityId', 'expectedVersion', 'serviceId', 'customerIds', 'expiresAt', 'agendaChecked', 'agendaReference', 'reason'])
+      if (!Number.isSafeInteger(body.expectedVersion) || Number(body.expectedVersion) < 0) throw new InputError('Version invalide.')
+      if (!Array.isArray(body.customerIds) || !body.customerIds.length || body.customerIds.length > 10 || new Set(body.customerIds).size !== body.customerIds.length || !body.customerIds.every(x=>typeof x==='string' && ID.test(x))) throw new InputError('Candidates invalides.')
+      if (typeof body.agendaChecked !== 'boolean') throw new InputError('Contrôle agenda requis.')
+      return {type,opportunityId:str(body,'opportunityId',{pattern:ID})!,expectedVersion:Number(body.expectedVersion),serviceId:str(body,'serviceId',{pattern:ID})!,customerIds:body.customerIds as string[],expiresAt:date(body,'expiresAt'),agendaChecked:body.agendaChecked,agendaReference:str(body,'agendaReference',{optional:true,max:300})??'',reason:str(body,'reason',{max:500})!}
+    }
+    case 'SmartFillActivated':
+      noExtra(body, ['type','opportunityId','expectedVersion','reason'])
+      if (!Number.isSafeInteger(body.expectedVersion) || Number(body.expectedVersion)<0) throw new InputError('Version invalide.')
+      return {type,opportunityId:str(body,'opportunityId',{pattern:ID})!,expectedVersion:Number(body.expectedVersion),reason:str(body,'reason',{max:500})!}
+    case 'SmartFillAccepted':
+      noExtra(body, ['type','opportunityId','expectedVersion','customerId','agendaChecked','agendaReference','bookingReference','reason'])
+      if (!Number.isSafeInteger(body.expectedVersion) || Number(body.expectedVersion)<0 || typeof body.agendaChecked!=='boolean') throw new InputError('Version ou contrôle invalide.')
+      return {type,opportunityId:str(body,'opportunityId',{pattern:ID})!,expectedVersion:Number(body.expectedVersion),customerId:str(body,'customerId',{pattern:ID})!,agendaChecked:body.agendaChecked,agendaReference:str(body,'agendaReference',{optional:true,max:300})??'',bookingReference:str(body,'bookingReference',{optional:true,max:300})??'',reason:str(body,'reason',{max:500})!}
+    case 'SmartFillDeclined':
+      noExtra(body, ['type','opportunityId','expectedVersion','customerId','reason'])
+      if (!Number.isSafeInteger(body.expectedVersion) || Number(body.expectedVersion)<0) throw new InputError('Version invalide.')
+      return {type,opportunityId:str(body,'opportunityId',{pattern:ID})!,expectedVersion:Number(body.expectedVersion),customerId:str(body,'customerId',{pattern:ID})!,reason:str(body,'reason',{max:500})!}
+    case 'RecoveryControlled':
+      noExtra(body, ['type','runId','action','reason'])
+      return {type,runId:str(body,'runId',{pattern:ID})!,action:oneOf(body,'action',['pause','resume','decline'] as const)!,reason:str(body,'reason',{max:500})!}
     case 'ReplyAsPro':
       noExtra(body, ['type', 'conversationId', 'body'])
       return { type, conversationId: str(body, 'conversationId', { pattern: ID })!, body: str(body, 'body', { max: 1000 })! }

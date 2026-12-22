@@ -146,6 +146,7 @@ export async function loadState(c: Sql, businessId: string): Promise<NoviaState>
       endedAt: iso(r.ended_at),
       outcome: r.outcome ?? undefined,
       actions: actions.get(r.id) ?? [],
+      recoveryControl: r.recovery_control ?? undefined,
     }),
   )
 
@@ -161,6 +162,7 @@ export async function loadState(c: Sql, businessId: string): Promise<NoviaState>
       slotStart: iso(r.slot_start),
       slotDurationMin: r.slot_duration_min ?? undefined,
       resultAppointmentId: r.result_appointment_id ?? undefined,
+      smartFillControl: r.smartfill_control ?? undefined,
     }),
   )
   const waitlist: WaitlistEntry[] = (await q('select * from waitlist_entries where business_id = $1 order by created_at, id')).map((r) => ({
@@ -356,10 +358,10 @@ export async function saveState(c: Sql, prev: NoviaState, next: NoviaState, acto
     const old = pr.get(r.id)
     if (old && same(old, r)) continue
     await run(
-      `insert into sequences (business_id, id, workflow, customer_id, appointment_id, state, step, messages_sent, started_at, ended_at, outcome)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-       on conflict (business_id, id) do update set state = $6, step = $7, messages_sent = $8, ended_at = $10, outcome = $11`,
-      [b, r.id, r.workflow, r.customerId, r.appointmentId ?? null, r.state, r.step, r.messagesSent, r.startedAt, r.endedAt ?? null, r.outcome ?? null],
+      `insert into sequences (business_id, id, workflow, customer_id, appointment_id, state, step, messages_sent, started_at, ended_at, outcome, recovery_control)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+       on conflict (business_id, id) do update set state = $6, step = $7, messages_sent = $8, ended_at = $10, outcome = $11, recovery_control = $12`,
+      [b, r.id, r.workflow, r.customerId, r.appointmentId ?? null, r.state, r.step, r.messagesSent, r.startedAt, r.endedAt ?? null, r.outcome ?? null, r.recoveryControl ?? null],
     )
     for (let i = old?.actions.length ?? 0; i < r.actions.length; i++) {
       const x = r.actions[i]
@@ -372,10 +374,10 @@ export async function saveState(c: Sql, prev: NoviaState, next: NoviaState, acto
   for (const o of next.opportunities) {
     if (same(po.get(o.id), o)) continue
     await run(
-      `insert into opportunities (business_id, id, kind, amount, status, created_at, source_appointment_id, slot_start, slot_duration_min, result_appointment_id)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-       on conflict (business_id, id) do update set amount = $4, status = $5, result_appointment_id = $10`,
-      [b, o.id, o.kind, o.amount, o.status, o.createdAt, o.sourceAppointmentId ?? null, o.slotStart ?? null, o.slotDurationMin ?? null, o.resultAppointmentId ?? null],
+      `insert into opportunities (business_id, id, kind, amount, status, created_at, source_appointment_id, slot_start, slot_duration_min, result_appointment_id, smartfill_control)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+       on conflict (business_id, id) do update set amount = $4, status = $5, result_appointment_id = $10, smartfill_control = $11`,
+      [b, o.id, o.kind, o.amount, o.status, o.createdAt, o.sourceAppointmentId ?? null, o.slotStart ?? null, o.slotDurationMin ?? null, o.resultAppointmentId ?? null, o.smartFillControl ?? null],
     )
   }
   const pw = byId(prev.waitlist)

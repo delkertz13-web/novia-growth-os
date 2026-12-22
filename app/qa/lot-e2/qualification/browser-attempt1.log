@@ -1,0 +1,41 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:53447) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53447) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Entrée dédiée, annulation attestée et candidates synthétiques visibles sur le vrai serveur
+PASS chrome-desktop Pause humaine réellement persistée
+PASS chrome-desktop Reprise explicite, sans envoi réel
+chrome-desktop locator.waitFor: Error: strict mode violation: getByText('Candidates sélectionnées') resolved to 2 elements:
+    1) <h3>29/12/2026 11:36 · Candidates sélectionnées</h3> aka getByRole('heading', { name: '29/12/2026 11:36 · Candidates' })
+    2) <p>…</p> aka getByText('Statut : Candidates sé')
+
+Call log:
+[2m  - waiting for getByText('Candidates sélectionnées') to be visible[22m
+
+ ❯ server/test/qa/growth.qa.ts (6 tests | 1 failed | 5 skipped) 2848ms
+   ❯ E2 : interfaces récupération et créneaux (6)
+     × chrome-desktop 2847ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/test/qa/growth.qa.ts > E2 : interfaces récupération et créneaux > chrome-desktop
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ server/test/qa/growth.qa.ts:23:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  11:36:30
+   Duration  3.25s (tests 92%, import 4%, transform 4%)

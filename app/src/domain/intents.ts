@@ -182,6 +182,11 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
       return { ok: true, value: await demo.acceptSmartFill(opportunityId, r.value) }
     },
     keepSlotFree: (opportunityId: string) => run<void>({ type: 'OpportunityClosed', opportunityId, reason: 'kept_free' }),
+    prepareSmartFill: (input: Extract<CommandBody,{type:'SmartFillPrepared'}>) => run<import('../core/types').Opportunity>(input),
+    activateSmartFill: (input: Extract<CommandBody,{type:'SmartFillActivated'}>) => run<import('../core/types').Opportunity>(input),
+    acceptSmartFillDeclared: (input: Extract<CommandBody,{type:'SmartFillAccepted'}>) => run<Appointment>(input),
+    declineSmartFill: (input: Extract<CommandBody,{type:'SmartFillDeclined'}>) => run<import('../core/types').Opportunity>(input),
+    controlRecovery: (input: Extract<CommandBody,{type:'RecoveryControlled'}>) => run<import('../core/types').WorkflowRun>(input),
 
     /* ---------- NOVIA Voice ---------- */
     voiceSettings: (): VoiceSettings => snapshot().voice,

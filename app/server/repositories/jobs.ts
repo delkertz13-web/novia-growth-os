@@ -11,7 +11,7 @@ export async function syncJobs(c: Sql, businessId: string, expected: DueJob[]) {
   const current = new Map(rows.map((r) => [r.key as string, r]))
   const wanted = new Map(expected.map((j) => [j.key, j]))
   for (const j of expected) {
-    const payload = j.kind === 'ReminderDue' ? { appointmentId: j.appointmentId, hoursBefore: j.hoursBefore } : { runId: j.runId }
+    const payload = j.kind === 'ReminderDue' ? { appointmentId: j.appointmentId, hoursBefore: j.hoursBefore } : j.kind === 'SequenceStepDue' ? { runId: j.runId } : { opportunityId: j.opportunityId }
     const cur = current.get(j.key)
     if (!cur) {
       // une échéance déjà exécutée (done) n'est jamais recréée

@@ -52,6 +52,9 @@ import {
 import { triage, type Triage } from '../core/triage'
 import type { ContactInput, InputOf, NoviaInput } from './events'
 import { actOnProspect, advanceProspectFollowUp, captureProspect, interruptProspectFollowUps } from './acquisition'
+import { acceptSmartFill, activateSmartFill, controlRecovery, declineSmartFill, expireSmartFill, prepareSmartFill } from './growth'
+import { marketingBlock } from './cadence'
+import { expectedJobs } from './schedule'
 import { LIMITS, type DecisionDetail, type ExecutionMode, type JournalEntry, type NoviaState, type OutboundMessage, type OutboxEntry } from './model'
 
 /** capacité dont dépend chaque modèle de message */
@@ -327,6 +330,7 @@ export function createBooking(tx: Tx, e: InputOf<'BookingCreated'>): Appointment
   if (Number.isNaN(start.getTime())) throw new EngineError('Créneau invalide')
   const opp = e.opportunityId ? tx.state.opportunities.find((o) => o.id === e.opportunityId) : undefined
   if (e.origin === 'smartfill' && (!opp || opp.kind !== 'smartfill' || opp.status !== 'open')) throw new EngineError('Ce créneau n’est plus proposé.')
+  if(e.origin==='smartfill'&&!tx.simulated&&(tx.input.type!=='SmartFillAccepted'||opp?.smartFillControl?.stage!=='waiting'||!e.customerId||!opp.smartFillControl.proposals.some(p=>p.customerId===e.customerId&&p.status==='waiting'))) throw new EngineError('Validation humaine SmartFill requise avant la réservation.')
   // réservation EN LIGNE : seulement si NOVIA fait foi pour l'agenda (jamais de fausse disponibilité)
   if (e.origin === 'site') {
     const reasons = requirementsFor(tx.profile, 'booking_online')
@@ -358,6 +362,7 @@ export function createBooking(tx: Tx, e: InputOf<'BookingCreated'>): Appointment
   const attribution: AttributionSource =
     e.origin === 'smartfill' ? 'smartfill' : e.origin === 'voice' ? 'voice' : isNew ? (e.leadSource === 'referral' ? 'referral' : 'acquisition') : 'direct'
   const a = insertAppointment(tx, customer, service, start, e.origin, attribution)
+  closeCandidateProposals(tx,customer.id,'Un autre rendez-vous est enregistré pour cette cliente.',opp?.id)
 
   if (e.origin === 'smartfill' && opp) {
     tx.update((s) => ({
@@ -370,6 +375,17 @@ export function createBooking(tx: Tx, e: InputOf<'BookingCreated'>): Appointment
   }
   const recovered = closeRecoveriesOnBooking(tx, customer.id, a)
   return recovered ? { ...a, attribution: recovered } : a
+}
+
+/** Une candidate devenue indisponible sort immédiatement des propositions locales. */
+function closeCandidateProposals(tx:Tx,customerId:string,reason:string,exceptId?:string){
+  tx.update(s=>({...s,opportunities:s.opportunities.map(o=>{
+    const sf=o.smartFillControl
+    if(o.id===exceptId||o.status!=='open'||o.kind!=='smartfill'||!sf||!sf.proposals.some(p=>p.customerId===customerId&&['selected','waiting'].includes(p.status)))return o
+    const proposals=sf.proposals.map(p=>p.customerId===customerId&&['selected','waiting'].includes(p.status)?{...p,status:'closed' as const,reason}:p)
+    const noOpen=proposals.every(p=>!['selected','waiting'].includes(p.status))
+    return {...o,...(noOpen?{status:'lost' as const}:{}),smartFillControl:{...sf,version:sf.version+1,...(noOpen?{stage:'closed' as const}:{}),proposals,history:[...sf.history,{at:tx.at,actor:tx.input.actorRef??tx.input.source,action:'Candidate écartée',reason}]}}
+  })}))
 }
 
 /* ------------------------------------------------------------------ */
@@ -400,7 +416,10 @@ export function recordOutcome(tx: Tx, appointmentId: string, outcome: Validation
     // correction : les séquences devenues incompatibles sont arrêtées, leur montant n'est plus à récupérer
     const runs = stopObsoleteRuns(s.runs, updated, t)
     const stoppedIds = new Set(runs.filter((r, i) => r !== s.runs[i]).map((r) => r.appointmentId))
-    const opportunities = s.opportunities.map((o) => (o.status === 'open' && o.kind !== 'smartfill' && stoppedIds.has(o.sourceAppointmentId) ? { ...o, status: 'lost' as const } : o))
+    const opportunities = s.opportunities.map((o) => {
+      if(o.status==='open'&&o.kind==='smartfill'&&o.sourceAppointmentId===a.id&&outcome!=='cancelled')return {...o,status:'lost' as const,...(o.smartFillControl?{smartFillControl:{...o.smartFillControl,version:o.smartFillControl.version+1,stage:'closed' as const,proposals:o.smartFillControl.proposals.map(p=>({...p,status:'closed' as const,reason:'Statut du rendez-vous d’origine corrigé.'})),history:[...o.smartFillControl.history,{at:tx.at,actor:tx.input.actorRef??tx.input.source,action:'Créneau retiré',reason:'Statut du rendez-vous d’origine corrigé.'}]}}:{})}
+      return o.status === 'open' && o.kind !== 'smartfill' && stoppedIds.has(o.sourceAppointmentId) ? { ...o, status: 'lost' as const } : o
+    })
     return { ...s, appointments, runs, opportunities }
   })
 
@@ -511,6 +530,7 @@ export function joinWaitlist(tx: Tx, e: InputOf<'WaitlistJoined'>): WaitlistEntr
 export function setHumanTakeover(tx: Tx, customerId: string, value: boolean) {
   if (value) interruptProspectFollowUps(tx, customerId, 'Reprise humaine : nouvelle planification explicite nécessaire.', true)
   if (!tx.customer(customerId)) throw new EngineError('Cliente introuvable')
+  if(value&&!tx.simulated)closeCandidateProposals(tx,customerId,'Reprise humaine : proposition automatique écartée.')
   const t = tx.now
   const rules = tx.rules()
   tx.update((s) => {
@@ -520,8 +540,8 @@ export function setHumanTakeover(tx: Tx, customerId: string, value: boolean) {
       r.customerId !== customerId || r.workflow === 'W01'
         ? r
         : value
-          ? pauseRun(r, t)
-          : resumeAfterRecheck(r, { customer, appointments: s.appointments, runs: s.runs, now: t, rules, timeZone: tx.tz, sourceAppointment: s.appointments.find((a) => a.id === r.appointmentId) }),
+          ? { ...pauseRun(r, t), ...(!tx.simulated && ['W03','W04'].includes(r.workflow) ? { recoveryControl: { held: true, actor: tx.input.actorRef ?? tx.input.source, at: tx.at, reason: 'Reprise humaine de la conversation.' } } : {}) }
+          : r.recoveryControl?.held ? r : resumeAfterRecheck(r, { customer, appointments: s.appointments, runs: s.runs, now: t, rules, timeZone: tx.tz, sourceAppointment: s.appointments.find((a) => a.id === r.appointmentId) }),
     )
     const ended = runs.filter((r, i) => r !== s.runs[i] && r.state === 'stopped').map((r) => r.appointmentId)
     const opportunities = s.opportunities.map((o) => (o.status === 'open' && o.kind !== 'smartfill' && ended.includes(o.sourceAppointmentId) ? { ...o, status: 'lost' as const } : o))
@@ -543,9 +563,12 @@ export function advanceSequence(tx: Tx, runId: string) {
   const run = tx.state.runs.find((r) => r.id === runId)
   if (!run) return
   if (run.workflow === 'W01') return advanceProspectFollowUp(tx, runId)
+  if(!tx.simulated){const due=expectedJobs(tx.state,tx.rules(),tx.tz,tx.now).find(j=>j.kind==='SequenceStepDue'&&j.runId===runId);if(!due||due.dueAt>tx.now)return}
   const customer = tx.customer(run.customerId)!
   const source = run.appointmentId ? tx.appointment(run.appointmentId) : undefined
-  const ctx = { customer, appointments: tx.state.appointments, runs: tx.state.runs, now: tx.now, rules: tx.rules(), timeZone: tx.tz, sourceAppointment: source }
+  // E2 : Recovery prime sur une relance prospect en attente ; la règle historique
+  // de démonstration demeure inchangée. W01 relit la concurrence via cadence.ts.
+  const ctx = { customer, appointments: tx.state.appointments, runs: tx.simulated?tx.state.runs:tx.state.runs.filter(r=>r.workflow!=='W01'), now: tx.now, rules: tx.rules(), timeZone: tx.tz, sourceAppointment: source }
   const next = advanceRecovery(run, ctx)
   // gardes relues AU MOMENT de l'exécution : trace de ce qui a empêché l'envoi
   if (run.state === 'active' && next.messagesSent === run.messagesSent && next.actions.length > run.actions.length) {
@@ -555,6 +578,13 @@ export function advanceSequence(tx: Tx, runId: string) {
     if (failed) tx.decision({ workflow: run.workflow, action: `${run.workflow} · étape ${run.messagesSent + 1}`, result: 'BLOCKED', reason, guards }, { customerId: customer.id, appointmentId: run.appointmentId })
   }
   if (next.messagesSent > run.messagesSent && (run.workflow === 'W03' || run.workflow === 'W04')) {
+    const why=tx.simulated?undefined:marketingBlock(tx.state,tx.profile,customer.id,run.workflow,tx.now,tx.simulated,undefined,run.id)
+    if(why){
+      tx.decision({workflow:run.workflow,action:`${run.workflow} · étape ${run.messagesSent+1}`,result:'BLOCKED',reason:why},{customerId:customer.id,appointmentId:run.appointmentId})
+      if(why.startsWith('Plafond partagé')) return
+      tx.update(s=>({...s,runs:s.runs.map(r=>r.id===run.id?{...r,state:'paused' as const,recoveryControl:{held:true,actor:'NOVIA',at:tx.at,reason:why},actions:[...r.actions,{at:tx.at,kind:'blocked' as const,label:why}]}:r)}))
+      return
+    }
     tx.message({
       key: `${run.workflow}:${run.id}:step${next.messagesSent}`,
       template: `${run.workflow}.recovery`,
@@ -586,7 +616,7 @@ export function closeOpportunity(tx: Tx, e: InputOf<'OpportunityClosed'>) {
   }
   tx.update((s) => ({
     ...s,
-    opportunities: s.opportunities.map((o) => (o.id === e.opportunityId && o.kind === 'smartfill' && o.status === 'open' ? { ...o, status: 'lost' } : o)),
+    opportunities: s.opportunities.map((o) => (o.id === e.opportunityId && o.kind === 'smartfill' && o.status === 'open' ? { ...o, status: 'lost', ...(o.smartFillControl?{smartFillControl:{...o.smartFillControl,stage:'closed' as const,version:o.smartFillControl.version+1,proposals:o.smartFillControl.proposals.map(p=>({...p,status:'closed' as const,reason:'Créneau clôturé par la professionnelle.'})),history:[...o.smartFillControl.history,{at:tx.at,actor:tx.input.actorRef??tx.input.source,action:'Créneau clôturé',reason:e.reason}]}}:{}) } : o)),
   }))
 }
 
@@ -710,6 +740,7 @@ export function changeConsent(tx: Tx, customerId: string, change: InputOf<'Conse
   if (!customer) throw new EngineError('Cliente introuvable')
   const updated = applyConsent(customer, { id: tx.id('k'), at: tx.at, ...change })
   tx.update((s) => ({ ...s, customers: upsert(s.customers, updated) }))
+  if(!tx.simulated&&(updated.optOut||!updated.consent.marketing))closeCandidateProposals(tx,customerId,updated.optOut?'STOP : proposition clôturée.':'Accord marketing retiré : proposition clôturée.')
   if (updated.optOut || !updated.consent.transactional || !updated.consent.marketing) interruptProspectFollowUps(tx, customerId, updated.optOut ? 'STOP : suivi prospect arrêté.' : 'Consentement retiré : suivi suspendu.', !updated.optOut)
   if (updated.optOut !== customer.optOut) {
     tx.journal('decision', updated.optOut ? 'Opposition (STOP) enregistrée : NOVIA n’initie plus rien de commercial.' : 'Réinscription explicite enregistrée.', { customerId })
@@ -867,6 +898,18 @@ export function decide(tx: Tx, input: NoviaInput): unknown {
       return sendReminder(tx, input.appointmentId, input.hoursBefore)
     case 'LaunchSmartFill':
       return launchSmartFill(tx, input.opportunityId)
+    case 'SmartFillPrepared':
+      return prepareSmartFill(tx, input)
+    case 'SmartFillActivated':
+      return activateSmartFill(tx, input)
+    case 'SmartFillAccepted':
+      return acceptSmartFill(tx, input)
+    case 'SmartFillDeclined':
+      return declineSmartFill(tx, input)
+    case 'SmartFillDue':
+      return expireSmartFill(tx, input.opportunityId)
+    case 'RecoveryControlled':
+      return controlRecovery(tx, input)
     case 'ReplyAsPro':
       return replyAsPro(tx, input.conversationId, input.body)
     case 'OpenConversation':

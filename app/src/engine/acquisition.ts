@@ -8,6 +8,7 @@ import type { InputOf, NoviaInput } from './events'
 import type { NoviaState } from './model'
 import type { BusinessProfile } from '../config/profile'
 import { createBooking, EngineError, type Tx } from './orchestration'
+import { marketingBlock } from './cadence'
 
 const requireThat = (ok: unknown, why: string) => { if (!ok) throw new EngineError(why) }
 function save(tx: Tx, p: Prospect, action: string, reason: string, patch: Partial<Prospect> = {}): Prospect {
@@ -54,7 +55,7 @@ export function interruptProspectFollowUps(tx: Tx, customerId: string, why: stri
 }
 
 /** Même garde au départ, à l'échéance et avant traitement d'une relance en file. */
-export function prospectFollowUpBlock(s: NoviaState, profile: BusinessProfile, p: Prospect, now: Date, simulated: boolean, sent = 0): string | undefined {
+export function prospectFollowUpBlock(s: NoviaState, profile: BusinessProfile, p: Prospect, now: Date, simulated: boolean, sent = 0, exceptMessageId?: string): string | undefined {
   const c = s.customers.find(x => x.id === p.customerId)
   if (!c || c.anonymizedAt || p.stage !== 'waiting') return 'Demande sans destinataire éligible ou plus en attente.'
   if (!requirementsFor(profile, 'W01').every(r => requirementMet(r, simulated))) return 'Suivi prospect : responsabilité NOVIA, règles et modèle approuvé à vérifier.'
@@ -65,6 +66,8 @@ export function prospectFollowUpBlock(s: NoviaState, profile: BusinessProfile, p
   if (!s.settings.channels.sms || !c.phone) return 'Canal SMS non disponible pour ce contact.'
   const latestMarketing = [...c.consents].reverse().find(k => ['sms', 'all'].includes(k.channel) && k.purpose === 'marketing')
   if (!c.consent.marketing || latestMarketing?.state !== 'granted' || !latestMarketing.proofRef?.trim()) return 'Accord SMS marketing explicite avec preuve nécessaire sur le dernier accord.'
+  const cadence=marketingBlock(s,profile,c.id,'W01',now,simulated,exceptMessageId,p.followUp?.runId)
+  if(cadence) return cadence
   const d = evaluateW01FollowUp({ customer: c, appointments: s.appointments, runs: s.runs, now, rules: { ...profile.rules, sendWindow: s.settings.sendWindow }, timeZone: profile.identity.timezone.value, runId: p.followUp?.runId, followUpsSent: sent })
   return d.kind === 'send' ? undefined : d.reason
 }
