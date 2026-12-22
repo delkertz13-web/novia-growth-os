@@ -29,6 +29,7 @@ import type {
 } from '../../src/core/types'
 import { LIMITS, STATE_VERSION, type JournalEntry, type NoviaState, type OutboundMessage, type OutboxEntry } from '../../src/engine/model'
 import type { Sql } from '../infra/db'
+import { prospectsOf } from '../../src/core/prospects'
 
 export interface Actor {
   type: 'user' | 'novia' | 'system' | 'test'
@@ -251,8 +252,10 @@ export async function loadState(c: Sql, businessId: string): Promise<NoviaState>
     }),
   )
 
+  const prospects = (await q('select payload from prospects where business_id = $1 order by id')).map(r => r.payload)
   return {
     version: STATE_VERSION,
+    ...(prospects.length ? { prospects } : {}),
     businessId,
     seq: biz.seq,
     customers,
@@ -447,6 +450,16 @@ export async function saveState(c: Sql, prev: NoviaState, next: NoviaState, acto
        on conflict (business_id, key) do update set status = $5, attempts = $6, last_error = $7, payload = $8, updated_at = now()`,
       [b, o.key, o.kind, o.ref, o.status, o.attempts, o.lastError ?? null, payload, o.createdAt],
     )
+  }
+
+  /* E1 : état et historique, mêmes verrous/transaction et RLS que les autres entités. */
+  const priorProspects = byId(prospectsOf(prev))
+  for (const p of prospectsOf(next)) {
+    const old = priorProspects.get(p.id)
+    if (same(old, p)) continue
+    await run(`insert into prospects (business_id,id,customer_id,request_key,appointment_id,external_reference,payload) values ($1,$2,$3,$4,$5,$6,$7)
+      on conflict (business_id,id) do update set appointment_id=$5,external_reference=$6,payload=$7`, [b,p.id,p.customerId,p.captures[0].key,p.appointmentId ?? null,p.externalBookingRef ?? null,p])
+    for (const capture of p.captures.filter(x => !old?.captures.some(k => k.key === x.key))) await run('insert into prospect_capture_keys (business_id,key,prospect_id) values ($1,$2,$3)', [b,capture.key,p.id])
   }
 
   /* journal du moteur → audit (sans contenu) + décisions shadow */

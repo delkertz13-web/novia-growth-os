@@ -1,6 +1,6 @@
 # NOVIA — Offre commerciale de référence
 
-Offre de référence issue du Lot A, consolidée lors de la qualification du Lot B le 18 décembre 2026. Les tarifs restent des hypothèses non définitives.
+Offre de référence issue du Lot A, consolidée par B/D puis E1 le 22 décembre 2026. Les tarifs restent des hypothèses non définitives.
 
 ## Promesse
 
@@ -28,7 +28,7 @@ La formule proposée est un abonnement mensuel par établissement, accompagné d
 
 | Domaine | Vision | État prouvé aujourd'hui |
 |---|---|---|
-| Acquire | Acquisition, demandes entrantes, conversion et réservation | PARTIALLY IMPLEMENTED : réservation locale et FAQ testées ; pipeline d'acquisition manquant |
+| Acquire | Acquisition, demandes entrantes, conversion et réservation | IMPLEMENTED AND TESTED localement : capture privée, qualification, pipeline persistant, réservation liée et W01 shadow ; aucune collecte ni communication réelle |
 | Recovery | Rappels, annulations, absences et récupération | IMPLEMENTED AND TESTED dans le moteur local ; canaux réels BLOCKED BY EXTERNAL INTEGRATION |
 | SmartFill | Proposer les créneaux libres aux personnes éligibles | DEMO ONLY pour le résultat ; règles de filtrage testées, orchestration autonome MISSING |
 | Retention | Satisfaction, fidélité, prochain rendez-vous, réactivation | PARTIALLY IMPLEMENTED : retour conseillé ; séquences complètes MISSING |
@@ -53,7 +53,7 @@ Les communications réelles, la téléphonie, une synchronisation d'agenda, une 
 
 ### Encore à développer
 
-La réactivation complète, la satisfaction, les demandes d'avis Google, le parrainage, la conversion prospect complète et un SmartFill autonome de production restent à spécifier ou à développer. Ils ne doivent pas être vendus comme opérationnels.
+La réactivation complète, la satisfaction, les demandes d'avis Google, le parrainage et un SmartFill autonome de production restent à spécifier ou à développer. Ils ne doivent pas être vendus comme opérationnels. Le parcours prospect E1 est fonctionnel et persistant dans l’espace pilote local avec données synthétiques ; il ne collecte pas de demandes externes et ne communique pas avec une cliente réelle.
 
 ## Périmètre cible de l'offre principale — à construire selon la roadmap
 
@@ -72,7 +72,7 @@ Ces éléments décrivent la cible ; ils ne doivent pas être facturés ou annon
 
 ## Agendas et communications
 
-Le Lot D permet d’enregistrer un agenda faisant foi : Planity, autre agenda externe, agenda manuel ou NOVIA. L'objectif est la suppression de la double saisie ; cet objectif n'est pas encore atteint avec Planity. La matrice persistante contient treize responsabilités ; six sont effectivement contrôlées avant les communications ou décisions des capacités existantes, les autres préparent des parcours futurs. NOVIA inconnue, estimée ou non responsable ne prend pas l’initiative concernée. Cela n’active ni module futur ni transport réel. Voir `NOVIA-LOT-D-SETTINGS-MATRIX.md`. Notifications ou exports ne donnent pas une disponibilité temps réel.
+Le Lot D permet d’enregistrer un agenda faisant foi : Planity, autre agenda externe, agenda manuel ou NOVIA. L'objectif est la suppression de la double saisie ; cet objectif n'est pas encore atteint avec Planity. Depuis E1, la matrice persistante contient quatorze responsabilités (schéma2) ; sept capacités ont une garde effective, dont « suivi prospect » distinct des confirmations. Les profils antérieurs reçoivent cette nouvelle ligne inconnue. Les autres responsabilités préparent des parcours futurs. NOVIA inconnue, estimée ou non responsable ne prend pas l’initiative concernée. Cela n’active ni module futur ni transport réel. Voir `NOVIA-LOT-D-SETTINGS-MATRIX.md`. Notifications ou exports ne donnent pas une disponibilité temps réel.
 
 La configuration guidée propose les modes autonome et accompagné sur le même profil, avec sauvegarde et reprise. La cible de moins de 30 minutes reste non mesurée. Les préférences Reputation A/B/C, parrainage et campagnes sont enregistrables mais leurs programmes ne sont pas développés. Les tarifs 149 € HT/mois et 290 € HT de mise en place restent des hypothèses commerciales.
 

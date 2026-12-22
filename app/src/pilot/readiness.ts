@@ -34,6 +34,7 @@ export interface CapabilityReadiness {
 const factReq = (facts: Facts, key: string, label: string): Requirement => ({ label, status: factOf(facts, key).status })
 
 const CAPS: { id: Capability; title: string; extra?: (f: Facts) => Requirement[]; automation?: keyof NoviaSettings['automations'] }[] = [
+  { id: 'W01', title: 'Suivi prospect (planification humaine)' },
   { id: 'booking_online', title: 'Réservation en ligne par NOVIA' },
   { id: 'W02.confirmation', title: 'W02 · Confirmation de RDV' },
   { id: 'W02.reminder', title: 'W02 · Rappel de RDV' },

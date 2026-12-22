@@ -1,6 +1,6 @@
-# NOVIA — Lot E1 : périmètre proposé, non démarré
+# NOVIA — Lot E1 : périmètre de référence
 
-21 décembre 2026. **Attendre la validation du propriétaire.** D ne développe aucun parcours E1. Proposition à budget 0 €, uniquement local/synthétique, sans intégration, envoi réel, fusion ou déploiement.
+Périmètre proposé le 21 décembre, autorisé et développé le 22 décembre 2026 depuis D `fd1d17a`. Les sections ci-dessous conservent le cahier des charges préalable ; état livré et écarts : `NOVIA-LOT-E1-REPORT.md` et `NOVIA-LOT-E1-COVERAGE.md`. Budget 0 €, uniquement local/synthétique, sans intégration, envoi réel, fusion ou déploiement.
 
 ## Résultat attendu
 
@@ -23,7 +23,7 @@ Une professionnelle peut suivre une demande entrante synthétique, comprendre sa
 6. Rattacher la réservation par identifiant stable et conserver la source initiale ; ne pas créer de revenu confirmé ni causalité automatique. Ne pas compter deux fois une conversion.
 7. Ajouter les métriques du pipeline sur une période explicite, avec inconnus et taille de cohorte ; pas de comparaison de périodes différentes ni taux de conversion inventé.
 
-La relance W01 reste à spécifier avant codage : déclencheur, délai, finalité, responsabilité propre et arrêt. La matrice D n’a pas de ligne « suivi prospect » ; l’ajouter exige un contrat versionné compatible, une garde commune et des tests. Aucune réutilisation silencieuse de la responsabilité « confirmation de réservation ».
+Contrat W01 défini avant codage dans `NOVIA-LOT-E1-AUDIT.md` : déclencheur, délai, finalité, responsabilité propre et arrêt. La matrice D n’a pas de ligne « suivi prospect » ; l’ajouter exige un contrat versionné compatible, une garde commune et des tests. Aucune réutilisation silencieuse de la responsabilité « confirmation de réservation ».
 
 ## Critères d’acceptation proposés
 
@@ -41,4 +41,4 @@ La relance W01 reste à spécifier avant codage : déclencheur, délai, finalit�
 
 E2–E7, SmartFill autonome, satisfaction/réactivation/avis/parrainage/campagnes, téléphonie, transports, connecteur Planity, formulaire public collectant de vraies données, Google/GHL, paiement et cloud. Aucun achat ni compte client réel. Le parcours local ne vaut pas PILOT READY ou LIVE READY.
 
-Après validation seulement : branche distincte depuis une tête D explicitement validée, nouvelle PR brouillon, audit des contrats puis développement. Ne rien fusionner automatiquement.
+Branche E1 distincte depuis la tête D validée, nouvelle PR brouillon ciblant D. STOP avant E2, toute fusion, dépense ou intégration réelle.

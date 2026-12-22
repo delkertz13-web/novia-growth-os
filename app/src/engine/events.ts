@@ -24,6 +24,7 @@ import type {
   VoiceCall,
 } from '../core/types'
 import type { VoiceSettings } from './model'
+import type { ProspectCapture, ProspectClosure } from '../core/prospects'
 
 /** D'où vient l'entrée. Les sources `novia-*` sont internes ; les autres sont des fournisseurs. */
 export type InputSource =
@@ -42,6 +43,8 @@ export const isExternalSource = (s: InputSource) => !s.startsWith('novia-')
 
 /** Enveloppe commune : ce qui permet l'idempotence et l'isolation. */
 export interface Envelope {
+  /** Auteur imposé par l’application serveur, jamais par le formulaire. */
+  actorRef?: string
   /** unique PAR SOURCE : (source, eventId) n'est traité qu'une fois */
   eventId: string
   businessId: BusinessId
@@ -95,6 +98,14 @@ export type EventBody =
   | { type: 'ReminderDue'; appointmentId: string; hoursBefore: number }
 
 export type CommandBody =
+  | ({ type: 'ProspectCaptured' } & ProspectCapture)
+  | { type: 'ProspectClarified'; prospectId: string; expectedVersion: number; serviceId: string; question: string; constraints: string; missing: string[]; reason: string }
+  | { type: 'ProspectQualified'; prospectId: string; expectedVersion: number; reason: string }
+  | { type: 'ProspectProposed'; prospectId: string; expectedVersion: number; start: string; externalReference: string; externalChecked: boolean; reason: string }
+  | { type: 'ProspectAwaiting'; prospectId: string; expectedVersion: number; reason: string }
+  | { type: 'ProspectConverted'; prospectId: string; expectedVersion: number; externalChecked: boolean; appointmentId?: string; reason: string }
+  | { type: 'ProspectClosed'; prospectId: string; expectedVersion: number; closure: ProspectClosure; duplicateOf?: string; reason: string }
+  | { type: 'ProspectFollowUpScheduled'; prospectId: string; expectedVersion: number; reason: string }
   | { type: 'LaunchSmartFill'; opportunityId: string }
   | { type: 'ReplyAsPro'; conversationId: string; body: string }
   | { type: 'OpenConversation'; customerId: string; channel: ConversationChannel }

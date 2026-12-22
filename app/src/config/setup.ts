@@ -20,7 +20,7 @@ const number = (key: string, label: string, min: number, max: number): SetupFiel
 const choice = (key: string, label: string, choices: SetupField['choices'], required = false): SetupField => ({ key, label, kind: 'choice', choices, required })
 
 export const COMMUNICATIONS = [
-  ['booking', 'Confirmation de réservation'], ['reminder', 'Rappel avant rendez-vous'],
+  ['booking', 'Confirmation de réservation'], ['followUp', 'Suivi prospect'], ['reminder', 'Rappel avant rendez-vous'],
   ['change', 'Confirmation de modification'], ['cancellation', 'Confirmation d’annulation'],
   ['recoveryCancellation', 'Relance après annulation'], ['recoveryAbsence', 'Relance après absence'],
   ['smartfill', 'Proposition de créneau libéré'], ['satisfaction', 'Demande de satisfaction'],
@@ -44,7 +44,7 @@ export type SetupSection = 'business' | 'responsibilities' | 'communications' | 
 export const STEPS = ['depart', 'etablissement', 'prestations', 'horaires', 'agenda', 'responsabilites', 'communications', 'domaines', 'reputation', 'parrainage', 'campagnes', 'connaissances', 'clientes', 'synthese'] as const
 export type SetupStep = typeof STEPS[number]
 export interface Setup {
-  schemaVersion: 1
+  schemaVersion: 1 | 2
   version: number
   sections: Record<SetupSection, Record<string, Field<SetupValue>>>
   notes: Partial<Record<SetupSection, string>>
@@ -53,7 +53,7 @@ export interface Setup {
 export class SetupError extends Error {}
 export function emptySetup(): Setup {
   const sections = Object.fromEntries(Object.entries(SETUP_FIELDS).map(([key, fields]) => [key, Object.fromEntries(fields.map(f => [f.key, { value: f.kind === 'number' || f.kind === 'flag' ? null : '', status: 'unknown' }]))])) as Setup['sections']
-  return { schemaVersion: 1, version: 0, sections, notes: {}, journey: { mode: '', step: 'depart', visited: [] } }
+  return { schemaVersion: 2, version: 0, sections, notes: {}, journey: { mode: '', step: 'depart', visited: [] } }
 }
 
 function exact(o: unknown, allowed: string[], what: string): asserts o is Record<string, unknown> {
@@ -90,24 +90,33 @@ function validateSection(section: SetupSection, raw: unknown): Setup['sections']
 
 export function validateSetup(raw: unknown): Setup {
   exact(raw, ['schemaVersion', 'version', 'sections', 'notes', 'journey'], 'Configuration')
-  if (raw.schemaVersion !== 1 || !Number.isSafeInteger(raw.version) || Number(raw.version) < 0) throw new SetupError('Version de configuration invalide.')
+  if ((raw.schemaVersion !== 1 && raw.schemaVersion !== 2) || !Number.isSafeInteger(raw.version) || Number(raw.version) < 0) throw new SetupError('Version de configuration invalide.')
   exact(raw.sections, Object.keys(SETUP_FIELDS), 'Sections')
-  const sections = Object.fromEntries(Object.keys(SETUP_FIELDS).map(key => [key, validateSection(key as SetupSection, (raw.sections as Record<string, unknown>)[key])])) as Setup['sections']
+  const source = { ...(raw.sections as Record<string, unknown>) }
+  if (raw.schemaVersion === 1) {
+    const old = source.responsibilities as Record<string, unknown>
+    if (!old || Object.hasOwn(old, 'followUp')) throw new SetupError('Matrice ancienne invalide.')
+    source.responsibilities = { ...old, followUp: { value: '', status: 'unknown' } }
+  }
+  const sections = Object.fromEntries(Object.keys(SETUP_FIELDS).map(key => [key, validateSection(key as SetupSection, source[key])])) as Setup['sections']
   exact(raw.notes, Object.keys(SETUP_FIELDS), 'Notes')
   if (Object.values(raw.notes).some(n => typeof n !== 'string' || n.length > 600)) throw new SetupError('Note trop longue.')
   exact(raw.journey, ['mode', 'step', 'visited'], 'Progression')
   const j = raw.journey
   if (!['', 'self', 'assisted'].includes(String(j.mode)) || !STEPS.includes(j.step as SetupStep) || !Array.isArray(j.visited) || j.visited.length > STEPS.length || j.visited.some(k => !STEPS.includes(k)) || new Set(j.visited).size !== j.visited.length) throw new SetupError('Progression invalide.')
-  return { schemaVersion: 1, version: Number(raw.version), sections, notes: raw.notes as Setup['notes'], journey: { mode: j.mode as Setup['journey']['mode'], step: j.step as SetupStep, visited: j.visited as SetupStep[] } }
+  return { schemaVersion: 2, version: Number(raw.version), sections, notes: raw.notes as Setup['notes'], journey: { mode: j.mode as Setup['journey']['mode'], step: j.step as SetupStep, visited: j.visited as SetupStep[] } }
 }
 
 /** Patch atomique d'un bloc, jamais une écriture issue d'une ancienne version. */
 export function patchSetup(current: Setup | undefined, patch: unknown): Setup {
-  const before = current ?? emptySetup()
+  const before = current ? validateSetup(current) : emptySetup()
   exact(patch, ['section', 'data', 'note', 'expectedVersion'], 'Enregistrement')
   if (patch.expectedVersion !== before.version) throw new SetupError('Cette configuration a changé sur un autre écran. Rechargez avant d’enregistrer vos modifications.')
   if (patch.section === 'journey') return validateSetup({ ...before, version: before.version + 1, journey: patch.data })
   const section = patch.section as SetupSection
   if (!Object.hasOwn(SETUP_FIELDS, section) || typeof patch.note !== 'string' || patch.note.length > 600) throw new SetupError('Section ou note invalide.')
-  return validateSetup({ ...before, version: before.version + 1, sections: { ...before.sections, [section]: patch.data }, notes: { ...before.notes, [section]: patch.note } })
+  // Ancien éditeur D : omet la nouvelle ligne, conserve son état actuel sans l'autoriser.
+  const data = section === 'responsibilities' && patch.data && typeof patch.data === 'object' && !Array.isArray(patch.data) && !Object.hasOwn(patch.data, 'followUp')
+    ? { ...patch.data, followUp: before.sections.responsibilities.followUp } : patch.data
+  return validateSetup({ ...before, version: before.version + 1, sections: { ...before.sections, [section]: data }, notes: { ...before.notes, [section]: patch.note } })
 }

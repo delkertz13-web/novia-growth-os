@@ -26,6 +26,8 @@ import { buildCustomerRows } from './customers'
 import { reactionFor, type Reaction } from './reactions'
 import { buildTimeline } from './timeline'
 import { voiceStats } from './voice'
+import { prospectsOf, prospectSlots, prospectMetrics, type Prospect, type ProspectCapture } from '../core/prospects'
+import type { CommandBody } from '../engine/events'
 
 export type IntentResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
@@ -132,6 +134,11 @@ export function createNovia(engine: Engine, opts: { demo?: (novia: NoviaCore) =>
   }
 
   const pro = {
+    captureProspect: (input: ProspectCapture) => run<Prospect>({ type: 'ProspectCaptured', ...input }),
+    changeProspect: (input: Extract<CommandBody, { prospectId: string }>) => run<Prospect>(input),
+    prospects: () => prospectsOf(snapshot()),
+    prospectMetrics: (from: Date, to: Date) => prospectMetrics(snapshot(), from, to),
+    prospectSlots: (serviceId: string, day: Date) => prospectSlots(snapshot(), profile, serviceId, day, engine.now(), engine.execution === 'simulated'),
     /* ---------- Rendez-vous ---------- */
     confirmPresence: (appointmentId: string) => recordOutcome(appointmentId, 'present'),
     declareAbsence: (appointmentId: string) => recordOutcome(appointmentId, 'absent'),

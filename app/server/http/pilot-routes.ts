@@ -78,7 +78,7 @@ export async function pilotRoutes(x: PilotRouteContext): Promise<boolean> {
     const version = await app.pilotChange(b, (c) => createTemplateDraft(c, b, body.key as TemplateId, body.body as string, actor, x.now()))
     return x.send(200, { version }), true
   }
-  const tpl = /^\/templates\/(W0[234]\.[a-z]+)\/(\d{1,6})\/(approve|archive)$/.exec(sub)
+  const tpl = /^\/templates\/(W0[1234]\.[a-z]+)\/(\d{1,6})\/(approve|archive)$/.exec(sub)
   if (tpl && method === 'POST') {
     owner()
     const [, key, v, op] = tpl

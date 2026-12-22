@@ -67,6 +67,7 @@ export function Dashboard() {
       </header>
       <p className="c-intro">Voici ce qui mérite votre attention. Vous gardez la main sur chaque décision.</p>
       <ReadState state={data} onRefresh={simulated ? undefined : refreshing} />
+      {!simulated&&<section className="c-notice" aria-label="Demandes à traiter"><strong>{novia.pro.prospects().filter(p=>p.stage!=='converted'&&p.stage!=='closed').length} demande(s) à traiter</strong><p>Clarifications, propositions et décisions humaines.</p><Link className="btn btn--ghost" to="/pro/demandes">Ouvrir les demandes et prospects</Link></section>}
       {!simulated && <button className="btn btn--ghost btn--sm" disabled={data.phase === 'loading' || data.phase === 'refreshing'} onClick={refreshing}>Actualiser les données NOVIA</button>}
       {checks.length > 0 && <section className="c-notice" aria-label="Données à vérifier"><strong>Données à vérifier</strong><ul>{checks.map(c => <li key={c}>{c}</li>)}</ul><p>Une estimation n’autorise pas une automatisation. <Link to="/pro/reglages">Consulter les réglages</Link></p></section>}
       <nav className="c-priorities" aria-label="Priorités de votre journée">

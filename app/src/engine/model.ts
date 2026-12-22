@@ -17,6 +17,7 @@ import type {
   WaitlistEntry,
   WorkflowRun,
 } from '../core/types'
+import type { Prospect } from '../core/prospects'
 
 export type { VoiceMode, VoiceSettings } from '../core/types'
 
@@ -98,6 +99,8 @@ export interface JournalEntry {
 }
 
 export interface NoviaState {
+  /** E1, optionnel pour les états locaux antérieurs ; migration logique vers une liste vide. */
+  prospects?: Prospect[]
   /** version du schéma de l'état */
   version: number
   businessId: BusinessId

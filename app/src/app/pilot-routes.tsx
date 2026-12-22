@@ -16,9 +16,12 @@ import { Summary } from '../pilot/ui/Summary'
 import { Templates } from '../pilot/ui/Templates'
 import { agendaEvidence } from '../pro/cockpitModel'
 import { Setup } from '../pilot/ui/Setup'
+import { Acquisition } from '../pilot/ui/Acquisition'
 
 export const extraRootRoutes: RouteObject[] = []
 export const extraProRoutes: RouteObject[] = [
+  { path: 'demandes', element: <Acquisition /> },
+  { path: 'demandes/:prospectId', element: <Acquisition /> },
   { path: 'configuration', element: <Setup /> },
   { path: 'configuration/:step', element: <Setup /> },
   { path: 'pilote', element: <PilotHome /> },
@@ -37,6 +40,7 @@ export const extraProRoutes: RouteObject[] = [
 export function ExtraHubTiles() {
   return (
     <>
+      <Link to="/pro/demandes" className="hub__tile"><Icon name="message" size={20}/><strong>Demandes et prospects</strong><span>Qualification, contrôle humain et conversion</span></Link>
       <Link to="/pro/configuration" className="hub__tile"><Icon name="settings" size={20} /><strong>Mon établissement</strong><span>Configurer ou reprendre la préparation</span></Link>
       <Link to="/pro/pilote" className="hub__tile">
         <Icon name="sparkle" size={20} />

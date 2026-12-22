@@ -39,6 +39,7 @@ export async function saveFact(c: Sql, businessId: string, key: string, input: u
 /* ---------- Modèles de messages ---------- */
 
 export const TEMPLATE_META: Record<TemplateId, { workflow: string; purpose: 'transactional' | 'marketing'; label: string; variables: string[] }> = {
+  'W01.followup': { workflow: 'W01', purpose: 'marketing', label: 'Suivi prospect (promotionnel)', variables: ['business', 'firstName'] },
   'W02.confirmation': { workflow: 'W02', purpose: 'transactional', label: 'Confirmation de RDV', variables: ['business', 'firstName', 'service', 'when'] },
   'W02.reschedule': { workflow: 'W02', purpose: 'transactional', label: 'RDV déplacé', variables: ['business', 'firstName', 'service', 'when', 'reminders'] },
   'W02.reminder': { workflow: 'W02', purpose: 'transactional', label: 'Rappel de RDV', variables: ['business', 'firstName', 'service', 'when'] },

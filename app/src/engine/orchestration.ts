@@ -51,10 +51,12 @@ import {
 } from '../core/workflows'
 import { triage, type Triage } from '../core/triage'
 import type { ContactInput, InputOf, NoviaInput } from './events'
+import { actOnProspect, advanceProspectFollowUp, captureProspect, interruptProspectFollowUps } from './acquisition'
 import { LIMITS, type DecisionDetail, type ExecutionMode, type JournalEntry, type NoviaState, type OutboundMessage, type OutboxEntry } from './model'
 
 /** capacité dont dépend chaque modèle de message */
 const capabilityOf: Record<TemplateId, Capability> = {
+  'W01.followup': 'W01',
   'W02.confirmation': 'W02.confirmation',
   'W02.reschedule': 'W02.reschedule',
   'W02.reminder': 'W02.reminder',
@@ -167,6 +169,12 @@ export class Tx {
       this.journal('duplicate', `Envoi déjà décidé (${m.key}) : ignoré.`, { customerId: m.customer.id, appointmentId: m.appointmentId })
       return undefined
     }
+    // E1 crée volontairement des contacts sans accord : même une confirmation W02
+    // ne doit pas présumer un consentement simplement parce qu'un RDV est enregistré.
+    if (!m.customer.consent.transactional) {
+      this.decision({ workflow: m.template.slice(0, 3), action: m.purpose, result: 'BLOCKED', reason: 'Pas d’accord aux messages de service : aucun message automatique.' }, { customerId: m.customer.id, appointmentId: m.appointmentId })
+      return undefined
+    }
     const template = this.profile.templates[m.template]
     if (!this.allowed(`Message ${m.purpose}`, requirementsFor(this.profile, capabilityOf[m.template]), { customerId: m.customer.id, appointmentId: m.appointmentId })) return undefined
     const msg: OutboundMessage = {
@@ -175,7 +183,7 @@ export class Tx {
       appointmentId: m.appointmentId,
       channel: 'sms',
       purpose: m.purpose,
-      body: renderTemplate(template.value, m.vars),
+      body: renderTemplate(template?.value ?? '', m.vars),
       id: this.id('m'),
       at: this.at,
       businessId: this.state.businessId,
@@ -501,6 +509,7 @@ export function joinWaitlist(tx: Tx, e: InputOf<'WaitlistJoined'>): WaitlistEntr
 }
 
 export function setHumanTakeover(tx: Tx, customerId: string, value: boolean) {
+  if (value) interruptProspectFollowUps(tx, customerId, 'Reprise humaine : nouvelle planification explicite nécessaire.', true)
   if (!tx.customer(customerId)) throw new EngineError('Cliente introuvable')
   const t = tx.now
   const rules = tx.rules()
@@ -508,7 +517,7 @@ export function setHumanTakeover(tx: Tx, customerId: string, value: boolean) {
     const customers = s.customers.map((c) => (c.id === customerId ? { ...c, humanTakeover: value } : c))
     const customer = customers.find((c) => c.id === customerId)!
     const runs = s.runs.map((r) =>
-      r.customerId !== customerId
+      r.customerId !== customerId || r.workflow === 'W01'
         ? r
         : value
           ? pauseRun(r, t)
@@ -533,6 +542,7 @@ export function setHumanTakeover(tx: Tx, customerId: string, value: boolean) {
 export function advanceSequence(tx: Tx, runId: string) {
   const run = tx.state.runs.find((r) => r.id === runId)
   if (!run) return
+  if (run.workflow === 'W01') return advanceProspectFollowUp(tx, runId)
   const customer = tx.customer(run.customerId)!
   const source = run.appointmentId ? tx.appointment(run.appointmentId) : undefined
   const ctx = { customer, appointments: tx.state.appointments, runs: tx.state.runs, now: tx.now, rules: tx.rules(), timeZone: tx.tz, sourceAppointment: source }
@@ -700,6 +710,7 @@ export function changeConsent(tx: Tx, customerId: string, change: InputOf<'Conse
   if (!customer) throw new EngineError('Cliente introuvable')
   const updated = applyConsent(customer, { id: tx.id('k'), at: tx.at, ...change })
   tx.update((s) => ({ ...s, customers: upsert(s.customers, updated) }))
+  if (updated.optOut || !updated.consent.transactional || !updated.consent.marketing) interruptProspectFollowUps(tx, customerId, updated.optOut ? 'STOP : suivi prospect arrêté.' : 'Consentement retiré : suivi suspendu.', !updated.optOut)
   if (updated.optOut !== customer.optOut) {
     tx.journal('decision', updated.optOut ? 'Opposition (STOP) enregistrée : NOVIA n’initie plus rien de commercial.' : 'Réinscription explicite enregistrée.', { customerId })
     if (tx.ctx.has.crm) tx.enqueue('crm.optout', customerId, `crm:optout:${customerId}:${updated.consents.length}`)
@@ -819,10 +830,15 @@ const attendanceOutcome = (attended: boolean): ValidationOutcome => (attended ? 
 /** Applique UNE entrée à la transaction. Lève EngineError (refus métier lisible). */
 export function decide(tx: Tx, input: NoviaInput): unknown {
   switch (input.type) {
+    case 'ProspectCaptured': return captureProspect(tx, input)
+    case 'ProspectClarified': case 'ProspectQualified': case 'ProspectProposed': case 'ProspectAwaiting': case 'ProspectConverted': case 'ProspectClosed': case 'ProspectFollowUpScheduled': return actOnProspect(tx, input)
     case 'ContactUpserted':
       return upsertContact(tx, input.contact, input.leadSource)
-    case 'BookingCreated':
-      return createBooking(tx, input)
+    case 'BookingCreated': {
+      const a = createBooking(tx, input)
+      interruptProspectFollowUps(tx, a.customerId, 'Réservation enregistrée : vérifier le rattachement de la demande.')
+      return a
+    }
     case 'AttendanceRecorded':
       return recordOutcome(tx, input.appointmentId, attendanceOutcome(input.attended), input.statusSource)
     case 'BookingCancelled':

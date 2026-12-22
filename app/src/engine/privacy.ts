@@ -12,10 +12,12 @@
  */
 import type { NoviaState } from './model'
 import type { Customer } from '../core/types'
+import { prospectsOf } from '../core/prospects'
 
 export const ERASED = '[contenu supprimé]'
 
 export interface CustomerExport {
+  prospects: ReturnType<typeof prospectsOf>
   exportedAt: string
   businessId: string
   customer: Omit<Customer, 'consents'>
@@ -33,6 +35,7 @@ export function exportCustomer(state: NoviaState, customerId: string, at: Date):
   const { consents, ...customer } = c
   return {
     exportedAt: at.toISOString(),
+    prospects: prospectsOf(state).filter(p => p.customerId === customerId),
     businessId: state.businessId,
     customer,
     consents,
@@ -51,6 +54,7 @@ export function anonymizeCustomer(state: NoviaState, customerId: string, at: Dat
   const iso = at.toISOString()
   return {
     ...state,
+    prospects: prospectsOf(state).map(p => p.customerId !== customerId ? p : { ...p, anonymizedAt: iso, sourceRef: ERASED, question: ERASED, constraints: ERASED, missing: [], externalBookingRef: undefined, captures: p.captures.map(c => ({ ...c, fingerprint: ERASED })), history: p.history.map(h => ({ ...h, reason: ERASED })), ...(p.proposal ? { proposal: { ...p.proposal, reference: ERASED } } : {}), ...(p.followUp ? { followUp: { ...p.followUp, status: 'stopped' as const, reason: ERASED } } : {}) }),
     customers: state.customers.map((x) =>
       x.id !== customerId
         ? x

@@ -1,6 +1,6 @@
 # NOVIA — Roadmap Sales-Ready
 
-Consolidation documentaire du 18 décembre 2026, actualisée par les Lots B.1/C puis D le 21 décembre. Aucune orchestration E n'est développée dans ces lots. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
+Consolidation documentaire du 18 décembre 2026, actualisée par B.1/C/D puis E1 le 22 décembre 2026. E1 ajoute le parcours prospect local au moteur partagé ; E2–E7 restent hors développement. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
 
 ## Conditions de passage
 
@@ -21,7 +21,7 @@ Statuts des fonctionnalités : **IMPLEMENTED AND TESTED** (logique locale prouv�
 - **B / B.1 — SALES DEMO MODE :** base `17ded03`, commit initial `ec4b31e`, qualification précédente `2a18fe2`, puis clôture fonctionnelle sur la même branche et PR #9. Mode `/presenter`, avant/après et STOP entrant réalisés ; historique préservé. Voir `NOVIA-LOT-B-REPORT.md` et les preuves B.1.
 - **C — Cockpit et expérience professionnelle :** réalisé et testé localement sur la base B `e854489` ; priorités, raisons/sources, contrôle humain, résultats par niveau/période, agenda et panneaux accessibles. Qualification Chrome/WebKit à 1440/393/320 px et parcours ciblé Safari natif iPhone 16 ; défilement de l’accueil confirmé manuellement par le propriétaire. Rapport `NOVIA-LOT-C-REPORT.md` ; aucune nouvelle capacité E ou intégration réelle.
 - **D — Onboarding professionnel :** réalisé localement depuis `27b27d1` sur `sales/lot-d-onboarding`. Parcours autonome/accompagné de 14 étapes, configuration persistante versionnée, quatre agendas, matrice de 13 responsabilités dont six gardes effectives, préférences E explicitement préparatoires, import/FAQ/textes P3 réutilisés et plafond observation. Voir `NOVIA-LOT-D-REPORT.md` et `NOVIA-LOT-D-SETTINGS-MATRIX.md` pour les preuves et limites, notamment Safari natif. Aucun passage automatique en service réel.
-- **E — Workflows de croissance :** sous-lots ci-dessous ; socle propriétaire partagé, aucun moteur indépendant par domaine.
+- **E — Workflows de croissance :** E1 livré en local sur la base D `fd1d17a` ; sous-lots suivants proposés ci-dessous. Socle propriétaire partagé, aucun moteur indépendant par domaine.
 - **F — Commercialisation et mise en service :** proposition, contrat, support, incidents, export/arrêt, coûts vérifiés et critères d'acceptation avant un établissement réel.
 - **P3.5 / P4 :** cloud PENDING, sans dépense ; intégrations réelles soumises à qualification/validation explicites.
 
@@ -29,7 +29,7 @@ Statuts des fonctionnalités : **IMPLEMENTED AND TESTED** (logique locale prouv�
 
 | Domaine de travail | Sous-lot | État réel |
 |---|---|---|
-| Acquire | E1 | PARTIALLY IMPLEMENTED : réservation, FAQ ; pipeline MISSING |
+| Acquire | E1 | IMPLEMENTED AND TESTED localement : capture privée, pipeline persistant, qualification, réservation liée et W01 shadow ; collecte/transports réels bloqués |
 | Recovery | E2 | IMPLEMENTED AND TESTED localement ; transports réels bloqués |
 | SmartFill | E2 | Règles testées, résultat DEMO ONLY ; orchestration autonome MISSING |
 | Retention | E3 / E4 | PARTIALLY IMPLEMENTED : retour conseillé ; séquences MISSING |
@@ -42,8 +42,8 @@ Le moteur `src/engine` conserve événements, gardes, orchestration, idempotence
 
 ## E1 — Acquisition et conversion
 
-- **Existant :** réservation cliente, source d'attribution, triage/FAQ et garde `evaluateW01FollowUp` ; PARTIALLY IMPLEMENTED.
-- **Manquant :** capture/qualification de demandes, pipeline, suivi des non-converties et conversion complète ; MISSING.
+- **Existant :** parcours privé `/pro/demandes`, capture idempotente et dédoublonnage prudent, qualification/FAQ vérifiées, proposition revue puis réservation liée, clôtures, métriques de cohorte et W01 promotionnel à planification explicite. Même moteur, échéances et PostgreSQL/RLS ; IMPLEMENTED AND TESTED dans le périmètre synthétique local. Voir `NOVIA-LOT-E1-REPORT.md`.
+- **Manquant :** collecte externe autorisée, transports réels, synchronisation d’agenda, exploitation à grande échelle et qualification d’un établissement réel. W01 E1 est plafonné à une relance locale par demande ; aucune cadence multicanal E2.
 - **Dépendances :** profil, source de demande, consentement par finalité, agenda faisant autorité et événements.
 - **Acceptation :** demande synthétique → qualification → proposition → réservation ; source unique conservée ; doublon ignoré ; STOP/main humaine bloque la relance ; source d'agenda non fiable interdit les disponibilités inventées.
 - **Gratuit en local :** contrats, formulaires fictifs, pipeline, événements et tests ; collecte réelle et transports restent BLOCKED BY EXTERNAL INTEGRATION.
@@ -51,7 +51,7 @@ Le moteur `src/engine` conserve événements, gardes, orchestration, idempotence
 ## E2 — Relances, Recovery et SmartFill
 
 - **Existant :** W02–W04, échéances, STOP, contrôle humain, idempotence et attribution IMPLEMENTED AND TESTED ; filtrage SmartFill testé, acceptation DEMO ONLY.
-- **Manquant :** orchestration SmartFill autonome, concurrence entre candidats, expiration, reprise sur panne et exploitation des préférences de jours/quotas partagés. D enregistre la matrice complète ; seules les six capacités existantes ont une garde effective. PARTIALLY IMPLEMENTED.
+- **Manquant :** orchestration SmartFill autonome, concurrence entre candidats, expiration, reprise sur panne et exploitation des préférences de jours/quotas partagés. D enregistre la matrice complète ; E1 porte à sept les capacités avec garde de responsabilité effective, dont le suivi prospect distinct (schéma2, quatorze lignes). Les préférences avancées E2 ne constituent pas une orchestration livrée. PARTIALLY IMPLEMENTED.
 - **Dépendances :** agenda fiable, paramètres par communication, fraîcheur et identifiants de source ; transports réels séparés.
 - **Acceptation :** annulation/absence → une seule séquence ; revérification avant chaque action ; aucun envoi si l'agenda s'en charge ; une seule réservation même avec acceptations concurrentes ; arrêt sur report, réservation, STOP, main humaine ou expiration ; réservation jamais confondue avec CA confirmé.
 - **Gratuit en local :** orchestrateur partagé, simulations d'événements concurrents, décisions et tests PostgreSQL ; aucun scraping Planity.
@@ -105,4 +105,4 @@ Appels et réservations scriptés testés : DEMO ONLY. Téléphonie réelle BLOC
 
 Sources officielles consultées le 18 décembre 2026 : [Google — faux engagement](https://support.google.com/contributionpolicy/answer/7400114), [Google — éligibilité et propriété](https://support.google.com/business/answer/13763036), [CNIL — communications électroniques](https://www.cnil.fr/fr/communication-electronique-quelles-regles), [CNIL — parrainage et jeux-concours](https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf). Les critères ci-dessus sont des choix de conception prudents ; la mise en service exigera de vérifier les règles applicables au parcours réellement activé.
 
-**Arrêt avant Lot E1 :** D prépare les réglages, sans développer les parcours E. Le périmètre proposé d’E1 figure dans `NOVIA-LOT-E1-SCOPE.md` ; validation explicite requise avant développement, fusion, dépense ou intégration réelle.
+**Arrêt avant Lot E2 :** E1 est livré et qualifié localement sur la base D validée, dans une nouvelle PR brouillon sans fusion. Le périmètre E2 proposé figure dans `NOVIA-LOT-E2-SCOPE.md` ; validation explicite requise avant son développement, toute fusion, dépense ou intégration réelle.

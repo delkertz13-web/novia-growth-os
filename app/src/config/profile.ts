@@ -25,7 +25,7 @@ export interface ApprovedAnswer {
  * Modèles des messages que NOVIA envoie d'elle-même. Variables : {business}, {firstName},
  * {service}, {when}, {reminders}. Un modèle non vérifié bloque l'envoi réel.
  */
-export type TemplateId = 'W02.confirmation' | 'W02.reschedule' | 'W02.reminder' | 'W03.recovery' | 'W04.recovery'
+export type TemplateId = 'W01.followup' | 'W02.confirmation' | 'W02.reschedule' | 'W02.reminder' | 'W03.recovery' | 'W04.recovery'
 
 export interface Break {
   /** 0 = dimanche … 6 = samedi */
@@ -110,7 +110,7 @@ export interface BusinessProfile {
   attribution: Field<AttributionPolicy>
   /** réglages initiaux d'une nouvelle entreprise (la pro les modifie ensuite dans NOVIA) */
   defaultSettings: NoviaSettings
-  templates: Record<TemplateId, Field<string>>
+  templates: Record<Exclude<TemplateId, 'W01.followup'>, Field<string>> & { 'W01.followup'?: Field<string> }
   /** réponses que NOVIA peut donner seule (approuvées par la pro) */
   approvedAnswers: Field<ApprovedAnswer[]>
   /** sujets que NOVIA ne traite jamais seule */
