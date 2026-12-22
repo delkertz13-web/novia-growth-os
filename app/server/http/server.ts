@@ -15,9 +15,11 @@ import type { BusinessProfile } from '../../src/config/profile'
 import type { NoviaApp } from '../application/novia'
 import { AuthError, SESSION_DAYS, type Auth, type SessionUser } from '../application/auth'
 import { BusinessNotFound, type Db } from '../infra/db'
-import { ProfileError, listBusinessesOf, saveProfile } from '../repositories/business'
+import { ProfileError, listBusinessesOf, loadStoredProfile, saveProfile, validatePilotProfile } from '../repositories/business'
+import { equalConfiguration } from '../../src/config/equality'
 import { InputError, parseCommand, parseTestEvent } from './validate'
 import { OnboardingError } from '../../src/pilot/onboarding'
+import { SetupError } from '../../src/config/setup'
 import { PilotError } from '../repositories/pilot'
 import { pilotRoutes } from './pilot-routes'
 import { systemClock, type ServerClock } from '../infra/shadow-providers'
@@ -247,7 +249,13 @@ export function createHttpServer(deps: { app: NoviaApp; auth: Auth; db: Db; conf
       if (sub === '/profile' && method === 'PUT') {
         requireMember(user, businessId, 'OWNER')
         const body = (await readJson(req)) as { profile?: BusinessProfile }
-        await db.businessTx(businessId, (c) => saveProfile(c, businessId, body.profile as BusinessProfile, actor))
+        await db.businessTx(businessId, async (c) => {
+          const next = validatePilotProfile(body.profile as BusinessProfile, businessId)
+          const old = await loadStoredProfile(c, businessId)
+          // Un ancien client peut omettre D ; il ne doit ni effacer D ni contourner son contrôle de version.
+          if (next.setup !== undefined && !equalConfiguration(next.setup, old.setup)) throw new InputError('Modifiez la configuration guidée par bloc avec sa version, puis rechargez le profil.')
+          await saveProfile(c, businessId, { ...next, ...(old.setup ? { setup: old.setup } : {}) }, actor)
+        })
         return send(res, 200, { ok: true })
       }
       const cm = /^\/customers\/([A-Za-z0-9_-]{1,80})\/(export|anonymize)$/.exec(sub)
@@ -307,7 +315,7 @@ export function createHttpServer(deps: { app: NoviaApp; auth: Auth; db: Db; conf
       await route(req, res, url)
     } catch (e) {
       const status =
-        e instanceof HttpError ? e.status : e instanceof InputError || e instanceof ProfileError || e instanceof OnboardingError || e instanceof PilotError ? 400 : e instanceof AuthError ? 401 : e instanceof BusinessNotFound ? 404 : 500
+        e instanceof HttpError ? e.status : e instanceof InputError || e instanceof ProfileError || e instanceof OnboardingError || e instanceof SetupError || e instanceof PilotError ? 400 : e instanceof AuthError ? 401 : e instanceof BusinessNotFound ? 404 : 500
       // aucune donnée personnelle ni détail interne dans la réponse ou dans le journal technique
       const message = status === 500 ? 'Erreur interne.' : e instanceof Error ? e.message : 'Erreur.'
       if (status === 500) log({ level: 'error', path: maskPath(url.pathname), error: e instanceof Error ? e.name : 'unknown' })

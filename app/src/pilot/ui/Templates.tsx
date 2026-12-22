@@ -41,7 +41,7 @@ function TemplateCard({ id, data, onChanged }: { id: TemplateId; data: Onboardin
     <section className="pl-card">
       <div className="pl-row pl-row--between">
         <h3>
-          {meta.workflow} · {meta.label}
+            {meta.label}
         </h3>
         <span className={`pl-tag pl-tag--${approved ? 'ok' : 'blocked'}`}>{approved ? `v${approved.version} approuvée` : 'Aucune version approuvée'}</span>
       </div>

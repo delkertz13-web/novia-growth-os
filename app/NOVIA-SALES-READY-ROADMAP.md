@@ -1,6 +1,6 @@
 # NOVIA — Roadmap Sales-Ready
 
-Consolidation documentaire du 18 décembre 2026, actualisée par les Lots B.1 et C le 20 décembre. Aucune fonctionnalité E n'est développée dans ces lots. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
+Consolidation documentaire du 18 décembre 2026, actualisée par les Lots B.1/C puis D le 21 décembre. Aucune orchestration E n'est développée dans ces lots. Le développement local ne dépend pas d'un entretien avec une amie ou une professionnelle.
 
 ## Conditions de passage
 
@@ -20,7 +20,7 @@ Statuts des fonctionnalités : **IMPLEMENTED AND TESTED** (logique locale prouv�
 - **A — Offre et modèle économique :** fond validé, commit `17ded03`, PR #8 documentaire ouverte ; aucune fusion automatique. Prix hypothétiques inchangés.
 - **B / B.1 — SALES DEMO MODE :** base `17ded03`, commit initial `ec4b31e`, qualification précédente `2a18fe2`, puis clôture fonctionnelle sur la même branche et PR #9. Mode `/presenter`, avant/après et STOP entrant réalisés ; historique préservé. Voir `NOVIA-LOT-B-REPORT.md` et les preuves B.1.
 - **C — Cockpit et expérience professionnelle :** réalisé et testé localement sur la base B `e854489` ; priorités, raisons/sources, contrôle humain, résultats par niveau/période, agenda et panneaux accessibles. Qualification Chrome/WebKit à 1440/393/320 px et parcours ciblé Safari natif iPhone 16 ; défilement de l’accueil confirmé manuellement par le propriétaire. Rapport `NOVIA-LOT-C-REPORT.md` ; aucune nouvelle capacité E ou intégration réelle.
-- **D — Onboarding professionnel :** non démarré. Transformer la préparation P3 en configuration accompagnée ; identité, agenda de référence, responsabilités de communication, preuves et blocages conservés. Périmètre proposé dans `NOVIA-LOT-D-SCOPE.md` ; validation explicite nécessaire.
+- **D — Onboarding professionnel :** réalisé localement depuis `27b27d1` sur `sales/lot-d-onboarding`. Parcours autonome/accompagné de 14 étapes, configuration persistante versionnée, quatre agendas, matrice de 13 responsabilités dont six gardes effectives, préférences E explicitement préparatoires, import/FAQ/textes P3 réutilisés et plafond observation. Voir `NOVIA-LOT-D-REPORT.md` et `NOVIA-LOT-D-SETTINGS-MATRIX.md` pour les preuves et limites, notamment Safari natif. Aucun passage automatique en service réel.
 - **E — Workflows de croissance :** sous-lots ci-dessous ; socle propriétaire partagé, aucun moteur indépendant par domaine.
 - **F — Commercialisation et mise en service :** proposition, contrat, support, incidents, export/arrêt, coûts vérifiés et critères d'acceptation avant un établissement réel.
 - **P3.5 / P4 :** cloud PENDING, sans dépense ; intégrations réelles soumises à qualification/validation explicites.
@@ -51,7 +51,7 @@ Le moteur `src/engine` conserve événements, gardes, orchestration, idempotence
 ## E2 — Relances, Recovery et SmartFill
 
 - **Existant :** W02–W04, échéances, STOP, contrôle humain, idempotence et attribution IMPLEMENTED AND TESTED ; filtrage SmartFill testé, acceptation DEMO ONLY.
-- **Manquant :** orchestration SmartFill autonome, concurrence entre candidats, expiration, reprise sur panne et matrice complète de responsabilité externe ; PARTIALLY IMPLEMENTED.
+- **Manquant :** orchestration SmartFill autonome, concurrence entre candidats, expiration, reprise sur panne et exploitation des préférences de jours/quotas partagés. D enregistre la matrice complète ; seules les six capacités existantes ont une garde effective. PARTIALLY IMPLEMENTED.
 - **Dépendances :** agenda fiable, paramètres par communication, fraîcheur et identifiants de source ; transports réels séparés.
 - **Acceptation :** annulation/absence → une seule séquence ; revérification avant chaque action ; aucun envoi si l'agenda s'en charge ; une seule réservation même avec acceptations concurrentes ; arrêt sur report, réservation, STOP, main humaine ou expiration ; réservation jamais confondue avec CA confirmé.
 - **Gratuit en local :** orchestrateur partagé, simulations d'événements concurrents, décisions et tests PostgreSQL ; aucun scraping Planity.
@@ -105,4 +105,4 @@ Appels et réservations scriptés testés : DEMO ONLY. Téléphonie réelle BLOC
 
 Sources officielles consultées le 18 décembre 2026 : [Google — faux engagement](https://support.google.com/contributionpolicy/answer/7400114), [Google — éligibilité et propriété](https://support.google.com/business/answer/13763036), [CNIL — communications électroniques](https://www.cnil.fr/fr/communication-electronique-quelles-regles), [CNIL — parrainage et jeux-concours](https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf). Les critères ci-dessus sont des choix de conception prudents ; la mise en service exigera de vérifier les règles applicables au parcours réellement activé.
 
-**Arrêt avant Lot D :** cette roadmap prépare les travaux ; aucune fonction D/E, fusion, dépense ou intégration réelle n'est autorisée par sa seule description.
+**Arrêt avant Lot E1 :** D prépare les réglages, sans développer les parcours E. Le périmètre proposé d’E1 figure dans `NOVIA-LOT-E1-SCOPE.md` ; validation explicite requise avant développement, fusion, dépense ou intégration réelle.

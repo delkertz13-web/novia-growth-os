@@ -1,0 +1,20 @@
+{
+  "name": "webkit-mobile",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "checks": [
+    "Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue",
+    "Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-parcours.jpg",
+    "02-etablissement.jpg"
+  ],
+  "browserVersion": "26.0",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Focus conservé dans le panneau\n    at /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:80:5\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)"
+}

@@ -16,7 +16,7 @@ export function Shell() {
   return (
     <>
       <div className="demo-banner" role="status">
-        <div className="demo-banner__row">
+        <div className="demo-banner__row wrap">
           <span className="demo-banner__tag">PILOTE</span>
           <span className="demo-banner__text">
             {s?.business.name || s?.business.id} · observation : rien n’est envoyé

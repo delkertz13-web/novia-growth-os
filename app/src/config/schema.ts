@@ -54,6 +54,8 @@ export interface ServiceConfig {
   bufferMin?: number
   /** id d'un visuel de la galerie pour illustrer la prestation */
   coverImageId: string
+  /** D : informations préparatoires ; aucune allocation de ressources ni relance E déduite. */
+  preparation?: { typicalRenewalDays: number | null; bookingLeadDays: number | null; resources: string; conditions: string }
 }
 
 export type GalleryCategory = 'pose-complete' | 'gel' | 'french' | 'nude' | 'nail-art' | 'semi-permanent'

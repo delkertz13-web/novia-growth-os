@@ -6,6 +6,7 @@ import { Loading, PilotPage, useLoad } from './kit'
 import { LevelTag } from './Readiness'
 
 const steps: [string, string, string][] = [
+  ['/pro/configuration', 'Configurer mon établissement', 'Parcours guidé, autonome ou accompagné, avec reprise'],
   ['/pro/pilote/preparation', 'Préparation', 'Checklist du rendez-vous, section par section'],
   ['/pro/pilote/readiness', 'Readiness', 'Ce qui bloque chaque capacité, et pourquoi'],
   ['/pro/pilote/messages', 'Messages types', 'Brouillons, approbation, versions'],
@@ -19,7 +20,7 @@ const steps: [string, string, string][] = [
 export function PilotHome() {
   const { data, error } = useLoad(pilotApi.onboarding)
   return (
-    <PilotPage title="Pilote 001">
+    <PilotPage title="Préparation de mon établissement">
       <p className="pl-banner">Mode shadow : NOVIA observe et décide, mais n’envoie aucun message, n’appelle personne et n’encaisse rien.</p>
       <div className="pl-tiles" style={{ marginTop: 12 }}>
         {steps.map(([to, title, help]) => (

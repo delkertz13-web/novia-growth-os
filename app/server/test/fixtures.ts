@@ -2,6 +2,7 @@
 import type { BusinessProfile, TemplateId } from '../../src/config/profile'
 import { parseWall } from '../../src/core/time'
 import { createPilotProfile } from '../../src/pilot/profile'
+import { COMMUNICATIONS, emptySetup } from '../../src/config/setup'
 import { createNoviaApp } from '../application/novia'
 import { createDb } from '../infra/db'
 import { createBusiness, saveProfile } from '../repositories/business'
@@ -29,6 +30,7 @@ export function verifiedTestProfile(businessId: string): BusinessProfile {
   const open = { open: '09:00', close: '19:00' }
   return {
     ...p,
+    setup: { ...emptySetup(), sections: { ...emptySetup().sections, responsibilities: Object.fromEntries(COMMUNICATIONS.map(([key]) => [key, v('novia')])) } },
     identity: { ...p.identity, name: v('Salon Test'), timezone: v(TZ), openingHours: v({ 0: null, 1: null, 2: open, 3: open, 4: open, 5: open, 6: open }) },
     services: {
       status: 'verified',

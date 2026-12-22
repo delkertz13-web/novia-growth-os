@@ -1,0 +1,82 @@
+{
+  "name": "webkit-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 852
+  },
+  "checks": [
+    "Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue",
+    "Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite",
+    "Retour/navigation protègent le brouillon : annuler puis abandonner explicitement sans écriture",
+    "Deux prestations persistées avec retours distincts 21/35 jours ; aucune fréquence globale inventée"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-parcours.jpg",
+    "02-etablissement.jpg",
+    "03-prestations.jpg"
+  ],
+  "browserVersion": "26.0",
+  "overflow": {
+    "width": 320,
+    "scrollWidth": 337,
+    "elements": []
+  },
+  "overflowDetails": {
+    "afterFonts": 337,
+    "texts": [
+      {
+        "text": " · observation : rien n’est envoyé",
+        "parent": "SPAN",
+        "right": 347.5959777832031
+      }
+    ],
+    "scrollBoxes": [
+      {
+        "tag": "DIV",
+        "class": "",
+        "scroll": 337,
+        "client": 320
+      },
+      {
+        "tag": "SPAN",
+        "class": "demo-banner__text",
+        "scroll": 258,
+        "client": 124
+      },
+      {
+        "tag": "DIV",
+        "class": "pro",
+        "scroll": 337,
+        "client": 320
+      },
+      {
+        "tag": "MAIN",
+        "class": "wrap page pl",
+        "scroll": 337,
+        "client": 320
+      },
+      {
+        "tag": "DIV",
+        "class": "d-step",
+        "scroll": 317,
+        "client": 280
+      },
+      {
+        "tag": "SECTION",
+        "class": "pl-card",
+        "scroll": 316,
+        "client": 278
+      },
+      {
+        "tag": "LABEL",
+        "class": "pl-label",
+        "scroll": 300,
+        "client": 246
+      }
+    ]
+  },
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Agenda de référence: largeur du document\n    at width (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:35:7)\n    at async step (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:44:7)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:104:5"
+}

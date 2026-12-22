@@ -72,7 +72,9 @@ Ces éléments décrivent la cible ; ils ne doivent pas être facturés ou annon
 
 ## Agendas et communications
 
-Deux configurations sont prévues : complément d'un agenda existant, ou agenda NOVIA qualifié. L'objectif est la suppression de la double saisie ; cet objectif n'est pas encore atteint avec Planity. La politique actuelle expose l'autorité de l'agenda et les rappels externes, sans matrice complète de responsabilité par communication. Voir la matrice cible dans `NOVIA-WORKFLOW-COVERAGE.md` : confirmations, rappels, reports, annulations et campagnes devront avoir un responsable explicite et pouvoir être désactivés séparément. Une information inconnue bloque l'activation réelle. Notifications ou exports ne donnent pas une disponibilité temps réel.
+Le Lot D permet d’enregistrer un agenda faisant foi : Planity, autre agenda externe, agenda manuel ou NOVIA. L'objectif est la suppression de la double saisie ; cet objectif n'est pas encore atteint avec Planity. La matrice persistante contient treize responsabilités ; six sont effectivement contrôlées avant les communications ou décisions des capacités existantes, les autres préparent des parcours futurs. NOVIA inconnue, estimée ou non responsable ne prend pas l’initiative concernée. Cela n’active ni module futur ni transport réel. Voir `NOVIA-LOT-D-SETTINGS-MATRIX.md`. Notifications ou exports ne donnent pas une disponibilité temps réel.
+
+La configuration guidée propose les modes autonome et accompagné sur le même profil, avec sauvegarde et reprise. La cible de moins de 30 minutes reste non mesurée. Les préférences Reputation A/B/C, parrainage et campagnes sont enregistrables mais leurs programmes ne sont pas développés. Les tarifs 149 € HT/mois et 290 € HT de mise en place restent des hypothèses commerciales.
 
 ## Reputation, Referral et Campaigns — engagements de conception
 

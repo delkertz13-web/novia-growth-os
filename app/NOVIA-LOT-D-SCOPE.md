@@ -1,6 +1,6 @@
 # NOVIA — Périmètre proposé du Lot D
 
-**Préparé seulement. Non développé et non autorisé par le Lot C.** Budget proposé : 0 €, sans intégration, donnée cliente réelle, dépense ou déploiement. Aucun entretien avec une professionnelle n’est une condition de développement.
+**Autorisé par le propriétaire le 21 décembre 2026 et réalisé dans le Lot D.** Cette page conserve le périmètre proposé à la clôture de C ; le cahier des charges détaillé du lancement D et `NOVIA-LOT-D-REPORT.md` font foi pour la livraison. Budget : 0 €, sans intégration, donnée cliente réelle, dépense ou déploiement. Aucun entretien avec une professionnelle n’est une condition de développement.
 
 ## Objectif
 
@@ -29,7 +29,7 @@ Transformer la préparation pilote existante en une configuration guidée et rep
 
 ## Limites et dépendances
 
-La responsabilité détaillée des communications n’existe pas encore dans `SchedulePolicy` : seuls l’agenda faisant foi et les rappels externes y sont disponibles. Avant tout changement de contrat, D devra spécifier la compatibilité des profils existants, la validation serveur, la persistance, la readiness et les tests. Si l’application de cette matrice relève d’E2, D doit la laisser explicitement non activée et ne pas annoncer un mécanisme anti-doublon supplémentaire.
+À la base C, la responsabilité détaillée des communications n’existait pas dans `SchedulePolicy`. D l’enregistre désormais dans `BusinessProfile.setup`, avec version, validation serveur et contrôle des écritures périmées. Six responsabilités sont effectivement relues par les exigences communes des capacités existantes : confirmations, rappels, reports, Recovery annulation/absence et présélection SmartFill. Les sept autres lignes préparent des parcours futurs. Un ancien profil sans matrice reste inconnu et bloque ces initiatives ; la démo déclare explicitement ses responsables fictifs. L’orchestration autonome et les plafonds partagés restent à E2. Voir la matrice des réglages et le rapport D.
 
 La preuve financière reste une déclaration selon le modèle actuel. Le choix de Planity ne qualifie ni une API, ni un partenariat, ni un export temps réel. L’étude Planity demeure une branche documentaire séparée. Aucun connecteur, workflow E1–E7, transport réel, compte réel ou cloud n’entre dans D.
 

@@ -11,6 +11,7 @@
  */
 import type { BusinessId, NoviaSettings, VoiceCall } from '../core/types'
 import type { BusinessConfig, DataStatus, FaqItem, Field, GalleryCategory, GalleryItem, ReviewItem, ServiceConfig, WorkflowRules } from './schema'
+import type { Setup } from './setup'
 
 export interface ApprovedAnswer {
   id: string
@@ -55,7 +56,7 @@ export interface CancellationPolicy {
  * garde qu'une copie OBSERVÉE (saisie, import) et n'affiche alors AUCUNE disponibilité.
  */
 export interface SchedulePolicy {
-  authority: Field<'planity' | 'novia'>
+  authority: Field<'planity' | 'external' | 'paper' | 'novia'>
   /** l'agenda qui fait foi envoie-t-il déjà des rappels aux clientes ? (sinon : doublons) */
   externalReminders: Field<boolean>
 }
@@ -91,6 +92,8 @@ export interface SiteContent {
 
 export interface BusinessProfile {
   businessId: BusinessId
+  /** D : préférences préparatoires et responsabilités. Absence = inconnues, jamais autorisées implicitement. */
+  setup?: Setup
   /** identité, contact, FUSEAU et horaires d'ouverture */
   identity: BusinessConfig
   services: { status: DataStatus; items: ServiceConfig[] }

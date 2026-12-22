@@ -23,19 +23,20 @@ Les promesses actuelles les plus solides sont W02, W03, W04, le contrôle humain
 
 Un seed, une attribution, un bouton, un réglage ou une interface de prévisualisation ne suffit pas à classer un workflow comme implémenté.
 
-## Responsabilité des communications — matrice cible par établissement
+## Responsabilité des communications — configuration D par établissement
 
-Qualification du 18 décembre 2026 : le profil actuel distingue `schedule.authority` et `schedule.externalReminders`. Le paramétrage ci-dessous est une spécification ; il n'est pas développé par le Lot B. Chaque ligne doit proposer NOVIA / agenda externe / désactivé / inconnu. « Inconnu » interdit une activation réelle. Un responsable est relu avant chaque communication ; aucun envoi simultané NOVIA + prestataire.
+Actualisation du 21 décembre 2026 : D conserve `schedule.authority` et `schedule.externalReminders`, et ajoute `BusinessProfile.setup.sections.responsibilities`, versionné et persisté. Les treize lignes proposent NOVIA / prestataire externe / professionnelle / désactivée / à vérifier. Seule NOVIA vérifiée satisfait la garde des capacités existantes ; les lignes futures n’ont pas de moteur. Cette matrice ne prouve pas que le prestataire respecte sa responsabilité déclarée et ne constitue aucune synchronisation.
 
-| Communication/action | Déjà prise en charge par l'agenda ? | Règle cible et état actuel |
+| Communication/action | Source actuelle | État livré D et limite |
 |---|---|---|
-| Confirmation de réservation | UNKNOWN à vérifier | Un responsable ; désactivation individuelle NOVIA à construire |
-| Rappel J-1 / H-2 | UNKNOWN ; champ `externalReminders` existant | Blocage des rappels si externes déjà actifs ; matrice détaillée à compléter |
-| Report | UNKNOWN | Événement source fiable et un seul expéditeur ; configuration individuelle manquante |
-| Annulation | UNKNOWN | Distinguer notification et récupération ; configuration manquante |
-| Recovery / SmartFill | UNKNOWN | Pas de doublon avec une relance prestataire ; orchestration réelle SmartFill manquante |
-| Satisfaction / avis / prochain RDV | UNKNOWN | Vérifier les automatismes existants ; parcours NOVIA complets manquants |
-| Réactivation / parrainage / campagnes | UNKNOWN | Plafond partagé, consentement de chaque finalité ; parcours manquants |
+| Confirmation de réservation | Déclaration de responsabilité | Garde partagée W02.confirmation, relue par le moteur |
+| Rappel J-1 / H-2 | Déclaration + `externalReminders` existant | Deux conditions conservées ; une responsabilité inconnue ou des rappels externes bloquent NOVIA |
+| Report | Déclaration de responsabilité | Garde partagée W02.reschedule ; aucun événement externe acquis automatiquement |
+| Notification d’annulation | Déclaration de responsabilité | Préparatoire ; aucun nouveau flux d’envoi développé |
+| Recovery annulation / absence | Deux responsabilités distinctes | Gardes W03/W04 effectives au départ et à l’échéance ; STOP et contrôle humain restent prioritaires |
+| SmartFill | Responsabilité propre | Garde effective de présélection ; orchestration autonome toujours manquante |
+| Satisfaction / avis / prochain RDV | Trois déclarations distinctes | Préparatoire ; parcours complets manquants |
+| Réactivation / parrainage / campagnes | Trois déclarations distinctes | Préparatoire ; plafond partagé et parcours manquants |
 | Création/modification d'un RDV | Agenda de référence unique | En mode Planity observé, aucune disponibilité calculée ni écriture réelle Planity |
 
 Les huit domaines et les critères E1–E7 sont détaillés dans `NOVIA-SALES-READY-ROADMAP.md`. L'absence de double saisie reste une cible à qualifier : l'étude Planity locale `67a0e39` n'est pas un connecteur.

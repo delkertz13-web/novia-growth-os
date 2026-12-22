@@ -102,8 +102,12 @@ export function Sheet({ open, onClose, children, label, returnFocusRef, external
       const items = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]') ?? []).filter(el => el.getClientRects().length)
       const first = items[0], last = items.at(-1)
       if (!first || !last) return
-      if (!dialog.current?.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) { e.preventDefault(); first.focus() }
-      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      // Safari peut ignorer les boutons dans sa navigation Tab native. Le panneau
+      // modal garde donc explicitement chaque déplacement dans ses contrôles.
+      const current = items.indexOf(document.activeElement as HTMLElement)
+      const next = current < 0 ? e.shiftKey ? items.length - 1 : 0 : (current + (e.shiftKey ? -1 : 1) + items.length) % items.length
+      e.preventDefault()
+      items[next].focus()
     }
     window.addEventListener('keydown', onKey)
     return () => {

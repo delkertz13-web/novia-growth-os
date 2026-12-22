@@ -1,0 +1,23 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue",
+    "Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite",
+    "Retour/navigation protègent le brouillon : annuler puis abandonner explicitement sans écriture",
+    "Deux prestations persistées avec retours distincts 21/35 jours ; aucune fréquence globale inventée"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-parcours.jpg",
+    "02-etablissement.jpg",
+    "03-prestations.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "FAIL",
+  "failure": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Agenda de référence', exact: true, level: 1 }) to be visible\u001b[22m\n\n    at step (/Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:39:81)\n    at async /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-d.cjs:101:5"
+}

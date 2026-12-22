@@ -15,9 +15,12 @@ import { Shadow } from '../pilot/ui/Shadow'
 import { Summary } from '../pilot/ui/Summary'
 import { Templates } from '../pilot/ui/Templates'
 import { agendaEvidence } from '../pro/cockpitModel'
+import { Setup } from '../pilot/ui/Setup'
 
 export const extraRootRoutes: RouteObject[] = []
 export const extraProRoutes: RouteObject[] = [
+  { path: 'configuration', element: <Setup /> },
+  { path: 'configuration/:step', element: <Setup /> },
   { path: 'pilote', element: <PilotHome /> },
   { path: 'pilote/preparation', element: <Preparation /> },
   { path: 'pilote/preparation/:section', element: <Preparation /> },
@@ -34,6 +37,7 @@ export const extraProRoutes: RouteObject[] = [
 export function ExtraHubTiles() {
   return (
     <>
+      <Link to="/pro/configuration" className="hub__tile"><Icon name="settings" size={20} /><strong>Mon établissement</strong><span>Configurer ou reprendre la préparation</span></Link>
       <Link to="/pro/pilote" className="hub__tile">
         <Icon name="sparkle" size={20} />
         <strong>Pilote</strong>
@@ -55,7 +59,7 @@ export function AgendaNotice() {
     <div className="pl-banner" role="note" style={{ display: 'grid', gap: 8 }}>
       <span>
         {!agenda.known ? 'Agenda de référence à confirmer. Aucune disponibilité externe ne peut être garantie.' : agenda.observed
-          ? 'Agenda observé : Planity fait foi. Ces RDV sont une copie saisie ou importée ; NOVIA n’affiche aucun créneau comme disponible.'
+          ? `Agenda observé : ${agenda.name} fait foi. Ces RDV sont une copie saisie ou importée ; NOVIA n’affiche aucun créneau comme disponible.`
           : 'Agenda NOVIA.'}
       </span>
       <Link to="/pro/pilote/saisie" className="btn btn--ghost btn--sm" style={{ justifySelf: 'start' }}>

@@ -1,0 +1,62 @@
+
+> novia-nails-demo@0.1.0 test:pilot
+> NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:51102) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51102) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+(node:51104) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51104) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+ ❯ src/pilot/p3.test.ts (12 tests | 2 failed) 13ms
+   ❯ ESTIMÉ n’est jamais VÉRIFIÉ (3)
+     × W04 : modèle estimé → bloqué avec la raison ; vérifié → prêt pour le shadow (et signalé coupé) 5ms
+     × SmartFill : règles et prestations vérifiées ne suffisent pas, le consentement marketing doit être connu 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pilot/p3.test.ts > ESTIMÉ n’est jamais VÉRIFIÉ > W04 : modèle estimé → bloqué avec la raison ; vérifié → prêt pour le shadow (et signalé coupé)
+AssertionError: expected 'BLOCKED' to be 'READY_FOR_SHADOW' // Object.is equality
+
+Expected: "READY_FOR_SHADOW"
+Received: "BLOCKED"
+
+ ❯ src/pilot/p3.test.ts:50:22
+     48|     expect(est.reasons.join(' ')).toMatch(/Texte de relance après abse…
+     49|     const ok = cap(withTemplate(base, 'W04.recovery', 'verified'), 'W0…
+     50|     expect(ok.level).toBe('READY_FOR_SHADOW')
+       |                      ^
+     51|     expect(ok.disabled).toBe(true) // automatisations coupées au dépar…
+     52|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pilot/p3.test.ts > ESTIMÉ n’est jamais VÉRIFIÉ > SmartFill : règles et prestations vérifiées ne suffisent pas, le consentement marketing doit être connu
+AssertionError: expected 'BLOCKED' to be 'READY_FOR_SHADOW' // Object.is equality
+
+Expected: "READY_FOR_SHADOW"
+Received: "BLOCKED"
+
+ ❯ src/pilot/p3.test.ts:58:134
+     56|     expect(cap(p, 'smartfill').reasons.join(' ')).toMatch(/Consentemen…
+     57|     expect(cap(p, 'smartfill', { 'clients.marketingConsent': { value: …
+     58|     expect(cap(p, 'smartfill', { 'clients.marketingConsent': { value: …
+       |                                                                                                                                      ^
+     59|   })
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 25 passed (26)
+      Tests  2 failed | 298 passed (300)
+   Start at  11:05:27
+   Duration  4.02s (tests 78%, import 12%, transform 9%, worker 1%)
+

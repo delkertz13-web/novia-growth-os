@@ -19,12 +19,12 @@ export async function startServer(t: Awaited<ReturnType<typeof setup>>, opts: { 
 }
 
 /** `authenticator` : passer celui d'un autre appareil = passkey synchronisée (même clé). */
-export function device(base: string, authenticator = createAuthenticator(ORIGIN, RP_ID)) {
+export function device(base: string, authenticator = createAuthenticator(ORIGIN, RP_ID), requestOrigin = ORIGIN) {
   let cookie = ''
   async function call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
     const res = await fetch(base + path, {
       method,
-      headers: { 'content-type': 'application/json', origin: ORIGIN, 'x-novia': '1', ...(cookie ? { cookie } : {}), ...headers },
+      headers: { 'content-type': 'application/json', origin: requestOrigin, 'x-novia': '1', ...(cookie ? { cookie } : {}), ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     const set = res.headers.get('set-cookie')
