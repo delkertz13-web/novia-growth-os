@@ -1,0 +1,65 @@
+{
+  "head": "e09b0837d948700061bfdaf0ff74067c198de693",
+  "base": "fd1d17a158598bf6c705439ac62d56e420c8edc9",
+  "date": "2026-12-22",
+  "environment": {
+    "node": "24.20.0",
+    "postgres": "16.16",
+    "playwright": "1.58.2"
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 2.82
+    },
+    {
+      "name": "build-demo",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 2.29
+    },
+    {
+      "name": "build-pilot",
+      "command": [
+        "npm",
+        "run",
+        "build:pilot"
+      ],
+      "exitCode": 0,
+      "seconds": 2.25
+    },
+    {
+      "name": "build-server",
+      "command": [
+        "npm",
+        "run",
+        "build:server"
+      ],
+      "exitCode": 0,
+      "seconds": 0.81
+    },
+    {
+      "name": "test-pilot",
+      "command": [
+        "npm",
+        "run",
+        "test:pilot",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "exitCode": 1,
+      "seconds": 6.36
+    }
+  ]
+}

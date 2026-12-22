@@ -1,0 +1,42 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./src/media/manifest.generated.json" without import attributes (vite.config.ts:3:22). Add `with { type: 'json' }`
+  - import "./src/media/types" without a file extension (vite.config.ts:4:36). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:29159) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29159) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+ ❯ server/test/acquisition.test.ts (15 tests | 1 failed) 2698ms
+   ❯ E1 : acquisition et conversion persistantes (15)
+     × agenda NOVIA : créneaux calculés puis refus d’un créneau pris avant validation finale 155ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/test/acquisition.test.ts > E1 : acquisition et conversion persistantes > agenda NOVIA : créneaux calculés puis refus d’un créneau pris avant validation finale
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ready server/test/acquisition.test.ts:23:132
+     21|     expect((await move('ProspectClarified',p,{serviceId:'pose',questio…
+     22|     p=await lead(p.id);expect((await move('ProspectQualified',p)).ok).…
+     23|     p=await lead(p.id);expect((await move('ProspectProposed',p,{start,…
+       |                                                                                                                                    ^
+     24|     p=await lead(p.id);expect((await move('ProspectAwaiting',p)).ok).t…
+     25|     return lead(p.id)
+ ❯ server/test/acquisition.test.ts:78:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  09:02:40
+   Duration  3.85s (tests 91%, import 6%, transform 3%)
+

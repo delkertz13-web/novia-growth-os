@@ -1,0 +1,40 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:31950) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31950) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS chrome-desktop Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS chrome-desktop Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS chrome-desktop Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+chrome-desktop locator.fill: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Informations manquantes (une par ligne)', { exact: true })[22m
+
+ ❯ server/test/qa/acquisition.qa.ts (6 tests | 1 failed | 5 skipped) 14037ms
+   ❯ E1 : interfaces acquisition et conversion (6)
+     × chrome-desktop 14036ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/test/qa/acquisition.qa.ts > E1 : interfaces acquisition et conversion > chrome-desktop
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ server/test/qa/acquisition.qa.ts:14:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  09:21:42
+   Duration  14.83s (tests 99%, import 1%)
+

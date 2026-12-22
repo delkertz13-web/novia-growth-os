@@ -1,0 +1,47 @@
+{
+  "name": "chrome-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 852
+  },
+  "checks": [
+    "Session propriétaire réellement authentifiée, mode autonome sauvegardé, aucune durée atteinte prétendue",
+    "Éditeurs P3 réutilisés ; identité et secteur enregistrés sans vérification implicite",
+    "Retour/navigation protègent le brouillon ; focus dans le panneau, Tab et Échap testés, abandon explicite sans écriture",
+    "Deux prestations persistées avec retours distincts 21/35 jours ; modifier une valeur vérifiée exige une nouvelle confirmation",
+    "Horaires hebdomadaires et fermeture sauvegardés par l’éditeur existant, sans ajouter de disponibilité externe",
+    "Quatre agendas proposés ; autre agenda externe sauvegardé, copie et double saisie explicites",
+    "Quatorze responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation",
+    "Préférences de jours et quota sauvegardées et explicitement préparatoires ; règles effectives inchangées",
+    "Huit domaines avec états distincts ; souhait Reputation enregistré sans activation du module",
+    "Reputation A/B/C et refus réel de métriques sans date/source ; aucun appel Google",
+    "Parrainage préparatoire : prestation exigée par validation serveur, aucun programme ou avantage déclenché",
+    "Campagnes préparatoires : marketing imposé refusé ; préférences sûres enregistrées sans moteur E7",
+    "Import existant : aperçu sans écriture, mapping/doublons/erreurs, confirmation, provenance, STOP conservé et aucun accord marketing créé",
+    "Reprise après parcours import sur l’étape mémorisée, avec vraie session serveur",
+    "Synthèse des informations manquantes et capacités, plafond observation et aucune activation finale",
+    "Mode accompagné sauvegardé et repris ; configuration métier strictement partagée avec le mode autonome",
+    "Panne réseau injectée : erreur visible, saisie conservée, aucune écriture prétendue et nouvelle tentative réellement enregistrée",
+    "Échec de progression puis reprise : aucune fausse étape mémorisée, bouton de nouvelle tentative fonctionnel",
+    "Lecture PRO et isolation entre établissements maintenues dans le navigateur authentifié",
+    "Aucune erreur JS ni tentative externe ; API et PostgreSQL utilisés réellement"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-parcours.jpg",
+    "02-etablissement.jpg",
+    "03-prestations.jpg",
+    "10-horaires.jpg",
+    "04-agenda.jpg",
+    "05-responsabilites.jpg",
+    "11-communications.jpg",
+    "06-domaines.jpg",
+    "07-reputation.jpg",
+    "12-parrainage.jpg",
+    "08-import-preview.jpg",
+    "09-synthese.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "PASS"
+}

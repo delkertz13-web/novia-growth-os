@@ -1,0 +1,37 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+    "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+    "Retour à une étape sans doubler une action",
+    "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+    "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+    "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+    "Un clic Voice → un seul appel et un seul RDV fictifs",
+    "Huit domaines visibles, modules futurs explicitement non opérationnels",
+    "Reset : confirmation annulable au clavier et retour au départ",
+    "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+    "Sortie : état et KPI de la démo historique inchangés",
+    "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+    "Aucune erreur JavaScript, tentative externe ou requête backend"
+  ],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [
+    "chrome-desktop-intro.jpg",
+    "chrome-desktop-before.jpg",
+    "chrome-desktop-after.jpg",
+    "chrome-desktop-absence-smartfill.jpg",
+    "chrome-desktop-stop-audit.jpg",
+    "chrome-desktop-revenue.jpg",
+    "chrome-desktop-voice.jpg",
+    "chrome-desktop-vision.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "PASS"
+}

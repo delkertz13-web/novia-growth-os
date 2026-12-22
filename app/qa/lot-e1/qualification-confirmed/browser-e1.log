@@ -1,0 +1,108 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:40553) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40553) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS chrome-desktop Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS chrome-desktop Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS chrome-desktop Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS chrome-desktop Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS chrome-desktop Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS chrome-desktop Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS chrome-desktop Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS chrome-desktop Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS chrome-desktop Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS chrome-desktop Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS chrome-desktop Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS chrome-desktop Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS chrome-desktop Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS chrome-desktop Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS chrome-desktop Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+PASS chrome-mobile Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS chrome-mobile Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS chrome-mobile Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS chrome-mobile Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS chrome-mobile Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS chrome-mobile Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS chrome-mobile Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS chrome-mobile Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS chrome-mobile Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS chrome-mobile Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS chrome-mobile Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS chrome-mobile Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS chrome-mobile Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS chrome-mobile Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS chrome-mobile Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS chrome-mobile Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+PASS chrome-narrow Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS chrome-narrow Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS chrome-narrow Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS chrome-narrow Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS chrome-narrow Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS chrome-narrow Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS chrome-narrow Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS chrome-narrow Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS chrome-narrow Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS chrome-narrow Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS chrome-narrow Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS chrome-narrow Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS chrome-narrow Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS chrome-narrow Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS chrome-narrow Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS chrome-narrow Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+PASS webkit-desktop Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS webkit-desktop Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS webkit-desktop Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS webkit-desktop Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS webkit-desktop Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS webkit-desktop Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS webkit-desktop Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS webkit-desktop Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS webkit-desktop Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS webkit-desktop Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS webkit-desktop Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS webkit-desktop Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS webkit-desktop Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS webkit-desktop Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS webkit-desktop Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS webkit-desktop Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+PASS webkit-mobile Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS webkit-mobile Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS webkit-mobile Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS webkit-mobile Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS webkit-mobile Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS webkit-mobile Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS webkit-mobile Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS webkit-mobile Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS webkit-mobile Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS webkit-mobile Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS webkit-mobile Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS webkit-mobile Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS webkit-mobile Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS webkit-mobile Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS webkit-mobile Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS webkit-mobile Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+PASS webkit-narrow Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS webkit-narrow Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS webkit-narrow Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS webkit-narrow Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS webkit-narrow Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS webkit-narrow Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS webkit-narrow Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS webkit-narrow Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS webkit-narrow Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS webkit-narrow Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS webkit-narrow Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS webkit-narrow Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS webkit-narrow Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS webkit-narrow Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS webkit-narrow Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible
+PASS webkit-narrow Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:48:05
+   Duration  19.29s (tests 99%)
+

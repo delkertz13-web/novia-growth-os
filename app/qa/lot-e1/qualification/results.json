@@ -1,0 +1,113 @@
+{
+  "head": "b6985b41b49b6ee4424dcda6e3dfb61adf834b8b",
+  "base": "fd1d17a158598bf6c705439ac62d56e420c8edc9",
+  "date": "2026-12-22",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 2.77
+    },
+    {
+      "name": "build-demo",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 2.28
+    },
+    {
+      "name": "build-pilot",
+      "command": [
+        "npm",
+        "run",
+        "build:pilot"
+      ],
+      "exitCode": 0,
+      "seconds": 2.23
+    },
+    {
+      "name": "build-server",
+      "command": [
+        "npm",
+        "run",
+        "build:server"
+      ],
+      "exitCode": 0,
+      "seconds": 0.82
+    },
+    {
+      "name": "test-pilot",
+      "command": [
+        "npm",
+        "run",
+        "test:pilot",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "exitCode": 0,
+      "seconds": 12.64
+    }
+  ],
+  "browserChecks": [
+    {
+      "name": "browser-d",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "-c",
+        "vite.qa.config.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 36.22
+    },
+    {
+      "name": "replay-historic",
+      "command": [
+        "node",
+        "scripts/qualify-lot-b.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 52.29
+    },
+    {
+      "name": "replay-b1",
+      "command": [
+        "node",
+        "scripts/qualify-lot-b1.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 19.8
+    },
+    {
+      "name": "replay-c",
+      "command": [
+        "node",
+        "scripts/qualify-lot-c.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 50.15
+    }
+  ],
+  "browserE1": {
+    "exitCode": 0,
+    "contexts": 6,
+    "checks": 96,
+    "log": "browser-e1.log"
+  },
+  "totalBrowserChecks": 433,
+  "environment": {
+    "node": "24.20.0",
+    "postgres": "16.16",
+    "playwright": "1.58.2"
+  }
+}

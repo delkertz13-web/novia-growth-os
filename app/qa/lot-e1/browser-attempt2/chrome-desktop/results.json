@@ -1,0 +1,22 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées",
+    "Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop",
+    "Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite",
+    "Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-file-vide.jpg",
+    "02-demande-recue.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "FAIL",
+  "failure": "locator.fill: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Informations manquantes (une par ligne)', { exact: true })\u001b[22m\n\n    at /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-e1.cjs:49:80"
+}

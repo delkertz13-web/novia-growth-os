@@ -1,0 +1,387 @@
+{
+  "head": "e09b0837d948700061bfdaf0ff74067c198de693",
+  "checks": 433,
+  "groups": [
+    {
+      "suite": "browser-qualified",
+      "checks": 96,
+      "contexts": [
+        {
+          "name": "chrome-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/chrome-desktop/results.json"
+        },
+        {
+          "name": "chrome-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/chrome-mobile/results.json"
+        },
+        {
+          "name": "chrome-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/chrome-narrow/results.json"
+        },
+        {
+          "name": "webkit-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/webkit-desktop/results.json"
+        },
+        {
+          "name": "webkit-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/webkit-mobile/results.json"
+        },
+        {
+          "name": "webkit-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 16,
+          "errors": 0,
+          "external": 0,
+          "results": "browser-qualified/webkit-narrow/results.json"
+        }
+      ]
+    },
+    {
+      "suite": "replay-d-qualified",
+      "checks": 120,
+      "contexts": [
+        {
+          "name": "chrome-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/chrome-desktop/results.json"
+        },
+        {
+          "name": "chrome-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/chrome-mobile/results.json"
+        },
+        {
+          "name": "chrome-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/chrome-narrow/results.json"
+        },
+        {
+          "name": "webkit-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/webkit-desktop/results.json"
+        },
+        {
+          "name": "webkit-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/webkit-mobile/results.json"
+        },
+        {
+          "name": "webkit-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-d-qualified/webkit-narrow/results.json"
+        }
+      ]
+    },
+    {
+      "suite": "replay-historic-qualified",
+      "checks": 80,
+      "contexts": [
+        {
+          "name": "chrome-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-historic-qualified/chrome-desktop-results.json"
+        },
+        {
+          "name": "chrome-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-historic-qualified/chrome-mobile-results.json"
+        },
+        {
+          "name": "webkit-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-historic-qualified/webkit-desktop-results.json"
+        },
+        {
+          "name": "webkit-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 20,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-historic-qualified/webkit-mobile-results.json"
+        }
+      ]
+    },
+    {
+      "suite": "replay-b1-qualified",
+      "checks": 65,
+      "contexts": [
+        {
+          "name": "chrome-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 13,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-b1-qualified/chrome-desktop-results.json"
+        },
+        {
+          "name": "chrome-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 13,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-b1-qualified/chrome-mobile-results.json"
+        },
+        {
+          "name": "webkit-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 13,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-b1-qualified/webkit-desktop-results.json"
+        },
+        {
+          "name": "webkit-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 13,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-b1-qualified/webkit-mobile-results.json"
+        },
+        {
+          "name": "webkit-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 13,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-b1-qualified/webkit-narrow-results.json"
+        }
+      ]
+    },
+    {
+      "suite": "replay-c-qualified",
+      "checks": 72,
+      "contexts": [
+        {
+          "name": "chrome-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/chrome-desktop-results.json"
+        },
+        {
+          "name": "chrome-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/chrome-mobile-results.json"
+        },
+        {
+          "name": "chrome-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "browserVersion": "156.0.8078.80",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/chrome-narrow-results.json"
+        },
+        {
+          "name": "webkit-desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/webkit-desktop-results.json"
+        },
+        {
+          "name": "webkit-mobile",
+          "viewport": {
+            "width": 393,
+            "height": 852
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/webkit-mobile-results.json"
+        },
+        {
+          "name": "webkit-narrow",
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "browserVersion": "26.0",
+          "status": "PASS",
+          "checks": 12,
+          "errors": 0,
+          "external": 0,
+          "results": "replay-c-qualified/webkit-narrow-results.json"
+        }
+      ]
+    }
+  ]
+}

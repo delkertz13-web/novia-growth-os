@@ -1,0 +1,5 @@
+
+> novia-nails-demo@0.1.0 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.server.json
+
+server/test/acquisition.test.ts(139,32): error TS2339: Property 'exportData' does not exist on type '{ withBusiness: <T>(businessId: string, actor: Actor, work: (u: Unit) => Promise<T>) => Promise<{ value: T; revision: number; }>; command: (businessId: string, actor: Actor, draft: Draft, auditDetail?: Record<...>, provenance?: Provenance | undefined) => Promise<...>; ... 13 more ...; anonymizeCustomerData: (busines...'.

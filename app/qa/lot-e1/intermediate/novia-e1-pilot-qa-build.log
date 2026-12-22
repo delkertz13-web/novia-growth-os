@@ -1,0 +1,6 @@
+
+> novia-nails-demo@0.1.0 build:pilot
+> tsc --noEmit && VITE_NOVIA_MODE=pilot vite build --outDir dist-pilot
+
+src/core/prospects.test.ts(27,19): error TS2352: Conversion of type '{ serviceId: string; question: string; missing: never[]; }' to type 'Prospect' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ serviceId: string; question: string; missing: never[]; }' is missing the following properties from type 'Prospect': schemaVersion, id, businessId, customerId, and 9 more.

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-22",
+  "remoteHeadsAlsoVerifiedWithLsRemote": true,
+  "branches": [
+    {
+      "branch": "sales/lot-a-commercial-readiness",
+      "local": "17ded03c0ec36be94063c13e4232c76cd0929cdf",
+      "remoteTracking": "17ded03c0ec36be94063c13e4232c76cd0929cdf"
+    },
+    {
+      "branch": "sales/lot-b-sales-demo",
+      "local": "e8544890b7ec7a90c2f58ff235143565a4c6f84c",
+      "remoteTracking": "e8544890b7ec7a90c2f58ff235143565a4c6f84c"
+    },
+    {
+      "branch": "sales/lot-c-pro-cockpit",
+      "local": "27b27d18092972ed16e56897b5c1efe219eb2ca5",
+      "remoteTracking": "27b27d18092972ed16e56897b5c1efe219eb2ca5"
+    },
+    {
+      "branch": "sales/lot-d-onboarding",
+      "local": "fd1d17a158598bf6c705439ac62d56e420c8edc9",
+      "remoteTracking": "fd1d17a158598bf6c705439ac62d56e420c8edc9"
+    },
+    {
+      "branch": "research/planity-feasibility",
+      "local": "67a0e399352c88ee0673d6fc78f79d6f5daad637",
+      "remoteTracking": "67a0e399352c88ee0673d6fc78f79d6f5daad637"
+    },
+    {
+      "branch": "pilot/p3.5-scaleway-qualification",
+      "local": "c467e6842b7f07ae280bfbd845282b7ade56e0e0",
+      "remoteTracking": "c467e6842b7f07ae280bfbd845282b7ade56e0e0"
+    }
+  ],
+  "preservedPRs": {
+    "8": "draft/open/unmerged",
+    "9": "draft/open/unmerged",
+    "10": "draft/open/unmerged",
+    "11": "draft/open/unmerged"
+  },
+  "e1PR": 12,
+  "e1Base": "sales/lot-d-onboarding",
+  "mergePerformed": false
+}

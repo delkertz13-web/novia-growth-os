@@ -1,0 +1,124 @@
+{
+  "head": "e09b0837d948700061bfdaf0ff74067c198de693",
+  "base": "fd1d17a158598bf6c705439ac62d56e420c8edc9",
+  "date": "2026-12-22",
+  "environment": {
+    "node": "24.20.0",
+    "postgres": "16.16",
+    "playwright": "1.58.2",
+    "database": "real temporary PostgreSQL, WAL segments 1MiB, min_wal_size 2MiB, max_wal_size 16MiB; no business or assertion change"
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 2.71
+    },
+    {
+      "name": "build-demo",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 2.24
+    },
+    {
+      "name": "build-pilot",
+      "command": [
+        "npm",
+        "run",
+        "build:pilot"
+      ],
+      "exitCode": 0,
+      "seconds": 2.21
+    },
+    {
+      "name": "build-server",
+      "command": [
+        "npm",
+        "run",
+        "build:server"
+      ],
+      "exitCode": 0,
+      "seconds": 0.84
+    },
+    {
+      "name": "test-pilot",
+      "command": [
+        "npm",
+        "run",
+        "test:pilot",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "exitCode": 0,
+      "seconds": 11.73
+    },
+    {
+      "name": "browser-e1",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "-c",
+        "vite.e1-qa.config.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 19.45
+    },
+    {
+      "name": "browser-d",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "-c",
+        "vite.qa.config.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 34.94
+    },
+    {
+      "name": "replay-historic",
+      "command": [
+        "node",
+        "scripts/qualify-lot-b.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 52.13
+    },
+    {
+      "name": "replay-b1",
+      "command": [
+        "node",
+        "scripts/qualify-lot-b1.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 19.91
+    },
+    {
+      "name": "replay-c",
+      "command": [
+        "node",
+        "scripts/qualify-lot-c.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 50.27
+    }
+  ],
+  "unitAndPostgresTests": {
+    "passed": 343,
+    "files": 31,
+    "skipped": 0
+  },
+  "browserChecks": 433,
+  "temporaryPostgresStoppedAndRemoved": true
+}

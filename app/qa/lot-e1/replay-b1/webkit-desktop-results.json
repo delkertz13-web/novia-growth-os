@@ -1,0 +1,37 @@
+{
+  "name": "webkit-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Point d’entrée explicite, session dédiée, progression et durée annoncée sans fausse mesure",
+    "Avant/après réel : proposition, contrôle humain, réservation et preuve financière distincte",
+    "Retour à une étape sans doubler une action",
+    "Absence et remplissage fictifs via le moteur, sans paiement confirmé",
+    "STOP reçu, registre/audit, absence de relance et réponse/confirmation de service sans réinscription",
+    "Potentiel/réservé/confirmé : pas de confirmation automatique après réservation",
+    "Un clic Voice → un seul appel et un seul RDV fictifs",
+    "Huit domaines visibles, modules futurs explicitement non opérationnels",
+    "Reset : confirmation annulable au clavier et retour au départ",
+    "Reset complet : consentements, actions, réservations, Voice et montants restaurés",
+    "Sortie : état et KPI de la démo historique inchangés",
+    "Commandes de démo : focus, boucle Tab/Maj+Tab, Échap et fermeture tactile",
+    "Aucune erreur JavaScript, tentative externe ou requête backend"
+  ],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [
+    "webkit-desktop-intro.jpg",
+    "webkit-desktop-before.jpg",
+    "webkit-desktop-after.jpg",
+    "webkit-desktop-absence-smartfill.jpg",
+    "webkit-desktop-stop-audit.jpg",
+    "webkit-desktop-revenue.jpg",
+    "webkit-desktop-voice.jpg",
+    "webkit-desktop-vision.jpg"
+  ],
+  "browserVersion": "26.0",
+  "status": "PASS"
+}
