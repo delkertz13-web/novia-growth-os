@@ -1,0 +1,25 @@
+{
+  "name": "webkit-mobile",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "checks": [
+    "Entrée depuis le cockpit, annulation attestée et candidates synthétiques visibles sur le vrai serveur",
+    "Pause humaine réellement persistée",
+    "Reprise explicite, sans envoi réel",
+    "Case candidate accessible au clavier et au toucher",
+    "Sélection persistante de deux candidates sans communication",
+    "Réservation unique rattachée à une référence externe déclarée, perdante clôturée, aucun encaissement inventé",
+    "Aucune erreur JS ni requête externe, largeur contrôlée sur trois états"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-accueil.jpg",
+    "02-selection.jpg",
+    "03-reservation.jpg"
+  ],
+  "browserVersion": "26.0",
+  "status": "PASS"
+}

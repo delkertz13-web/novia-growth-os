@@ -95,6 +95,7 @@ export type EventBody =
   | { type: 'SettingsChanged'; settings?: { [K in keyof NoviaSettings]?: Partial<NoviaSettings[K]> }; voice?: Partial<VoiceSettings> }
   // internes (ordonnanceur)
   | { type: 'SequenceStepDue'; runId: string }
+  | { type: 'SmartFillDue'; opportunityId: string }
   | { type: 'ReminderDue'; appointmentId: string; hoursBefore: number }
 
 export type CommandBody =
@@ -107,6 +108,11 @@ export type CommandBody =
   | { type: 'ProspectClosed'; prospectId: string; expectedVersion: number; closure: ProspectClosure; duplicateOf?: string; reason: string }
   | { type: 'ProspectFollowUpScheduled'; prospectId: string; expectedVersion: number; reason: string }
   | { type: 'LaunchSmartFill'; opportunityId: string }
+  | { type: 'SmartFillPrepared'; opportunityId: string; expectedVersion: number; serviceId: string; customerIds: string[]; expiresAt: string; agendaChecked: boolean; agendaReference: string; reason: string }
+  | { type: 'SmartFillActivated'; opportunityId: string; expectedVersion: number; reason: string }
+  | { type: 'SmartFillAccepted'; opportunityId: string; expectedVersion: number; customerId: string; agendaChecked: boolean; agendaReference: string; bookingReference: string; reason: string }
+  | { type: 'SmartFillDeclined'; opportunityId: string; expectedVersion: number; customerId: string; reason: string }
+  | { type: 'RecoveryControlled'; runId: string; action: 'pause' | 'resume' | 'decline'; reason: string }
   | { type: 'ReplyAsPro'; conversationId: string; body: string }
   | { type: 'OpenConversation'; customerId: string; channel: ConversationChannel }
   | { type: 'MarkConversationRead'; conversationId: string }

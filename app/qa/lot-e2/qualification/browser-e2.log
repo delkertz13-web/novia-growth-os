@@ -1,0 +1,17 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:53806) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53806) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+chrome-desktop locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('link', { name: /Récupérations et créneaux/ })[22m
+
+chrome-mobile locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('link', { name: /Récupérations et créneaux/ })[22m
+
+chrome-narrow locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('link', { name: /Récupérations et créneaux/ })[22m

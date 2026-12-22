@@ -1,0 +1,14 @@
+{
+  "name": "webkit-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [],
+  "errors": [],
+  "external": [],
+  "screenshots": [],
+  "browserVersion": "26.0",
+  "status": "FAIL",
+  "failure": "locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: /Récupérations et créneaux/ })\u001b[22m\n\n    at /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-e2.cjs:19:96"
+}

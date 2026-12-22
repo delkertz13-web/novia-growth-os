@@ -180,6 +180,8 @@ export interface WorkflowRun {
   endedAt?: string
   outcome?: string
   actions: WorkflowAction[]
+  /** E2 : pause décidée par une personne, jamais levée par le simple retour de la main. */
+  recoveryControl?: { held: boolean; actor: string; at: string; reason: string }
 }
 
 export type OpportunityKind = 'smartfill' | 'cancellation_recovery' | 'noshow_recovery'
@@ -197,6 +199,18 @@ export interface Opportunity {
   slotStart?: string
   slotDurationMin?: number
   resultAppointmentId?: string
+  /** E2 : progression locale W12 ; absente des opportunités de la démo historique. */
+  smartFillControl?: {
+    version: number
+    stage: 'selected' | 'waiting' | 'expired' | 'closed' | 'won'
+    serviceId: string
+    expiresAt: string
+    agendaReference: string
+    checkedAt: string
+    bookingReference?: string
+    proposals: { customerId: string; status: 'selected' | 'waiting' | 'accepted' | 'closed' | 'expired'; reason: string }[]
+    history: { at: string; actor: string; action: string; reason: string }[]
+  }
 }
 
 export interface WaitlistEntry {

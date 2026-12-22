@@ -1,0 +1,20 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "Entrée dédiée, annulation attestée et candidates synthétiques visibles sur le vrai serveur",
+    "Pause humaine réellement persistée",
+    "Reprise explicite, sans envoi réel"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-accueil.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "FAIL",
+  "failure": "locator.waitFor: Error: strict mode violation: getByText('Candidates sélectionnées') resolved to 2 elements:\n    1) <h3>29/12/2026 11:36 · Candidates sélectionnées</h3> aka getByRole('heading', { name: '29/12/2026 11:36 · Candidates' })\n    2) <p>…</p> aka getByText('Statut : Candidates sé')\n\nCall log:\n\u001b[2m  - waiting for getByText('Candidates sélectionnées') to be visible\u001b[22m\n\n    at /Users/drame/Documents/ChatGPT/novia/app/scripts/qualify-lot-e2.cjs:33:142"
+}

@@ -17,6 +17,8 @@ import { LIMITS, type ExecutionMode, type JournalEntry, type NoviaState, type Ou
 import type { BusinessProfile } from '../config/profile'
 import { prospectsOf } from '../core/prospects'
 import { prospectFollowUpBlock } from './acquisition'
+import { marketingBlock } from './cadence'
+import { isWithinSendWindow } from '../core/workflows'
 
 export const MAX_ATTEMPTS = 5
 
@@ -118,7 +120,7 @@ function apply(s: NoviaState, entry: OutboxEntry, outcome: Outcome, at: string):
   if (outcome.kind === 'blocked') {
     status = 'blocked'
     delivery = 'blocked'
-    journal.push({ at, kind: 'blocked', label: outcome.reason, decision: { workflow: 'W01', action: 'Traiter la relance en file', result: 'BLOCKED', reason: outcome.reason } })
+    journal.push({ at, kind: 'blocked', label: outcome.reason, decision: { workflow: /^(W0[134])/.exec(entry.key)?.[1], action: 'Traiter la relance en file', result: 'BLOCKED', reason: outcome.reason } })
   } else if (outcome.kind === 'shadow') {
     status = 'shadow'
     delivery = 'shadow'
@@ -160,11 +162,23 @@ export async function runDeliveries(state: NoviaState, providers: TechnicalProvi
   const pending = state.outbox.filter((o) => o.status === 'pending' || o.status === 'retrying').reverse()
   const done: Delivery[] = []
   for (const entry of pending) {
+    if(execution!=='simulated' && entry.kind==='message' && /^(W03|W04):/.test(entry.key)){
+      const message=state.messages.find(m=>m.id===entry.ref), flow=entry.key.split(':')[0] as 'W03'|'W04', runId=entry.key.split(':')[1]
+      const run=state.runs.find(r=>r.id===runId)
+      const now=providers.clock.now()
+      const why=!message?'Message de récupération introuvable.':run?.recoveryControl?.held?'Suivi suspendu : reprise humaine explicite nécessaire.':marketingBlock(state,profile,message.customerId??'',flow,now,false,message.id,runId)
+      if(why){done.push([entry,{kind:'blocked',reason:why}]);continue}
+      if(!isWithinSendWindow(now,state.settings.sendWindow,profile.identity.timezone.value)){done.push([entry,{kind:'blocked',reason:'Hors plage d’envoi ; nouvelle validation nécessaire.'}]);continue}
+      const c=state.customers.find(x=>x.id===message!.customerId)
+      const approved=renderTemplate(profile.templates[`${flow}.recovery`]?.value??'',{business:profile.identity.name.value,firstName:c?.firstName??''})
+      if(message!.body!==approved){done.push([entry,{kind:'blocked',reason:'Modèle Recovery modifié depuis la décision : nouvelle validation humaine nécessaire.'}]);continue}
+    }
     if (entry.key.startsWith('W01:')) {
       const lead = prospectsOf(state).find(p => entry.key === `W01:${p.id}:1`)
-      const why = lead ? prospectFollowUpBlock(state, profile, lead, providers.clock.now(), execution === 'simulated') : 'Demande de la relance introuvable.'
+      const message = state.messages.find(m => m.id === entry.ref)
+      const why = lead ? prospectFollowUpBlock(state, profile, lead, providers.clock.now(), execution === 'simulated', 0, message?.id) : 'Demande de la relance introuvable.'
       if (why) { done.push([entry, { kind: 'blocked', reason: why }]); continue }
-      const message = state.messages.find(m => m.id === entry.ref), customer = state.customers.find(c => c.id === lead!.customerId)
+      const customer = state.customers.find(c => c.id === lead!.customerId)
       const approved = renderTemplate(profile.templates['W01.followup']?.value ?? '', { business: profile.identity.name.value, firstName: customer?.firstName ?? '' })
       if (!message || message.body !== approved) { done.push([entry, { kind: 'blocked', reason: 'Modèle de suivi modifié depuis la décision : nouvelle validation humaine nécessaire.' }]); continue }
     }
