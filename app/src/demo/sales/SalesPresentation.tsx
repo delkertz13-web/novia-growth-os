@@ -7,7 +7,7 @@ import './sales.css'
 
 const steps = ['Votre croissance', 'Une annulation, avant / après', 'Absence et créneau libéré', 'Une cliente dit STOP', 'Comprendre les montants', 'Le téléphone, en option', 'La vision complète']
 const domains = [
-  ['Acquire', 'Attirer et convertir', 'Réservation et réponses simples démontrables ; suivi complet des prospects à développer.'],
+  ['Acquire', 'Attirer et convertir', 'Réservation et réponses simples dans cette démo ; parcours prospect développé dans l’espace pilote local, sans collecte ni envoi réel.'],
   ['Recovery', 'Récupérer les rendez-vous perdus', 'Moteur local testé pour annulations et absences ; messages réels non connectés.'],
   ['SmartFill', 'Remplir les créneaux', 'Sélection contrôlée et réservation simulée ; automatisation réelle à développer.'],
   ['Retention', 'Satisfaire et fidéliser', 'Retour conseillé présent ; satisfaction, fidélisation et réactivation complètes à développer.'],

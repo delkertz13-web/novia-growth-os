@@ -288,6 +288,7 @@ export function applyProfileSection(p: BusinessProfile, section: ProfileSection,
     case 'rules': {
       const r = v as unknown as BusinessProfile['rules']
       if (!isStatus(r.status)) throw new OnboardingError('Règles : statut invalide.')
+      if (r.w01 && (!num(r.w01.followUpDelayHours, 0, 720) || !num(r.w01.maxFollowUps, 0, 10))) throw new OnboardingError('Suivi prospect : délai/plafond invalides.')
       const hoursList = (x: unknown) => Array.isArray(x) && x.length <= 4 && x.every((h) => num(h, 1, 168))
       if (!r.sendWindow || !HHMM.test(r.sendWindow.start) || !HHMM.test(r.sendWindow.end) || r.sendWindow.start >= r.sendWindow.end) throw new OnboardingError('Plage d’envoi invalide.')
       if (!r.w02 || !hoursList(r.w02.remindersHoursBefore)) throw new OnboardingError('Rappels : heures invalides.')
@@ -298,7 +299,7 @@ export function applyProfileSection(p: BusinessProfile, section: ProfileSection,
         rules: {
           status: r.status,
           sendWindow: { start: r.sendWindow.start, end: r.sendWindow.end },
-          w01: p.rules.w01,
+          w01: r.w01 ? { followUpDelayHours: r.w01.followUpDelayHours, maxFollowUps: r.w01.maxFollowUps } : p.rules.w01,
           w02: { remindersHoursBefore: [...r.w02.remindersHoursBefore].sort((a, b) => b - a), validationRequestDelayMin: p.rules.w02.validationRequestDelayMin },
           w03: { waitBeforeRecoveryHours: r.w03.waitBeforeRecoveryHours, lastFollowUpDelayHours: r.w03.lastFollowUpDelayHours },
           w04: { waitBeforeRecoveryHours: r.w04.waitBeforeRecoveryHours, lastFollowUpDelayHours: r.w04.lastFollowUpDelayHours },

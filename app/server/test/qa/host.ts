@@ -6,8 +6,9 @@ import { setup } from '../fixtures'
 import { createAuthenticator } from '../authenticator'
 import { device } from '../http-client'
 
-export async function startSetupQa() {
-  const t = await setup({ businesses: [{ id: 'd-synthetic' }, { id: 'd-other', verified: true }] })
+export async function startSetupQa(opts: { verified?: boolean; currentTime?: boolean } = {}) {
+  const t = await setup({ businesses: [{ id: 'd-synthetic', verified: opts.verified }, { id: 'd-other', verified: true }] })
+  if (opts.currentTime) t.clock.set(new Date())
   const probe = createServer()
   await new Promise<void>(r => probe.listen(0, '127.0.0.1', r))
   const port = (probe.address() as { port: number }).port

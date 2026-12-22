@@ -1,0 +1,28 @@
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+(node:32302) ExperimentalWarning: The supports Web Crypto API method is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32302) ExperimentalWarning: The ML-DSA-44 Web Crypto API algorithm is an experimental feature and might change at any time
+PASS chrome-desktop Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées
+PASS chrome-desktop Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop
+PASS chrome-desktop Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite
+PASS chrome-desktop Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable
+PASS chrome-desktop Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié
+PASS chrome-desktop Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition
+PASS chrome-desktop Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords
+PASS chrome-desktop Reprise après rechargement sur la vraie session serveur, données et historique conservés
+PASS chrome-desktop Réémission de la capture initiale après qualification : même demande et aucun doublon
+PASS chrome-desktop Réservation liée unique, source préservée, ni encaissement ni communication sans accord
+PASS chrome-desktop Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés
+PASS chrome-desktop Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée
+PASS chrome-desktop Opposition STOP réelle du registre, jamais levée par capture ou qualification
+PASS chrome-desktop Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé
+PASS chrome-desktop Lecture PRO et travail opérationnel autorisé, configuration OWNER conservée et autre entreprise inaccessible
+PASS chrome-desktop Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  09:24:24
+   Duration  4.02s (tests 97%, import 2%, transform 1%)
+

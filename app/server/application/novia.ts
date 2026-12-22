@@ -101,7 +101,7 @@ export function createNoviaApp(deps: { db: Db; clock: ServerClock }) {
   /** Une commande de la professionnelle (déjà validée et autorisée par l'API). */
   async function command(businessId: string, actor: Actor, draft: Draft, auditDetail: Record<string, unknown> = {}, provenance?: Provenance) {
     // provenance posée ICI (rôle de l'utilisatrice connectée), jamais par le navigateur
-    const input = { ...draft, businessId, source: 'novia-pro', eventId: randomUUID(), occurredAt: clock.now().toISOString(), ...(provenance ? { provenance } : {}) } as Draft
+    const input = { ...draft, businessId, source: 'novia-pro', eventId: randomUUID(), actorRef: `${actor.type}:${actor.id}`, occurredAt: clock.now().toISOString(), ...(provenance ? { provenance } : {}) } as Draft
     const r = await withBusiness(businessId, actor, async (u) => {
       const result = await u.engine.execute(input)
       await audit(u.sql, businessId, actor, `command.${draft.type}`, entityOf(input as NoviaInput), { ok: result.ok, ...auditDetail, ...(result.ok ? {} : { error: result.error }) })
@@ -127,7 +127,7 @@ export function createNoviaApp(deps: { db: Db; clock: ServerClock }) {
         await audit(u.sql, businessId, actor, 'inbox.duplicate', null, { source: event.source, eventId: event.eventId })
         return { ok: true, value: undefined, duplicate: true }
       }
-      const result = await u.engine.execute({ ...event, businessId })
+      const result = await u.engine.execute({ ...event, businessId, actorRef: `${actor.type}:${actor.id}` })
       await u.sql.query(`update inbox_events set status = $4, processed_at = now(), error = $5 where business_id = $1 and source = $2 and event_id = $3`, [
         businessId,
         event.source,
@@ -429,6 +429,7 @@ export interface DecisionFilter {
 
 /** Entité visée par une entrée (pour l'audit). */
 function entityOf(input: NoviaInput): { type: string; id: string } | null {
+  if ('prospectId' in input) return { type: 'prospect', id: input.prospectId }
   if ('appointmentId' in input && input.appointmentId) return { type: 'appointment', id: input.appointmentId }
   if ('customerId' in input && input.customerId) return { type: 'customer', id: input.customerId }
   if ('conversationId' in input && input.conversationId) return { type: 'conversation', id: input.conversationId }
@@ -438,7 +439,7 @@ function entityOf(input: NoviaInput): { type: string; id: string } | null {
 }
 
 /** Payload d'inbox : sans corps de message ni coordonnées (minimisation). */
-function redactPayload(e: Record<string, unknown>) {
-  const { body, contact, ...rest } = e
+function redactPayload(e: object) {
+  const { body, contact, ...rest } = e as Record<string, unknown>
   return { ...rest, ...(body ? { body: '[non conservé]' } : {}), ...(contact ? { contact: '[non conservé]' } : {}) }
 }

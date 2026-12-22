@@ -1,0 +1,47 @@
+{
+  "name": "chrome-desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    "KPI de référence 295 / 35 / 80 / 245 et bandeau fictif",
+    "Cockpit sans débordement horizontal",
+    "Panneau Lot B visible : périmètres et vision future explicités",
+    "Panneau commercial sans débordement horizontal",
+    "Guide historique : activer, suivant, précédent sans mutation métier",
+    "Accueil cliente sans débordement horizontal",
+    "Réservation cliente fictive bout en bout",
+    "Absence → Recovery → réservation simulée",
+    "SmartFill simulé : réservation créée, aucun paiement confirmé",
+    "SmartFill sans débordement horizontal",
+    "Lien SmartFill vers agenda",
+    "Reprise humaine puis retour à NOVIA avec état du moteur vérifié",
+    "Voice simulée : un clic → exactement un appel et un RDV Margaux dans l’agenda",
+    "Revenus sans débordement horizontal",
+    "Potentiel / réservé / confirmé séparés",
+    "Réglages sans débordement horizontal",
+    "Reset : KPI restaurés et contact synthétique supprimé",
+    "Annulation → Recovery → réservation simulée",
+    "Second reset : état identique au premier",
+    "Aucune erreur JavaScript, requête externe ou appel backend"
+  ],
+  "errors": [],
+  "external": [],
+  "api": [],
+  "screenshots": [
+    "chrome-desktop-dashboard.jpg",
+    "chrome-desktop-sales-panel.jpg",
+    "chrome-desktop-presentation.jpg",
+    "chrome-desktop-home.jpg",
+    "chrome-desktop-booking.jpg",
+    "chrome-desktop-recovery.jpg",
+    "chrome-desktop-smartfill.jpg",
+    "chrome-desktop-human-control.jpg",
+    "chrome-desktop-voice.jpg",
+    "chrome-desktop-revenue.jpg",
+    "chrome-desktop-settings.jpg"
+  ],
+  "browserVersion": "156.0.8078.80",
+  "status": "PASS"
+}

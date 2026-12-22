@@ -3,3 +3,5 @@ dist
 screenshots-tmp
 dist-server
 dist-pilot
+# E1 : captures exhaustives archivées sur disque externe, sélection ajoutée explicitement.
+qa/lot-e1/**/*.jpg

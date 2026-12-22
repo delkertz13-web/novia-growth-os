@@ -38,10 +38,9 @@ export function validatePilotProfile(p: BusinessProfile, businessId: string) {
   // forme minimale attendue par le moteur
   const template = createPilotProfile(businessId, p.identity.timezone.value)
   for (const k of Object.keys(template) as (keyof BusinessProfile)[]) if (!(k in p)) throw new ProfileError(`Champ manquant : ${k}`)
-  for (const k of Object.keys(template.templates)) if (!(k in p.templates)) throw new ProfileError(`Modèle manquant : ${k}`)
+  for (const k of Object.keys(template.templates)) if (k !== 'W01.followup' && !(k in p.templates)) throw new ProfileError(`Modèle manquant : ${k}`)
   if (!Array.isArray(p.services.items)) throw new ProfileError('Prestations invalides.')
-  if (p.setup) validateSetup(p.setup)
-  return p
+  return { ...p, templates: { 'W01.followup': { value: '', status: 'unknown' as const }, ...p.templates }, ...(p.setup ? { setup: validateSetup(p.setup) } : {}) }
 }
 
 /** Crée une entreprise PILOTE : profil entièrement « unknown », automatisations coupées. */
@@ -64,7 +63,8 @@ export async function loadStoredProfile(c: Sql, businessId: string): Promise<Bus
   if (!r.rowCount) throw new ProfileError('Profil introuvable.')
   const p = r.rows[0].profile as BusinessProfile
   // profils créés avant P3 : agenda inconnu (donc aucune disponibilité affichée)
-  return p.schedule ? p : { ...p, schedule: { authority: { value: 'planity', status: 'unknown' }, externalReminders: { value: false, status: 'unknown' } } }
+  const normalized = { ...p, templates: { 'W01.followup': { value: '', status: 'unknown' as const }, ...p.templates }, ...(p.setup ? { setup: validateSetup(p.setup) } : {}) }
+  return normalized.schedule ? normalized : { ...normalized, schedule: { authority: { value: 'planity', status: 'unknown' }, externalReminders: { value: false, status: 'unknown' } } }
 }
 
 /** Profil que lit le MOTEUR : modèles et FAQ = ceux APPROUVÉS de l'entreprise, rien d'autre. */
@@ -73,7 +73,7 @@ export async function loadProfile(c: Sql, businessId: string): Promise<BusinessP
 }
 
 export async function saveProfile(c: Sql, businessId: string, profile: BusinessProfile, actor: Actor) {
-  validatePilotProfile(profile, businessId)
+  profile = validatePilotProfile(profile, businessId)
   await c.query('update business_profiles set profile = $2, updated_at = now(), updated_by = $3 where business_id = $1', [businessId, profile, `${actor.type}:${actor.id}`])
   await c.query('update businesses set name = $2, timezone = $3 where id = $1', [businessId, profile.identity.name.value, profile.identity.timezone.value])
   // l'audit trace QUELLES valeurs ont changé de statut, jamais leur contenu

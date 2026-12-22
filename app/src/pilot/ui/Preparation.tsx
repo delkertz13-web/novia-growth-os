@@ -523,10 +523,11 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
   const [status, setStatus] = useState<PilotStatus>(ps(r.status))
   const [win, setWin] = useState(r.sendWindow)
   const [rem, setRem] = useState(r.w02.remindersHoursBefore.join(', '))
+  const [w01, setW01] = useState(r.w01)
   const [w03, setW03] = useState(r.w03)
   const [w04, setW04] = useState(r.w04)
   const s = useSection('rules', onSaved)
-  useEffect(() => { setStatus(ps(r.status)); setWin(r.sendWindow); setRem(r.w02.remindersHoursBefore.join(', ')); setW03(r.w03); setW04(r.w04) }, [s.savedVersion])
+  useEffect(() => { setStatus(ps(r.status)); setWin(r.sendWindow); setRem(r.w02.remindersHoursBefore.join(', ')); setW01(r.w01); setW03(r.w03); setW04(r.w04) }, [s.savedVersion])
   const ro = !isOwner()
   const reminders = rem
     .split(/[,; ]+/)
@@ -534,7 +535,7 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
     .map(Number)
   const dirty =
     status !== r.status ||
-    !equalConfiguration([win, w03, w04], [r.sendWindow, r.w03, r.w04]) ||
+    !equalConfiguration([win, w01, w03, w04], [r.sendWindow, r.w01, r.w03, r.w04]) ||
     reminders.join(',') !== r.w02.remindersHoursBefore.join(',')
   const pair = (label: string, v: { waitBeforeRecoveryHours: number; lastFollowUpDelayHours: number }, set: (x: typeof v) => void) => (
     <div className="pl-fields">
@@ -564,6 +565,9 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
         Rappels de RDV : heures avant (ex. 48, 24)
         <input type="text" inputMode="numeric" value={rem} disabled={ro} onChange={(e) => { setRem(e.target.value); if (status === 'verified') setStatus('estimated') }} />
       </label>
+      <p className="pl-msg">Suivi prospect promotionnel : planification humaine et accords explicites requis ; E1 limite à une relance par demande.</p>
+      <label className="pl-label">Suivi prospect : délai avant relance (heures)<input type="number" min={0} max={720} value={w01.followUpDelayHours} disabled={ro} onChange={e => { setW01({ ...w01, followUpDelayHours: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} /></label>
+      <label className="pl-label">Suivi prospect : plafond configuré<input type="number" min={0} max={10} value={w01.maxFollowUps} disabled={ro} onChange={e => { setW01({ ...w01, maxFollowUps: Number(e.target.value) }); if (status === 'verified') setStatus('estimated') }} /></label>
       {pair('Annulation (W03)', w03, setW03)}
       {pair('Absence (W04)', w04, setW04)}
       <StatusPicker label="Règles des messages" value={status} onChange={setStatus} disabled={ro} />
@@ -571,7 +575,7 @@ function RulesEditor({ p, onSaved }: { p: BusinessProfile; onSaved: () => void }
         <SaveRow
           dirty={dirty}
           busy={s.busy}
-          onSave={() => s.save({ status, sendWindow: win, w02: { remindersHoursBefore: reminders }, w03, w04 })}
+          onSave={() => s.save({ status, sendWindow: win, w01, w02: { remindersHoursBefore: reminders }, w03, w04 })}
         />
       )}
       <ActionMsg msg={s.msg} />

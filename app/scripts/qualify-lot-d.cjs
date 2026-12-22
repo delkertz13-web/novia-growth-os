@@ -142,11 +142,11 @@ const pass = label => { result.checks.push(label); console.log('PASS', name, lab
     await status('Confirmation de réservation', 'Vérifié')
     await saveBlock()
     await page.getByText('Autres responsabilités à préparer', { exact: true }).click()
-    assert.equal(await page.getByRole('combobox').count(), 14) // 13 responsabilités + navigation des étapes
+    assert.equal(await page.getByRole('combobox').count(), 15) // 14 responsabilités + navigation des étapes
     assert.equal((await current()).profile.setup.sections.responsibilities.booking.value, 'external')
     await width('Responsabilités')
     await shot('05-responsabilites')
-    pass('Treize responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation')
+    pass('Quatorze responsabilités visibles, gardes appliquées distinguées des lignes futures, aucune activation')
 
     await step('communications', 'Vos communications')
     const previousRules = (await current()).profile.rules

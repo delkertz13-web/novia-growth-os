@@ -40,15 +40,15 @@ function noExtra(o: Obj, allowed: string[]) {
   if (extra.length) throw new InputError(`Champ non autorisé : ${extra.join(', ')}`)
 }
 
-function contact(v: unknown) {
+function contact(v: unknown, allowMissingName = false) {
   if (!isObj(v)) throw new InputError('Coordonnées invalides')
   noExtra(v, ['firstName', 'lastName', 'phone', 'email'])
   // une cliente se reconnaît à son téléphone OU à son e-mail (au moins l'un des deux)
   const blank = (k: string) => v[k] === undefined || v[k] === ''
   if (blank('phone') && blank('email')) throw new InputError('Téléphone ou e-mail requis.')
   return {
-    firstName: str(v, 'firstName', { max: 60 })!,
-    lastName: str(v, 'lastName', { max: 60 })!,
+    firstName: allowMissingName && blank('firstName') ? '' : str(v, 'firstName', { max: 60 })!,
+    lastName: allowMissingName && blank('lastName') ? '' : str(v, 'lastName', { max: 60 })!,
     phone: blank('phone') ? '' : str(v, 'phone', { max: 30, pattern: /^[+0-9 ().-]{6,30}$/ })!,
     email: blank('email') ? '' : str(v, 'email', { max: 120, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ })!,
   }
@@ -61,6 +61,7 @@ const statusSource = ['cockpit'] as const
 export function parseCommand(body: unknown): Draft {
   if (!isObj(body)) throw new InputError('Commande invalide')
   const type = body.type
+  if (typeof type === 'string' && type.startsWith('Prospect')) return parseProspect(body)
   switch (type) {
     case 'BookingCreated': {
       noExtra(body, ['type', 'serviceId', 'start', 'customerId', 'contact', 'leadSource', 'origin', 'marketingConsent'])
@@ -189,6 +190,28 @@ export function parseCommand(body: unknown): Draft {
     }
     default:
       throw new InputError('Commande inconnue ou non autorisée')
+  }
+}
+
+function parseProspect(o: Obj): Draft {
+  const type = o.type as string
+  const text = (key: string, max = 500) => { if (typeof o[key] !== 'string' || (o[key] as string).length > max) throw new InputError(`Champ invalide : ${key}`); return (o[key] as string).trim() }
+  const missing = () => { if (!Array.isArray(o.missing) || o.missing.length > 10 || o.missing.some(v => typeof v !== 'string' || !v.trim() || v.length > 200)) throw new InputError('Informations manquantes invalides.'); return [...new Set(o.missing as string[])] }
+  if (type === 'ProspectCaptured') {
+    noExtra(o,['type','requestKey','contact','leadSource','channel','sourceRef','serviceId','question','constraints','missing','reason'])
+    return { type, requestKey: str(o,'requestKey',{pattern:ID})!,contact:contact(o.contact,true),leadSource:oneOf(o,'leadSource',leadSources)!,channel:oneOf(o,'channel',['phone','message','other'] as const)!,sourceRef:str(o,'sourceRef',{max:300})!,serviceId:text('serviceId',80),question:text('question',1000),constraints:text('constraints',1000),missing:missing(),reason:str(o,'reason',{max:500})! }
+  }
+  if (!['ProspectClarified','ProspectQualified','ProspectProposed','ProspectAwaiting','ProspectConverted','ProspectClosed','ProspectFollowUpScheduled'].includes(type)) throw new InputError('Action prospect inconnue.')
+  if (!Number.isSafeInteger(o.expectedVersion) || Number(o.expectedVersion) < 1) throw new InputError('Version attendue requise.')
+  const common = { prospectId:str(o,'prospectId',{pattern:ID})!,expectedVersion:Number(o.expectedVersion),reason:str(o,'reason',{max:500})! }
+  const base=['type','prospectId','expectedVersion','reason']
+  switch(type) {
+    case 'ProspectClarified': noExtra(o,[...base,'serviceId','question','constraints','missing']); return {type,...common,serviceId:text('serviceId',80),question:text('question',1000),constraints:text('constraints',1000),missing:missing()}
+    case 'ProspectProposed': noExtra(o,[...base,'start','externalReference','externalChecked']); return {type,...common,start:date(o,'start'),externalReference:text('externalReference',300),externalChecked:bool(o,'externalChecked')}
+    case 'ProspectConverted': noExtra(o,[...base,'appointmentId','externalChecked']); return {type,...common,appointmentId:str(o,'appointmentId',{optional:true,pattern:ID}),externalChecked:bool(o,'externalChecked')}
+    case 'ProspectClosed': noExtra(o,[...base,'closure','duplicateOf']); return {type,...common,closure:oneOf(o,'closure',['refused','abandoned','duplicate','booked_elsewhere'] as const)!,duplicateOf:str(o,'duplicateOf',{optional:true,pattern:ID})}
+    case 'ProspectQualified': case 'ProspectAwaiting': case 'ProspectFollowUpScheduled': noExtra(o,base); return {type,...common}
+    default: throw new InputError('Action inconnue.')
   }
 }
 

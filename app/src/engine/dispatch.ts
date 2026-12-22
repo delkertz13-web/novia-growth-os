@@ -15,10 +15,13 @@ import type { ConversationMessage } from '../core/types'
 import type { ProviderError, ProviderResult, TechnicalProviders } from '../providers/types'
 import { LIMITS, type ExecutionMode, type JournalEntry, type NoviaState, type OutboxEntry } from './model'
 import type { BusinessProfile } from '../config/profile'
+import { prospectsOf } from '../core/prospects'
+import { prospectFollowUpBlock } from './acquisition'
 
 export const MAX_ATTEMPTS = 5
 
 type Outcome =
+  | { kind: 'blocked'; reason: string }
   | { kind: 'done'; status: 'simulated' | 'sent'; externalRef?: { provider: string; id: string } }
   | { kind: 'shadow' }
   | { kind: 'error'; error: ProviderError }
@@ -46,7 +49,7 @@ async function deliver(entry: OutboxEntry, s: NoviaState, p: TechnicalProviders,
         const m = s.messages.find((x) => x.id === entry.ref)
         customerId = m?.customerId
         body = m?.body ?? ''
-        purpose = m && /^W0[34]/.test(m.purpose) ? 'marketing' : 'transactional'
+        purpose = m && /^W0[134]/.test(m.purpose) ? 'marketing' : 'transactional'
       } else {
         const conv = s.conversations.find((c) => c.messages.some((m) => m.id === entry.ref))
         customerId = conv?.customerId
@@ -108,11 +111,15 @@ function shadowDecision(s: NoviaState, entry: OutboxEntry): Pick<JournalEntry, '
 
 /** Reporte le résultat d'un envoi sur la file, le message et le journal. */
 function apply(s: NoviaState, entry: OutboxEntry, outcome: Outcome, at: string): NoviaState {
-  const attempts = entry.attempts + (outcome.kind === 'shadow' ? 0 : 1)
+  const attempts = entry.attempts + (outcome.kind === 'shadow' || outcome.kind === 'blocked' ? 0 : 1)
   let status: OutboxEntry['status']
   let delivery: NonNullable<ConversationMessage['delivery']>
   const journal: JournalEntry[] = []
-  if (outcome.kind === 'shadow') {
+  if (outcome.kind === 'blocked') {
+    status = 'blocked'
+    delivery = 'blocked'
+    journal.push({ at, kind: 'blocked', label: outcome.reason, decision: { workflow: 'W01', action: 'Traiter la relance en file', result: 'BLOCKED', reason: outcome.reason } })
+  } else if (outcome.kind === 'shadow') {
     status = 'shadow'
     delivery = 'shadow'
     journal.push({ at, kind: 'would_send', label: `Mode shadow : NOVIA aurait exécuté « ${entry.kind} » (${entry.key}).`, ...shadowDecision(s, entry) })
@@ -153,6 +160,14 @@ export async function runDeliveries(state: NoviaState, providers: TechnicalProvi
   const pending = state.outbox.filter((o) => o.status === 'pending' || o.status === 'retrying').reverse()
   const done: Delivery[] = []
   for (const entry of pending) {
+    if (entry.key.startsWith('W01:')) {
+      const lead = prospectsOf(state).find(p => entry.key === `W01:${p.id}:1`)
+      const why = lead ? prospectFollowUpBlock(state, profile, lead, providers.clock.now(), execution === 'simulated') : 'Demande de la relance introuvable.'
+      if (why) { done.push([entry, { kind: 'blocked', reason: why }]); continue }
+      const message = state.messages.find(m => m.id === entry.ref), customer = state.customers.find(c => c.id === lead!.customerId)
+      const approved = renderTemplate(profile.templates['W01.followup']?.value ?? '', { business: profile.identity.name.value, firstName: customer?.firstName ?? '' })
+      if (!message || message.body !== approved) { done.push([entry, { kind: 'blocked', reason: 'Modèle de suivi modifié depuis la décision : nouvelle validation humaine nécessaire.' }]); continue }
+    }
     if (execution === 'shadow') {
       done.push([entry, { kind: 'shadow' }])
       continue

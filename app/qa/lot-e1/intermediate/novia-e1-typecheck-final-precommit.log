@@ -1,0 +1,5 @@
+
+> novia-nails-demo@0.1.0 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.server.json
+
+src/engine/acquisition.ts(116,115): error TS18048: 'lead.proposal' is possibly 'undefined'.

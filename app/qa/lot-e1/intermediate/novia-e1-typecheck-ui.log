@@ -1,0 +1,11 @@
+
+> novia-nails-demo@0.1.0 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.server.json
+
+src/pilot/ui/Acquisition.tsx(40,165): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(55,367): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(55,590): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(90,1009): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(93,106): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(93,256): error TS2554: Expected 2 arguments, but got 1.
+src/pilot/ui/Acquisition.tsx(105,164): error TS2554: Expected 2 arguments, but got 1.

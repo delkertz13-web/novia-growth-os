@@ -13,7 +13,7 @@ import { usable, type BusinessProfile, type TemplateId } from './profile'
 import type { DataStatus } from './schema'
 import { COMMUNICATIONS, type Communication } from './setup'
 
-export type Capability = 'booking_online' | 'W02.confirmation' | 'W02.reschedule' | 'W02.reminder' | 'W03' | 'W04' | 'smartfill' | 'faq'
+export type Capability = 'booking_online' | 'W02.confirmation' | 'W02.reschedule' | 'W02.reminder' | 'W03' | 'W04' | 'smartfill' | 'faq' | 'W01'
 
 export interface Requirement {
   /** ce dont il s'agit, pour une professionnelle */
@@ -29,18 +29,21 @@ const statusLabel: Record<DataStatus, string> = { unknown: 'inconnu', estimated:
 export const describeStatus = (s: DataStatus) => statusLabel[s]
 
 const templateLabels: Record<TemplateId, string> = {
+  'W01.followup': 'Texte approuvé du suivi prospect',
   'W02.confirmation': 'Texte de confirmation de RDV',
   'W02.reschedule': 'Texte de RDV déplacé',
   'W02.reminder': 'Texte de rappel de RDV',
   'W03.recovery': 'Texte de relance après annulation',
   'W04.recovery': 'Texte de relance après absence',
 }
-const tpl = (p: BusinessProfile, id: TemplateId): Requirement => ({ label: templateLabels[id], status: p.templates[id].status })
+const tpl = (p: BusinessProfile, id: TemplateId): Requirement => ({ label: templateLabels[id], status: p.templates[id]?.status ?? 'unknown' })
 
 function baseRequirements(p: BusinessProfile, cap: Capability): Requirement[] {
   const name: Requirement = { label: 'Nom commercial', status: p.identity.name.status }
   const rules: Requirement = { label: 'Règles de messages (délais, plage d’envoi)', status: p.rules.status }
   switch (cap) {
+    case 'W01': return [rules, name, tpl(p, 'W01.followup'), { label: 'Délai et plafond du suivi prospect', status: p.rules.status, valueOk: p.rules.w01.followUpDelayHours > 0 && p.rules.w01.maxFollowUps > 0, valueReason: 'Un délai et un plafond positifs du suivi prospect sont nécessaires.' }]
+
     case 'booking_online':
       return [
         {
@@ -85,7 +88,7 @@ function baseRequirements(p: BusinessProfile, cap: Capability): Requirement[] {
 }
 
 export const COMMUNICATION_CAPABILITY: Partial<Record<Capability, Communication>> = {
-  'W02.confirmation': 'booking', 'W02.reminder': 'reminder', 'W02.reschedule': 'change',
+  W01: 'followUp', 'W02.confirmation': 'booking', 'W02.reminder': 'reminder', 'W02.reschedule': 'change',
   W03: 'recoveryCancellation', W04: 'recoveryAbsence', smartfill: 'smartfill',
 }
 

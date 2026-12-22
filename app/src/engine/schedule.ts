@@ -8,6 +8,7 @@
 import type { WorkflowRules } from '../config/schema'
 import { isActiveBooking } from '../core/appointmentStatus'
 import { nextSendWindowStart } from '../core/workflows'
+import { prospectsOf } from '../core/prospects'
 import type { NoviaState } from './model'
 
 export type DueJob =
@@ -34,6 +35,11 @@ export function expectedJobs(state: NoviaState, rules: WorkflowRules, timeZone: 
   }
 
   for (const run of state.runs) {
+    if (run.workflow === 'W01') {
+      const lead = prospectsOf(state).find(p => p.followUp?.runId === run.id), c = state.customers.find(x => x.id === run.customerId)
+      if (run.state === 'active' && lead?.stage === 'waiting' && lead.followUp?.status === 'planned' && c && !c.optOut && !c.humanTakeover && c.lifecycle !== 'client') jobs.push({ key: `seq:${run.id}:w01:${lead.followUp.generation}`, kind: 'SequenceStepDue', runId: run.id, dueAt: nextSendWindowStart(new Date(Math.max(new Date(lead.followUp.dueAt).getTime(), now.getTime())), { ...rules.sendWindow, ...state.settings.sendWindow }, timeZone) })
+      continue
+    }
     if (run.state !== 'active' || (run.workflow !== 'W03' && run.workflow !== 'W04')) continue
     const r = run.workflow === 'W03' ? rules.w03 : rules.w04
     const lastMessage = [...run.actions].reverse().find((x) => x.kind === 'message_simulated')?.at ?? run.startedAt

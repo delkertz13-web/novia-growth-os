@@ -55,6 +55,7 @@ export function createPilotProfile(businessId: string, timezone: string): Busine
       channels: { sms: true, email: false, instagram: false },
     },
     templates: {
+      'W01.followup': unknown(''),
       'W02.confirmation': unknown(''),
       'W02.reschedule': unknown(''),
       'W02.reminder': unknown(''),

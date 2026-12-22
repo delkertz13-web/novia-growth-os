@@ -1,0 +1,43 @@
+{
+  "name": "webkit-narrow",
+  "viewport": {
+    "width": 320,
+    "height": 852
+  },
+  "checks": [
+    "Entrée cockpit réelle et file vide explicite, sans formulaire public ou données inventées",
+    "Navigation clavier Tab entre les champs nominatifs, focus utilisable sur mobile et desktop",
+    "Capture persistante avec source, deux informations manquantes, provenance et aucun consentement implicite",
+    "Qualification bloquée par les informations manquantes ; aucun bouton décoratif activable",
+    "Clarification puis qualification par intentions métier ; réponse réellement approuvée et tarif vérifié",
+    "Agenda externe sans faux temps réel ; contrôle humain et référence exigés avant proposition",
+    "Proposition validée en attente ; nouvelle vérification exigée et W01 bloqué sans modèle/accords",
+    "Reprise après rechargement sur la vraie session serveur, données et historique conservés",
+    "Réémission de la capture initiale après qualification : même demande et aucun doublon",
+    "Réservation liée unique, source préservée, ni encaissement ni communication sans accord",
+    "Période et cohorte explicites ; réservations, prestations et revenus confirmés séparés",
+    "Échec réseau injecté : saisie et clé conservées, aucune écriture prétendue, reprise réellement enregistrée",
+    "Opposition STOP réelle du registre, jamais levée par capture ou qualification",
+    "Réservation obtenue ailleurs clôture la demande sans RDV ou revenu inventé",
+    "Session PRO : file lisible et capture API autorisée, configuration OWNER conservée et autre entreprise inaccessible",
+    "Historique auteur/date/source/raison réel, aucune erreur JS ni tentative externe"
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "01-file-vide.jpg",
+    "01-file-vide-premier-ecran.jpg",
+    "02-demande-recue.jpg",
+    "03-qualification.jpg",
+    "03-qualification-premier-ecran.jpg",
+    "04-proposition.jpg",
+    "05-reprise.jpg",
+    "06-conversion.jpg",
+    "06-conversion-premier-ecran.jpg",
+    "07-cohorte.jpg",
+    "07-cohorte-premier-ecran.jpg",
+    "08-cloture.jpg"
+  ],
+  "browserVersion": "26.0",
+  "status": "PASS"
+}

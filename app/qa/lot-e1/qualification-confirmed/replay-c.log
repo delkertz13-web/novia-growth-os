@@ -1,0 +1,72 @@
+PASS chrome-desktop Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS chrome-desktop Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS chrome-desktop Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS chrome-desktop Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS chrome-desktop Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS chrome-desktop Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS chrome-desktop Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS chrome-desktop Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS chrome-desktop Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS chrome-desktop Huit domaines lisibles, modules futurs distingués de l’existant
+PASS chrome-desktop États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS chrome-desktop Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
+PASS chrome-mobile Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS chrome-mobile Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS chrome-mobile Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS chrome-mobile Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS chrome-mobile Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS chrome-mobile Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS chrome-mobile Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS chrome-mobile Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS chrome-mobile Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS chrome-mobile Huit domaines lisibles, modules futurs distingués de l’existant
+PASS chrome-mobile États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS chrome-mobile Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
+PASS chrome-narrow Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS chrome-narrow Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS chrome-narrow Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS chrome-narrow Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS chrome-narrow Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS chrome-narrow Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS chrome-narrow Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS chrome-narrow Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS chrome-narrow Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS chrome-narrow Huit domaines lisibles, modules futurs distingués de l’existant
+PASS chrome-narrow États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS chrome-narrow Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
+PASS webkit-desktop Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS webkit-desktop Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS webkit-desktop Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS webkit-desktop Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS webkit-desktop Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS webkit-desktop Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS webkit-desktop Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS webkit-desktop Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS webkit-desktop Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS webkit-desktop Huit domaines lisibles, modules futurs distingués de l’existant
+PASS webkit-desktop États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS webkit-desktop Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
+PASS webkit-mobile Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS webkit-mobile Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS webkit-mobile Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS webkit-mobile Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS webkit-mobile Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS webkit-mobile Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS webkit-mobile Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS webkit-mobile Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS webkit-mobile Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS webkit-mobile Huit domaines lisibles, modules futurs distingués de l’existant
+PASS webkit-mobile États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS webkit-mobile Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
+PASS webkit-narrow Priorités avant les résultats ; quatre accès, KPI déterministes et absence jamais déduite de l’heure
+PASS webkit-narrow Contraste calculé du texte explicatif sur sa carte ≥4,5:1 (contrôle ciblé, pas audit WCAG intégral)
+PASS webkit-narrow Priorités : accès direct et ouverture d’une vraie conversation nécessitant une réponse humaine
+PASS webkit-narrow Décision expliquée, source visible, pause humaine et retour par les intentions réelles
+PASS webkit-narrow Panneau : ouverture clavier, focus, boucle Tab, Échap, retour au bouton et fermeture tactile
+PASS webkit-narrow Refus SmartFill persistant : proposition fermée, aucun message ni rendez-vous inventé
+PASS webkit-narrow Acceptation SmartFill par le moteur, réservation fictive unique, absence de seconde acceptation
+PASS webkit-narrow Agenda unique, origine fictive et responsabilités sans annonce de synchronisation ou activation
+PASS webkit-narrow Trois niveaux, preuves et période commune ; passage à tout l’historique sans mélange de périodes
+PASS webkit-narrow Huit domaines lisibles, modules futurs distingués de l’existant
+PASS webkit-narrow États vides réels ; aucun débordement (agrandissement CSS 200 % également sur desktop)
+PASS webkit-narrow Cibles tactiles ≥44 px, état initial restauré, aucune erreur JS, requête API ou tentative externe
