@@ -136,6 +136,13 @@ describe.skipIf(!hasPg())('E1 : acquisition et conversion persistantes', () => {
     expect((await state()).messages.filter((m:{purpose:string})=>m.purpose.startsWith('W01'))).toHaveLength(0)
     p=await lead();expect(p.followUp?.status).toBe('paused');expect((await move('ProspectFollowUpScheduled',p)).ok).toBe(false)
   })
+  it('W01 : une ancienne preuve ne justifie pas un nouvel accord SMS non prouvé après retrait',async()=>{
+    let p=await ready('capture1','0600000001',new Date(T0.getTime()+51*3600000).toISOString());await allowFollowUp(p)
+    expect((await send({type:'ConsentChanged',customerId:p.customerId,change:{channel:'sms',purpose:'marketing',state:'withdrawn',source:'pro_declared',proofRef:'Retrait synthétique'}})).ok).toBe(true)
+    expect((await send({type:'ConsentChanged',customerId:p.customerId,change:{channel:'sms',purpose:'marketing',state:'granted',source:'pro_declared'}})).ok).toBe(true)
+    p=await lead();expect((await move('ProspectFollowUpScheduled',p)).ok).toBe(false)
+    expect((await state()).messages.filter((m:{purpose:string})=>m.purpose.startsWith('W01'))).toHaveLength(0)
+  })
   it('W01 : une décision shadow, échéance rejouée sans double message et STOP avant traitement de la file',async()=>{
     let p=await ready('capture1','0600000001',new Date(T0.getTime()+51*3600000).toISOString());await allowFollowUp(p);expect((await move('ProspectFollowUpScheduled',p)).ok).toBe(true)
     p=await lead();t.clock.advance(25*3600000)

@@ -63,7 +63,8 @@ export function prospectFollowUpBlock(s: NoviaState, profile: BusinessProfile, p
   if (p.proposal && (p.proposal.price !== qualification.service?.price || p.proposal.durationMin !== qualification.service?.durationMin || p.proposal.authority !== profile.schedule.authority.value || !requirementMet({ label: 'Agenda', status: profile.schedule.authority.status }, simulated))) return 'La proposition ou l’agenda ont changé : nouvelle validation humaine nécessaire.'
   if (p.proposal && new Date(p.proposal.start) <= now) return 'La proposition est passée : une nouvelle vérification humaine est nécessaire.'
   if (!s.settings.channels.sms || !c.phone) return 'Canal SMS non disponible pour ce contact.'
-  if (!c.consent.marketing || !c.consents.some(k => ['sms', 'all'].includes(k.channel) && k.purpose === 'marketing' && k.state === 'granted' && !!k.proofRef?.trim())) return 'Accord SMS marketing explicite avec preuve nécessaire.'
+  const latestMarketing = [...c.consents].reverse().find(k => ['sms', 'all'].includes(k.channel) && k.purpose === 'marketing')
+  if (!c.consent.marketing || latestMarketing?.state !== 'granted' || !latestMarketing.proofRef?.trim()) return 'Accord SMS marketing explicite avec preuve nécessaire sur le dernier accord.'
   const d = evaluateW01FollowUp({ customer: c, appointments: s.appointments, runs: s.runs, now, rules: { ...profile.rules, sendWindow: s.settings.sendWindow }, timeZone: profile.identity.timezone.value, runId: p.followUp?.runId, followUpsSent: sent })
   return d.kind === 'send' ? undefined : d.reason
 }
