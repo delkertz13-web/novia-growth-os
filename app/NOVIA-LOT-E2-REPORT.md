@@ -1,6 +1,6 @@
 # NOVIA — Lot E2 : rapport de livraison et qualification
 
-22 décembre 2026. Branche dédiée `sales/lot-e2-recovery-smartfill`, créée depuis la tête E1 validée `92caf06cebebc87baf90bfa181ba7e3fef149d4a` (PR #12 en brouillon). Périmètre : relances, Recovery et SmartFill **en local synthétique**, budget engagé 0 €. Aucune fusion, intégration, mise en service ou dépense. [Audit avant codage](NOVIA-LOT-E2-AUDIT.md), [matrice d’exigences](NOVIA-LOT-E2-COVERAGE.md), [preuves](qa/lot-e2/README.md), [périmètre E3 proposé](NOVIA-LOT-E3-SCOPE.md).
+22 décembre 2026. Branche dédiée `sales/lot-e2-recovery-smartfill`, créée depuis la tête E1 validée `92caf06cebebc87baf90bfa181ba7e3fef149d4a` (PR #12 en brouillon). Livraison E2 initiale `fda587f76d18ecd88462a54ffd2b5a54312fc09a`, [PR #13 en brouillon](https://github.com/delkertz13-web/novia-growth-os/pull/13), ciblant la branche E1. Périmètre : relances, Recovery et SmartFill **en local synthétique**, budget engagé 0 €. Aucune fusion, intégration, mise en service ou dépense. [Audit avant codage](NOVIA-LOT-E2-AUDIT.md), [matrice d’exigences](NOVIA-LOT-E2-COVERAGE.md), [preuves](qa/lot-e2/README.md), [périmètre E3 proposé](NOVIA-LOT-E3-SCOPE.md).
 
 ## Livré
 
@@ -17,7 +17,7 @@ Sur la tête fonctionnelle E2 : TypeScript et builds démo, pilote et serveur **
 
 Navigateurs avec vraie API/auth/PostgreSQL et uniquement des données synthétiques : E2 **42/42 contrôles dans six contextes**, Chrome/WebKit desktop, 393 et 320 px. Replays sur la même tête : historique **80/80**, B.1 **65/65**, C **72/72**, D **120/120**, E1 **96/96** ; **475/475 contrôles ciblés** au total. Les captures et journaux sont indexés dans `qa/lot-e2/README.md`. La qualification ne mesure pas une durée réelle devant une prospect et ne prétend pas à un audit complet WCAG/VoiceOver ou Safari natif E2.
 
-Les nouvelles captures volumineuses des replays B.1/C/D/E1 sont sur FIOFIOLAS, directement créées là après autorisation. Leurs journaux/résultats qualifiés et le manifeste SHA-256 sont dans le dépôt. Les anciens fichiers restent à leur place. Le Mac a refusé plusieurs écritures et démarrages Chrome lors d’un épisode `ENOSPC` ; les passages ultérieurs B.1/C ont réussi. Une base de test APFS en mémoire a permis tous les tests PostgreSQL sans toucher aux bases utilisateur. Aucun cache Chrome n’a été effacé.
+Les nouvelles captures volumineuses des replays B.1/C/D/E1 sont sur FIOFIOLAS, directement créées là après autorisation. Leurs journaux/résultats qualifiés et le manifeste SHA-256 sont dans le dépôt. Une seconde lecture de l’archive a confirmé **332/332 fichiers**, **42 895 079 octets**, taille et SHA-256 conformes. Les anciens fichiers restent à leur place. Le Mac a refusé plusieurs écritures et démarrages Chrome lors d’un épisode `ENOSPC` ; les passages ultérieurs B.1/C ont réussi. Une base de test APFS en mémoire a permis tous les tests PostgreSQL sans toucher aux bases utilisateur. Aucun cache Chrome n’a été effacé.
 
 ## Fonctionnel, simulation et dépendances
 
