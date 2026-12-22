@@ -12,6 +12,7 @@ PR [#11](https://github.com/delkertz13-web/novia-growth-os/pull/11), branche `sa
 | [Historique](replay-b/browser-summary.json) | **80 PASS**, quatre configurations Chrome/WebKit desktop/mobile |
 | [B.1](replay-b1/browser-summary.json) | **65 PASS**, cinq configurations, dont WebKit320 ; sept étapes et reset réels |
 | [C](replay-c/browser-summary.json) | **72 PASS**, six configurations, dont Chrome/WebKit320 ; cockpit, KPI, clavier et panneaux |
+| [Requalification après complément natif](qualification-final-native/results.json) | Sur `9513c47` : TypeScript, trois builds, 316/316 tests et 337/337 contrôles PASS ; journaux dans le même dossier |
 
 Total navigateur : **337/337**. Les six `results.json` du parcours D enregistrent versions, dimensions, contrôles et erreurs ; les six statuts sont PASS, zéro erreur JS et zéro tentative externe. Ce sont des contrôles ciblés, pas un audit d’accessibilité intégral. Les trois replays n’utilisent aucune API ; D emploie la vraie API et la base locale.
 
@@ -38,9 +39,9 @@ Chaque contexte possède douze captures JPEG pleine page. Les barres fixes peuve
 
 Captures desktop et mobiles inspectées visuellement, dont départ320, agenda320 WebKit et synthèse ; contrôles automatiques d’absence de débordement à chaque étape visitée. Les scénarios vérifient aussi les erreurs serveur, la protection des brouillons, Tab/Échap, le mode accompagné, la lecture PRO et le refus d’accès à l’autre établissement.
 
-## Safari natif iPhone16 — parcours ciblé réalisé
+## Safari natif iPhone16 — parcours ciblé qualifié
 
-Le blocage initial était le Mac verrouillé. Après la réponse « deverouill » du propriétaire, le parcours ciblé a été réalisé dans Safari du simulateur iPhone16/iOS26.2 : 31 captures et état final vérifié avec la vraie API/PostgreSQL. Voir [le journal détaillé et les limites](native-iphone16/README.md). Défilement au clavier vérifié ; glissement tactile PENDING QA, confirmation humaine demandée. Aucun iPhone physique, audit VoiceOver complet ou création de passkey Apple/Safari déduit de ce contrôle. Les preuves C restent distinctes.
+Le blocage initial était le Mac verrouillé. Après la réponse « deverouill » du propriétaire, le parcours ciblé a été réalisé dans Safari du simulateur iPhone16/iOS26.2 : 31 captures et état final vérifié avec la vraie API/PostgreSQL. Voir [le journal détaillé et les limites](native-iphone16/README.md). Défilement au clavier vérifié ; le 22 décembre, le propriétaire confirme le glissement tactile : « Oui, le contenu défile ». [Confirmation humaine distincte](native-iphone16/owner-confirmation.md), sans prétendre automatiser ce geste. Aucun iPhone physique, audit VoiceOver complet ou création de passkey Apple/Safari déduit de ce contrôle. Les preuves C restent distinctes.
 
 ## Reproduction locale
 

@@ -1,6 +1,6 @@
 # NOVIA — Lot D : onboarding professionnel
 
-21 décembre 2026. **Livré et qualifié en local sur données synthétiques, avec parcours Safari natif ciblé réalisé après déverrouillage.** Le glissement tactile reste à confirmer ; le défilement au clavier est vérifié. Configuration ne signifie ni intégration ni activation réelle. Budget engagé : **0 €**. Arrêt avant E1, fusion, dépense et intégration réelle ; validation du propriétaire attendue.
+21 décembre 2026, complété le 22 décembre par la confirmation humaine du défilement. **Livré et qualifié en local sur données synthétiques, avec parcours Safari natif ciblé et glissement tactile confirmé par le propriétaire.** Le défilement au clavier est vérifié séparément. Configuration ne signifie ni intégration ni activation réelle. Budget engagé : **0 €**. Arrêt avant E1, fusion, dépense et intégration réelle ; validation du propriétaire attendue.
 
 ## Traçabilité et audit
 
@@ -48,7 +48,7 @@ Les quatre choix d’agenda conservent une autorité unique. Planity, autre agen
 | 14 — Expérience | Étapes, progression, reprise, brouillons, retour, erreurs, synthèse et reconfiguration | Pas d’audit VoiceOver complet ni de mesure avec une professionnelle |
 | 15 — Préparation finale | Readiness existante réutilisée, raisons et informations manquantes | Plafond READY_FOR_SHADOW ; aucun bouton de mise en service réelle |
 | 16 — Architecture | Même profil/API/auth/RLS/audit/consentement/attribution, séparation démo/pilote conservée | Configuration enregistrée n’est jamais une autorisation de contact |
-| 17 — Qualification | TypeScript, trois builds, 316 tests, nouveaux contrôles D/replays et parcours natif ciblé | Safari iPhone16/iOS26.2 : écrans, clavier, sauvegarde/reprise, agenda, panneau et synthèse vérifiés ; glissement tactile à confirmer |
+| 17 — Qualification | TypeScript, trois builds, 316 tests, nouveaux contrôles D/replays et parcours natif ciblé | Safari iPhone16/iOS26.2 : écrans, clavier, sauvegarde/reprise, agenda, panneau et synthèse vérifiés ; glissement tactile confirmé par le propriétaire le 22 décembre |
 | 18 — Git/livraison | Branche depuis la tête C exacte ; PR brouillon cible C, rapport/matrices/captures/scope E1 | Aucune fusion ; état final distant vérifié dans la PR |
 | 19 — Contraintes | Budget 0 €, local, synthétique, aucune intégration ou émission réelle | STOP avant E1 et toute mise en service |
 
@@ -70,7 +70,7 @@ Preuves indexées dans `qa/lot-d/README.md`. Node 24.20.0 installé est utilisé
 | Démonstration historique | **80/80 PASS**, journal de livraison séparé |
 | Lot B.1 | **65/65 PASS**, sept scènes/STOP/reset/Voice unique/attribution |
 | Lot C | **72/72 PASS**, cockpit et KPI déterministes |
-| Safari natif iPhone 16 | **Parcours ciblé réalisé**, 31 captures, état final vérifié par la vraie API/PostgreSQL ; défilement clavier PASS, glissement tactile PENDING QA |
+| Safari natif iPhone 16 | **Parcours ciblé qualifié**, 31 captures, état final vérifié par la vraie API/PostgreSQL ; défilement clavier PASS et glissement tactile confirmé humainement |
 
 Les tests D couvrent notamment sauvegarde/reprise par une seconde session, contrôle de version et ancien client, rollback, OWNER/PRO/RLS, responsabilités externes/inconnues, relecture à l’échéance et STOP, non-activation, prestations 21/35 jours, quatre agendas, Reputation A/B/C, préférences parrainage/campagnes, preview CSV et reprise, erreurs réseau visibles et nouvelle tentative. Les navigateurs vérifient largeur/contenu des contrôles, panneau clavier et absence d’erreur JS ou de tentative externe. Ce contrôle ciblé n’est pas un audit WCAG intégral.
 
@@ -78,7 +78,9 @@ Les captures ont été produites dans les vrais écrans ; les séances D utilise
 
 Après la réponse « deverouill » du propriétaire, contrôle natif sur iPhone16/iOS26.2 : modes autonome/accompagné, navigation par bouton et sélecteur iOS, saisie accentuée, clavier logiciel visible et fermeture, sauvegarde du nom et d’un secteur estimé, rechargement, reprise depuis l’entrée sans étape explicite, quatre choix d’agenda, enregistrement externe, protection du brouillon et fermeture par Échap, responsabilités inconnues, Reputation A/B/C et synthèse sans activation. Le banc natif confirme l’état final et zéro message ; le lien de transfert de session est à usage unique et un accès API sans session reste refusé.
 
-Ce banc de test séparé transfère dans Safari la session synthétique obtenue par la vraie API, équivalent de l’injection de cookies des tests Playwright. Il n’appartient pas au serveur produit et ne désactive aucune authentification. La création d’une passkey via Apple/Safari n’est pas qualifiée. Pas de preuve de boucle de focus native déduite d’un simple appui Tab : la boucle reste prouvée par Chrome/WebKit. Le glissement de l’outil n’a pas déplacé la page ; Space la fait défiler. Une confirmation humaine du geste tactile a été demandée sur D, distinctement de C.
+Ce banc de test séparé transfère dans Safari la session synthétique obtenue par la vraie API, équivalent de l’injection de cookies des tests Playwright. Il n’appartient pas au serveur produit et ne désactive aucune authentification. La création d’une passkey via Apple/Safari n’est pas qualifiée. Pas de preuve de boucle de focus native déduite d’un simple appui Tab : la boucle reste prouvée par Chrome/WebKit. Le glissement de l’outil n’a pas déplacé la page ; Space la fait défiler. À la question distincte sur le glissement de l’écran « Vérification finale » du Lot D, le propriétaire répond le 22 décembre : « Oui, le contenu défile ». Ce point est une confirmation humaine, pas un test automatisé ni une réutilisation de la preuve C. Voir `qa/lot-d/native-iphone16/owner-confirmation.md`.
+
+La requalification après rangement des bancs sous `server/test/qa/` est entièrement verte sur `9513c47dfecb1f0aec667a24866a6086c2fb7483` : TypeScript, trois builds, 316/316 tests et 337/337 contrôles navigateur. Journaux et manifeste conservés dans `qa/lot-d/qualification-final-native/`. La confirmation du 22 décembre et son commit de documentation n’altèrent aucun code applicatif, banc ou assertion de cette version qualifiée.
 
 Les **217 contrôles historiques sont tous rejoués**, en plus des 120 contrôles D : **337/337 PASS**. Les branches distantes A (`17ded03`), B (`e854489`), C (`27b27d1`), Planity (`67a0e39`) et P3.5 (`c467e68`) ont été vérifiées conservées ; PR #7/#8/#9/#10 ouvertes en brouillon, non fusionnées.
 
@@ -88,6 +90,6 @@ L’espace disque est vérifié avant les qualifications (environ 0,5 Gio dispon
 
 ## Écarts et suite proposée
 
-Réserve de qualification native : glissement tactile encore à confirmer ; aucun iPhone physique, audit VoiceOver complet ou création de passkey Apple/Safari qualifié. Les réglages multi-ressources, marque visuelle appliquée, fermeture ponctuelle automatique, politique de jours/quota partagé, adaptation du ton/langue et les programmes E sont préparatoires, tels qu’affichés. L’assistance NOVIA utilise une habilitation OWNER existante par établissement ; aucun accès administrateur global ajouté. La provenance des nouveaux paramètres est une note de bloc et l’audit du profil, sans vérification externe automatique. La durée cible et une mise en service réelle ne sont pas qualifiées.
+Limites du contrôle natif ciblé : aucun iPhone physique, audit VoiceOver complet ou création de passkey Apple/Safari qualifié. Le glissement tactile est désormais confirmé humainement. Les réglages multi-ressources, marque visuelle appliquée, fermeture ponctuelle automatique, politique de jours/quota partagé, adaptation du ton/langue et les programmes E sont préparatoires, tels qu’affichés. L’assistance NOVIA utilise une habilitation OWNER existante par établissement ; aucun accès administrateur global ajouté. La provenance des nouveaux paramètres est une note de bloc et l’audit du profil, sans vérification externe automatique. La durée cible et une mise en service réelle ne sont pas qualifiées.
 
 `NOVIA-LOT-E1-SCOPE.md` propose uniquement le prochain périmètre : demandes entrantes synthétiques, qualification, file professionnelle, proposition/réservation et attribution sans double comptage, en réutilisant le moteur et les gardes. **E1 n’est pas commencé. Validation du propriétaire attendue ; aucune fusion, dépense ou intégration réelle.**

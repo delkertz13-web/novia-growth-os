@@ -1,6 +1,6 @@
-# Safari natif — Lot D, 21 décembre 2026
+# Safari natif — Lot D, 21 décembre 2026, complété le 22 décembre
 
-**Parcours ciblé réalisé** après le déverrouillage confirmé par le propriétaire. App Simulator, iPhone16, iOS26.2, Safari. Sources applicatives identiques à la tête qualifiée `87da57d`. Aucune modification du produit ; ajout d’un banc natif séparé uniquement.
+**Parcours ciblé qualifié**, avec confirmation humaine du glissement tactile le 22 décembre. App Simulator, iPhone16, iOS26.2, Safari. Sources applicatives identiques à la tête qualifiée `87da57d`, puis bancs requalifiés sur `9513c47`. Aucune modification du produit ; ajout d’un banc natif séparé uniquement.
 
 ## Observations et preuves
 
@@ -37,7 +37,7 @@ La première requalification après ajout du banc natif a donné 315/316 : le ga
 
 ## Limites
 
-- **Glissement tactile PENDING QA** : la commande de glissement de l’outil n’a pas déplacé le contenu. Space le fait défiler, preuve 03. Une question distincte a été adressée au propriétaire sur l’écran « Vérification finale » du Lot D ; aucune confirmation C n’est réutilisée pour D.
+- **Glissement tactile confirmé humainement le 22 décembre** : à la question sur l’écran « Vérification finale » du Lot D, le propriétaire répond « Oui, le contenu défile ». [Attestation](owner-confirmation.md). La commande de glissement de l’outil n’avait pas déplacé le contenu ; Space le fait défiler, preuve 03. Aucun succès automatisé du geste ni confirmation C n’est réutilisé pour D.
 - Création/connexion par passkey dans Apple/Safari non qualifiée par ce banc ; la session vient de l’authentificateur de test et de la vraie API.
 - Pas d’iPhone physique, audit VoiceOver complet, preuve de boucle de focus native ou revue des quatorze étapes dans tous leurs états. Chrome/WebKit et les tests serveur restent des preuves complémentaires séparées.
 
