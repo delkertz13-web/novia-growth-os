@@ -1,6 +1,6 @@
 # NOVIA — G0 — Rapport de consolidation GHL FIRST
 
-**Date :** 22 décembre 2026. **Base :** E2 3f4db139b2d2b5ec6e93a0c1f58221c5737f633c, PR #13 en brouillon. **Branche :** strategy/g0-ghl-first. **Nature :** documentaire, budget engagé 0 €. La décision du propriétaire est de tirer parti du CRM, agenda, workflows et services natifs GHL tout en gardant un cockpit professionnel NOVIA réellement propriétaire. Aucun code métier, connecteur, compte ou abonnement n'est modifié/activé.
+**Date :** 22 décembre 2026. **Base :** E2 3f4db139b2d2b5ec6e93a0c1f58221c5737f633c, PR #13 en brouillon. **Branche :** strategy/g0-ghl-first. **PR G0 :** [#14 en brouillon](https://github.com/delkertz13-web/novia-growth-os/pull/14), ciblant la branche E2. **Livraison documentaire initiale :** 30c2b8cb3c231f9939bda2753f00ab0c97c15cc8. **Nature :** documentaire, budget engagé 0 €. La décision du propriétaire est de tirer parti du CRM, agenda, workflows et services natifs GHL tout en gardant un cockpit professionnel NOVIA réellement propriétaire. Aucun code métier, connecteur, compte ou abonnement n'est modifié/activé.
 
 ## Les sept réponses
 
