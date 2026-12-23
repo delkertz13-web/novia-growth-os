@@ -1,6 +1,6 @@
 # NOVIA — Lot G1A — Préparation exécutable GHL FIRST
 
-**23 décembre 2026.** Branche `strategy/g1a-ghl-preparation`, base G0 vérifiée `3b30b7427be92e12630e244fd4682ff7e155b0fa` ; G0 est validé documentairement par le propriétaire. Budget engagé **0 €**. Aucun compte GHL activé, abonnement, secret, contact client, SMS, e-mail, appel, paiement, intégration ou fusion. Les branches A–E2, Planity et G0 restent conservées.
+**23 décembre 2026.** Branche `strategy/g1a-ghl-preparation`, base G0 vérifiée `3b30b7427be92e12630e244fd4682ff7e155b0fa`, livraison qualifiée `9dbf75ac824fd4adef017bd46688156df849bd9c`, [PR #15 en brouillon](https://github.com/delkertz13-web/novia-growth-os/pull/15) ; G0 est validé documentairement par le propriétaire. Budget engagé **0 €**. Aucun compte GHL activé, abonnement, secret, contact client, SMS, e-mail, appel, paiement, intégration ou fusion. Les branches A–E2, Planity et G0 restent conservées.
 
 ## Livré
 
