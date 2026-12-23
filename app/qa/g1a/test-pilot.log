@@ -1,0 +1,6 @@
+
+> novia-nails-demo@0.1.0 test:pilot
+> NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
