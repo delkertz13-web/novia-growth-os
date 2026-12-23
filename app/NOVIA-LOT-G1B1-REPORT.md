@@ -1,6 +1,6 @@
 # NOVIA — Lot G1B.1 — Qualification préalable à l'activation GHL
 
-**État : décision et installation préparées, aucune activation.** Branche `strategy/g1b-pre-activation`, base validée G1A `5be7a2b279048afef55b254eec81927e808c6a3a` ; PR en brouillon à renseigner après publication. G0 et G1A restent inchangés. Revue des sources officielles HighLevel et BCE le **23 décembre 2026**. Budget **0 € engagé** : aucun compte/essai activé, carte, abonnement, numéro, SMS, e-mail, appel, AI, infrastructure, secret, contact client ou intégration réelle. Ce lot ne modifie ni moteur E2 ni cockpit.
+**État : décision et installation préparées, aucune activation.** Branche `strategy/g1b-pre-activation`, base validée G1A `5be7a2b279048afef55b254eec81927e808c6a3a` ; [PR #16 en brouillon](https://github.com/delkertz13-web/novia-growth-os/pull/16). G0 et G1A restent inchangés. Revue des sources officielles HighLevel et BCE le **23 décembre 2026**. Budget **0 € engagé** : aucun compte/essai activé, carte, abonnement, numéro, SMS, e-mail, appel, AI, infrastructure, secret, contact client ou intégration réelle. Ce lot ne modifie ni moteur E2 ni cockpit.
 
 ## Livrables et réponses aux huit décisions
 
