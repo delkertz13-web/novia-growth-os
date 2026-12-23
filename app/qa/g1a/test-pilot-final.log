@@ -1,0 +1,15 @@
+
+> novia-nails-demo@0.1.0 test:pilot
+> NOVIA_REQUIRE_PG=1 TZ=Europe/Paris vitest run --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v5.1.0 /Users/drame/Documents/ChatGPT/novia/app
+
+
+ Test Files  34 passed (34)
+      Tests  363 passed (363)
+   Start at  09:52:19
+   Duration  11.59s (tests 87%, import 10%, transform 2%, worker 1%)
+
+    Isolate  34 workers spawned · ~47ms startup each (spawn + environment, per file)
+             at least ~1.56s faster with isolate: false — reuses workers across files instead of one per file
